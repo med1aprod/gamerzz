@@ -385,3 +385,45 @@ body.page-nai:before{display:none!important}
 /* Keep the moving spectrum visible through the atmospheric canvas and veil. */
 #led-canvas{opacity:.38!important}
 #scroll-veil{opacity:.22!important;background:transparent!important}
+
+
+/* NEXUS PRISM — dedicated layer, independent from body pseudo-elements/canvas */
+#nexus-prism-layer{
+  position:fixed!important;inset:-18%!important;z-index:0!important;display:block!important;
+  pointer-events:none!important;overflow:hidden!important;opacity:1!important;
+  background:
+    linear-gradient(112deg,transparent 8%,rgba(61,91,255,.08) 19%,rgba(65,218,255,.48) 29%,rgba(145,91,255,.48) 37%,rgba(255,72,168,.42) 46%,rgba(255,190,78,.38) 54%,rgba(74,245,190,.42) 64%,transparent 78%),
+    radial-gradient(ellipse 42% 48% at 12% 22%,rgba(92,73,255,.52),transparent 72%),
+    radial-gradient(ellipse 44% 48% at 88% 72%,rgba(40,226,204,.43),transparent 74%),
+    radial-gradient(ellipse 38% 38% at 76% 8%,rgba(255,71,153,.38),transparent 72%);
+  background-size:240% 240%,170% 170%,180% 180%,180% 180%;
+  background-position:0 50%,0 0,100% 100%,100% 0;
+  filter:blur(34px) saturate(2.1);mix-blend-mode:screen;
+  animation:nexusPrismLive 18s ease-in-out infinite alternate;
+  transform:translateZ(0);will-change:transform,background-position,filter;
+}
+@keyframes nexusPrismLive{
+  0%{background-position:0 48%,0 0,100% 100%,100% 0;transform:translate3d(-4%,-2%,0) rotate(-5deg) scale(1.02);filter:blur(30px) saturate(1.9)}
+  50%{background-position:52% 54%,45% 65%,45% 20%,30% 85%;transform:translate3d(1%,2%,0) rotate(1deg) scale(1.1);filter:blur(42px) saturate(2.35)}
+  100%{background-position:100% 48%,100% 100%,0 0,0 100%;transform:translate3d(4%,-1%,0) rotate(6deg) scale(1.04);filter:blur(34px) saturate(2.1)}
+}
+#scroll-veil{background:linear-gradient(to bottom,rgba(5,4,10,0) 0%,rgba(5,4,10,.04) 52%,rgba(5,4,10,.22) 100%)!important}
+body.page-nai #nexus-prism-layer{display:none!important}
+@media(prefers-reduced-motion:reduce){#nexus-prism-layer{animation:none!important}}
+@media(max-width:700px){#nexus-prism-layer{inset:-28%!important;filter:blur(42px) saturate(1.9)}}
+
+/* Header has four stable scroll states with interpolation between them. */
+header.top{height:auto!important;min-height:0!important;overflow:visible!important;transform:translateZ(0);will-change:width,padding,transform}
+header.top .nav-wrap{transition:padding .32s ease,border-radius .32s ease,background .32s ease,box-shadow .32s ease;min-height:54px}
+header.top .brand,header.top .links,header.top .menu{transition:opacity .24s ease,transform .32s ease}
+header.top.is-compact{width:min(1040px,calc(100% - 48px))!important}
+header.top.is-compact .nav-wrap{padding:5px 12px;border-radius:14px}
+header.top.is-compact .brand img{width:23px;height:23px}
+header.top.is-mini{width:min(720px,calc(100% - 72px))!important}
+header.top.is-mini .nav-wrap{padding:3px 10px;border-radius:999px;background:rgba(10,12,24,.82);box-shadow:0 8px 34px rgba(0,0,0,.3),0 0 24px rgba(100,150,255,.12)}
+header.top.is-mini .brand{transform:scale(.92);transform-origin:left center}
+header.top.is-mini .links a{padding:5px 7px;font-size:11px}
+header.top.is-thin{width:min(180px,38vw)!important;height:7px!important;min-height:7px!important;top:8px!important;padding:0!important;border:0!important;border-radius:999px!important;background:linear-gradient(90deg,rgba(92,73,255,.2),#6ee7ff,#b4a0ff,#ff6b9d,#f5d98a,rgba(55,255,208,.2))!important;background-size:220% 100%!important;animation:nexusHeaderSpectrum 5s linear infinite;box-shadow:0 0 18px rgba(110,231,255,.48),0 0 38px rgba(180,160,255,.22)!important;cursor:pointer}
+header.top.is-thin .nav-wrap{display:none!important}
+@keyframes nexusHeaderSpectrum{to{background-position:220% 0}}
+@media(prefers-reduced-motion:reduce){header.top,header.top *{transition:none!important}header.top.is-thin{animation:none!important}}
