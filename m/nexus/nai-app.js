@@ -87,7 +87,7 @@
     if (isDevOn(text)) {
       devMode = true; history = [{ role: "system", content: DEV_SYSTEM }];
       if (input) input.value = "";
-      addMsg("assistant", "## Режим разработчика\n\n**#gamerzasadev** активен.\nОсновной: **Mistral** (`" + MISTRAL_MODEL + "`)\nРезерв: **Groq** (`" + GROQ_MODEL + "`)\nВыход: `#exitdev`.");
+      addMsg("assistant", "## Режим разработчика\n\n**#gamerzasadev** активен.\nОсновной: **Groq** (`" + GROQ_MODEL + "`)\nВыход: `#exitdev`.");
       return;
     }
     if (isDevOff(text)) {
