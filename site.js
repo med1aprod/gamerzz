@@ -9,13 +9,7 @@
       var head = document.head || document.getElementsByTagName('head')[0];
       if (!head) return;
       var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
-      var page = {
-        title: document.title || 'Nexus RP',
-        desc: 'Nexus RP — Roblox RolePlay проект.',
-      };
       var origin = location.origin || 'https://play.nexusroleplay.ru';
-      var url = origin + (path === '/' ? '/' : path);
-      var img = origin + '/favicon-144.png';
       function add(attr, key, val) {
         if (!val) return;
         var m = document.createElement('meta');
@@ -25,33 +19,42 @@
         m.setAttribute('content', val);
         head.appendChild(m);
       }
-      add('name', 'description', page.desc);
+      add('name', 'description', 'Nexus RP — Roblox RolePlay проект.');
       add('name', 'theme-color', '#05040a');
-      add('property', 'og:title', page.title);
-      add('property', 'og:url', url);
-      add('property', 'og:image', img);
+      add('property', 'og:title', document.title || 'Nexus RP');
+      add('property', 'og:url', origin + (path === '/' ? '/' : path));
+      add('property', 'og:image', origin + '/favicon-144.png');
     } catch (e) {}
   }
 
   function bindHeader() {
     var header = document.querySelector('header.top');
     if (!header) return;
-    var compact = false;
+    var thin = false;
+
+    function setThin(on) {
+      if (on === thin) return;
+      thin = on;
+      if (on) {
+        header.classList.add('is-thin');
+        header.classList.remove('is-compact', 'is-hidden');
+        var links = document.querySelector('.links');
+        if (links) links.classList.remove('open');
+      } else {
+        header.classList.remove('is-thin');
+      }
+    }
 
     function update() {
       var y = window.scrollY || document.documentElement.scrollTop || 0;
-      /* compact thinner bar when scrolled; always stays on top */
-      if (y > 36) {
-        if (!compact) {
-          header.classList.add('is-compact');
-          header.classList.remove('is-hidden');
-          compact = true;
-        }
-      } else if (compact) {
-        header.classList.remove('is-compact');
-        compact = false;
-      }
+      setThin(y > 56);
     }
+
+    /* click thin bar → jump to top / restore nav */
+    header.addEventListener('click', function () {
+      if (!thin) return;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     var ticking = false;
     window.addEventListener('scroll', function () {
@@ -66,10 +69,39 @@
     update();
   }
 
+  function bindNavIndicator() {
+    if (window.matchMedia('(max-width:900px)').matches) return;
+    var links = document.querySelector('.links');
+    if (!links || links.querySelector('.nav-indicator')) return;
+    var items = [].slice.call(links.querySelectorAll('a'));
+    if (!items.length) return;
+    var ind = document.createElement('div');
+    ind.className = 'nav-indicator';
+    links.appendChild(ind);
+    function moveTo(el) {
+      if (!el) return;
+      var lr = links.getBoundingClientRect();
+      var er = el.getBoundingClientRect();
+      ind.style.width = Math.max(14, er.width - 6) + 'px';
+      ind.style.left = (er.left - lr.left + 3) + 'px';
+    }
+    function active() { return links.querySelector('a.active') || items[0]; }
+    requestAnimationFrame(function () { moveTo(active()); });
+    setTimeout(function () { moveTo(active()); }, 80);
+    window.addEventListener('resize', function () {
+      if (!window.matchMedia('(max-width:900px)').matches) moveTo(active());
+    });
+    items.forEach(function (a) {
+      a.addEventListener('mouseenter', function () { moveTo(a); });
+    });
+    links.addEventListener('mouseleave', function () { moveTo(active()); });
+  }
+
   function patchUI() {
     try {
       injectSeo();
       bindHeader();
+      bindNavIndicator();
       document.querySelectorAll('a[href*="intelligence"]').forEach(function (a) {
         if (/intelligence/i.test(a.textContent) || a.textContent.trim() === 'Intelligence') {
           a.textContent = 'n.ai';
@@ -121,22 +153,20 @@
     if (d.maintenance === 'soft') showSoft(d.soft_text);
 
     var list = document.getElementById('newsList');
-    if (list) {
-      if (d.news && d.news.length) {
-        list.innerHTML = d.news.map(function (n) {
-          return (
-            '<article class="news-card glass tilt-card">' +
-            '<div class="news-accent"></div><div class="news-body">' +
-            '<div class="news-meta">' +
-            (n.date ? '<span class="date">' + esc(n.date) + '</span>' : '') +
-            (n.status ? '<span class="news-status">' + esc(n.status) + '</span>' : '') +
-            (n.category ? '<span class="news-tag">' + esc(n.category) + '</span>' : '') +
-            '</div>' +
-            '<h3>' + esc(n.title) + '</h3>' +
-            '<p>' + esc(n.body) + '</p></div></article>'
-          );
-        }).join('');
-      }
+    if (list && d.news && d.news.length) {
+      list.innerHTML = d.news.map(function (n) {
+        return (
+          '<article class="news-card glass tilt-card">' +
+          '<div class="news-accent"></div><div class="news-body">' +
+          '<div class="news-meta">' +
+          (n.date ? '<span class="date">' + esc(n.date) + '</span>' : '') +
+          (n.status ? '<span class="news-status">' + esc(n.status) + '</span>' : '') +
+          (n.category ? '<span class="news-tag">' + esc(n.category) + '</span>' : '') +
+          '</div>' +
+          '<h3>' + esc(n.title) + '</h3>' +
+          '<p>' + esc(n.body) + '</p></div></article>'
+        );
+      }).join('');
       bindTilt();
     }
   }
