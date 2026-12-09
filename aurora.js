@@ -16,11 +16,12 @@
     return;
   }
 
-  /* Premium mesh aurora — liquid light, cinematic */
   var canvas, ctx, W = 0, H = 0, dpr = 1;
   var t0 = 0, last = 0;
-  var FPS = isTouch ? 22 : 30;
+  var FPS = isTouch ? 28 : 40;
   var FRAME = 1000 / FPS;
+  var mouse = { x: 0.5, y: 0.4, tx: 0.5, ty: 0.4 };
+  var sparks = [];
 
   function ensure() {
     if (canvas || !document.body) return;
@@ -41,117 +42,153 @@
     if (!canvas) return;
     W = window.innerWidth;
     H = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var n = isTouch ? 60 : 110;
+    sparks = [];
+    for (var i = 0; i < n; i++) {
+      sparks.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        z: 0.3 + Math.random() * 0.7,
+        s: 0.6 + Math.random() * 1.8,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.4 + Math.random() * 1.2,
+        kind: Math.random() < 0.35 ? 'amber' : (Math.random() < 0.5 ? 'indigo' : 'cyan')
+      });
+    }
   }
 
-  function orb(x, y, r, rgb, a) {
-    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')');
-    g.addColorStop(0.4, 'rgba(' + rgb + ',' + (a * 0.35) + ')');
-    g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  function blob(cx, cy, r, rgba0, rgba1) {
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, rgba0);
+    g.addColorStop(1, rgba1);
     ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
 
   function draw(now) {
     if (!ctx) return;
     var t = (now - t0) * 0.001;
 
-    // deep base
-    ctx.fillStyle = '#06050e';
+    mouse.x += (mouse.tx - mouse.x) * 0.04;
+    mouse.y += (mouse.ty - mouse.y) * 0.04;
+
+    ctx.fillStyle = '#06050d';
     ctx.fillRect(0, 0, W, H);
 
-    // slow mesh blobs
-    var s = Math.min(W, H);
+    var baseG = ctx.createLinearGradient(0, 0, W, H);
+    baseG.addColorStop(0, 'rgba(20,16,40,0.55)');
+    baseG.addColorStop(0.5, 'rgba(8,6,18,0.2)');
+    baseG.addColorStop(1, 'rgba(18,12,28,0.5)');
+    ctx.fillStyle = baseG;
+    ctx.fillRect(0, 0, W, H);
 
-    // amber top-left
-    orb(
-      W * (0.2 + 0.06 * Math.sin(t * 0.17)),
-      H * (0.22 + 0.05 * Math.cos(t * 0.14)),
-      s * 0.55,
-      '255,170,55',
-      0.16
+    var mx = mouse.x * W;
+    var my = mouse.y * H;
+
+    blob(
+      W * 0.28 + Math.sin(t * 0.17) * 40 + (mx - W * 0.5) * 0.04,
+      H * 0.3 + Math.cos(t * 0.14) * 30 + (my - H * 0.5) * 0.03,
+      Math.min(W, H) * 0.55,
+      'rgba(72, 55, 200, 0.22)',
+      'rgba(72, 55, 200, 0)'
+    );
+    blob(
+      W * 0.72 + Math.cos(t * 0.13) * 50 + (mx - W * 0.5) * 0.03,
+      H * 0.38 + Math.sin(t * 0.11) * 35,
+      Math.min(W, H) * 0.5,
+      'rgba(255, 150, 55, 0.16)',
+      'rgba(255, 150, 55, 0)'
+    );
+    blob(
+      W * 0.5 + Math.sin(t * 0.09) * 30,
+      H * 0.72 + Math.cos(t * 0.12) * 25,
+      Math.min(W, H) * 0.48,
+      'rgba(40, 200, 190, 0.12)',
+      'rgba(40, 200, 190, 0)'
+    );
+    blob(
+      W * 0.15 + Math.sin(t * 0.2) * 20,
+      H * 0.65,
+      Math.min(W, H) * 0.35,
+      'rgba(180, 70, 160, 0.1)',
+      'rgba(180, 70, 160, 0)'
     );
 
-    // indigo center-right
-    orb(
-      W * (0.72 + 0.05 * Math.cos(t * 0.13)),
-      H * (0.4 + 0.06 * Math.sin(t * 0.11)),
-      s * 0.6,
-      '100,80,255',
-      0.15
-    );
+    var cx = W * 0.5 + Math.sin(t * 0.15) * 18 + (mx - W * 0.5) * 0.06;
+    var cy = H * 0.42 + Math.cos(t * 0.12) * 14 + (my - H * 0.5) * 0.05;
+    var R = Math.min(W, H) * (0.26 + 0.02 * Math.sin(t * 0.4));
 
-    // cyan bottom
-    orb(
-      W * (0.45 + 0.07 * Math.sin(t * 0.1)),
-      H * (0.78 + 0.04 * Math.cos(t * 0.16)),
-      s * 0.5,
-      '40,210,200',
-      0.12
-    );
+    blob(cx, cy, R * 1.6, 'rgba(100, 90, 180, 0.1)', 'rgba(0,0,0,0)');
 
-    // violet mid
-    orb(
-      W * (0.55 + 0.04 * Math.cos(t * 0.19)),
-      H * (0.3 + 0.05 * Math.sin(t * 0.12)),
-      s * 0.4,
-      '160,100,255',
-      0.1
-    );
-
-    // rose accent
-    orb(
-      W * (0.15 + 0.03 * Math.sin(t * 0.21)),
-      H * (0.65 + 0.04 * Math.cos(t * 0.15)),
-      s * 0.35,
-      '255,90,140',
-      0.08
-    );
-
-    // central dark chrome core
-    var cx = W * 0.5 + Math.sin(t * 0.12) * W * 0.03;
-    var cy = H * 0.42 + Math.cos(t * 0.1) * H * 0.02;
-    var cr = s * (0.22 + 0.03 * Math.sin(t * 0.3));
-    var core = ctx.createRadialGradient(cx - cr * 0.2, cy - cr * 0.25, 0, cx, cy, cr);
-    core.addColorStop(0, 'rgba(80,70,110,0.35)');
-    core.addColorStop(0.45, 'rgba(25,20,45,0.25)');
-    core.addColorStop(1, 'rgba(8,6,16,0)');
-    ctx.fillStyle = core;
-    ctx.beginPath();
-    ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-    ctx.fill();
-
-    // specular highlight on core
-    var hi = ctx.createRadialGradient(cx - cr * 0.3, cy - cr * 0.35, 0, cx, cy, cr * 0.7);
-    hi.addColorStop(0, 'rgba(220,210,255,0.12)');
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 0.06);
+    for (var k = 0; k < 6; k++) {
+      var ang = (k / 6) * Math.PI * 2 + t * 0.2;
+      var rx = R * (0.5 + 0.22 * Math.sin(t * 0.5 + k * 1.1));
+      var ry = R * (0.38 + 0.2 * Math.cos(t * 0.45 + k * 0.9));
+      var ox = Math.cos(ang) * R * 0.18;
+      var oy = Math.sin(ang) * R * 0.14;
+      var lg = ctx.createRadialGradient(ox, oy, 0, ox, oy, Math.max(rx, ry));
+      lg.addColorStop(0, 'rgba(70, 62, 100, 0.55)');
+      lg.addColorStop(0.45, 'rgba(30, 26, 48, 0.35)');
+      lg.addColorStop(1, 'rgba(10, 8, 20, 0)');
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.ellipse(ox, oy, rx, ry, ang * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    var hi = ctx.createRadialGradient(-R * 0.28, -R * 0.32, 0, 0, 0, R * 0.85);
+    hi.addColorStop(0, 'rgba(220, 210, 255, 0.18)');
+    hi.addColorStop(0.3, 'rgba(140, 130, 200, 0.06)');
     hi.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = hi;
     ctx.beginPath();
-    ctx.arc(cx, cy, cr * 0.7, 0, Math.PI * 2);
+    ctx.arc(0, 0, R * 0.85, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
 
-    // fine dust particles
-    var n = isTouch ? 28 : 48;
-    for (var i = 0; i < n; i++) {
-      var px = (Math.sin(i * 17.13 + t * 0.07) * 0.5 + 0.5) * W;
-      var py = (Math.cos(i * 43.77 + t * 0.05) * 0.5 + 0.5) * H;
-      var a = 0.06 + 0.1 * (0.5 + 0.5 * Math.sin(t * 0.4 + i));
-      var amber = i % 3 === 0;
+    for (var i = 0; i < sparks.length; i++) {
+      var p = sparks[i];
+      p.x += Math.sin(t * p.sp + p.ph) * 0.15 * p.z;
+      p.y += Math.cos(t * p.sp * 0.8 + p.ph) * 0.12 * p.z;
+      if (p.x < -20) p.x = W + 20;
+      if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20;
+      if (p.y > H + 20) p.y = -20;
+
+      var bri = 0.15 + 0.55 * (0.5 + 0.5 * Math.sin(t * p.sp * 1.5 + p.ph));
+      var col =
+        p.kind === 'amber' ? [255, 170, 70] :
+        p.kind === 'cyan' ? [80, 230, 220] :
+        [140, 120, 255];
+
+      var sz = p.s * p.z;
       ctx.beginPath();
-      ctx.arc(px, py, 1.2 + (i % 3) * 0.5, 0, Math.PI * 2);
-      ctx.fillStyle = amber
-        ? 'rgba(255,190,90,' + a + ')'
-        : 'rgba(150,130,255,' + a + ')';
+      ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + bri.toFixed(3) + ')';
       ctx.fill();
+
+      if (bri > 0.5) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, sz * 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (bri * 0.12).toFixed(3) + ')';
+        ctx.fill();
+      }
     }
+
+    var vig = ctx.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.2, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(0,0,0,0.45)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
   }
 
   function frame(now) {
@@ -162,7 +199,7 @@
     requestAnimationFrame(frame);
   }
 
-  var cursorEl, trailC, tCtx, mouse = { x: 0, y: 0, tx: 0, ty: 0 }, trail = [];
+  var cursorEl, trailC, tCtx, cMouse = { x: 0, y: 0, tx: 0, ty: 0 }, trail = [];
   var useCursor = isIndex && !isTouch;
 
   function ensureCursor() {
@@ -191,17 +228,19 @@
     rs();
     window.addEventListener('resize', rs, { passive: true });
     window.addEventListener('pointermove', function (e) {
-      mouse.tx = e.clientX; mouse.ty = e.clientY;
+      cMouse.tx = e.clientX; cMouse.ty = e.clientY;
+      mouse.tx = e.clientX / Math.max(1, W);
+      mouse.ty = e.clientY / Math.max(1, H);
       cursorEl.classList.add('is-visible');
     }, { passive: true });
     document.addEventListener('mouseleave', function () {
       cursorEl.classList.remove('is-visible');
     });
     (function loop() {
-      mouse.x += (mouse.tx - mouse.x) * 0.22;
-      mouse.y += (mouse.ty - mouse.y) * 0.22;
-      cursorEl.style.transform = 'translate(' + mouse.x + 'px,' + mouse.y + 'px) translate(-50%,-50%)';
-      trail.push({ x: mouse.x, y: mouse.y, life: 1 });
+      cMouse.x += (cMouse.tx - cMouse.x) * 0.22;
+      cMouse.y += (cMouse.ty - cMouse.y) * 0.22;
+      cursorEl.style.transform = 'translate(' + cMouse.x + 'px,' + cMouse.y + 'px) translate(-50%,-50%)';
+      trail.push({ x: cMouse.x, y: cMouse.y, life: 1 });
       while (trail.length > 14) trail.shift();
       if (tCtx) {
         tCtx.clearRect(0, 0, W, H);
@@ -221,6 +260,11 @@
       requestAnimationFrame(loop);
     })();
   }
+
+  window.addEventListener('pointermove', function (e) {
+    mouse.tx = e.clientX / Math.max(1, window.innerWidth);
+    mouse.ty = e.clientY / Math.max(1, window.innerHeight);
+  }, { passive: true });
 
   function start() {
     ensure();
