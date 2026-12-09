@@ -10,90 +10,65 @@ if (window.location.hostname === 'nexusroleplay.ru' || window.location.hostname 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05040a">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="aurora.css">
 <link rel="stylesheet" href="site-extras.css">
 <script src="config.js"></script>
 <title>Команда — Nexus RP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#05040a;--text:#f4f0ff;--muted:#a39bb8;--gold:#e8c87a;--gold-bright:#f5d98a}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.55}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1140px,calc(100% - 32px));margin:0 auto}
-.glass{background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.035));backdrop-filter:blur(50px) saturate(200%) brightness(1.12);-webkit-backdrop-filter:blur(50px) saturate(200%) brightness(1.12);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.28)}
+.glass{background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.045));backdrop-filter:blur(56px) saturate(210%) brightness(1.12);-webkit-backdrop-filter:blur(56px) saturate(210%) brightness(1.12);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.32)}
 .top{position:sticky;top:12px;z-index:100;margin:12px auto 0;width:min(1140px,calc(100% - 24px));padding:8px 12px 8px 16px;border-radius:18px}
 .nav{display:flex;align-items:center;gap:10px;position:relative}
 .brand{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.03em;font-size:14px}
-.brand img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(232,200,122,.5)) brightness(1.08)}
+.brand img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(232,200,122,.5))}
 .brand b{color:var(--gold-bright)}
 .links{display:flex;gap:2px;margin-left:auto;align-items:center;position:relative}
 .links a{font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:11px;transition:.2s;white-space:nowrap}
 .links a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .links a.active{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.menu{display:none;margin-left:auto;width:44px;height:44px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;cursor:pointer;font-size:18px;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.nav-indicator{position:absolute;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#f5d98a,#c9a227);box-shadow:0 0 10px rgba(232,200,122,.55);transition:left .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.cine-header{position:relative;min-height:34vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:88px 20px 36px;text-align:center}
-.cine-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:85%;background:linear-gradient(to bottom,transparent 0%,rgba(5,4,10,.12) 30%,rgba(5,4,10,.5) 65%,rgba(5,4,10,.88) 100%);pointer-events:none}
+.menu{display:none;margin-left:auto;width:44px;height:44px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;cursor:pointer;font-size:18px;align-items:center;justify-content:center}
+.cine-header{position:relative;min-height:30vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:88px 20px 36px;text-align:center}
+.cine-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:85%;background:linear-gradient(to bottom,transparent,rgba(5,4,10,.88));pointer-events:none}
 .cine-header .inner{position:relative;z-index:2;max-width:640px}
 .cine-header .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .cine-header h1{font-family:Unbounded,sans-serif;font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:14px}
-.cine-header h1 span{background:linear-gradient(135deg,#fff 10%,var(--gold-bright) 55%,#e8b060 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cine-header h1 span{background:linear-gradient(135deg,#fff 10%,var(--gold-bright) 55%,#e8b060);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .cine-header .lead{color:var(--muted);font-size:1.02rem;max-width:480px;margin:0 auto}
 .footer{padding:24px 0 36px;border-top:1px solid rgba(255,255,255,.05)}
 .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
 .footer-row span:last-child{color:var(--gold)}
-.page-loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(2,2,8,.8);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transition:.35s}
-.page-loader.active{opacity:1;visibility:visible}
-.loader-box{width:min(360px,calc(100% - 32px));padding:32px 28px;border-radius:22px;text-align:center}
-.loader-spinner{width:40px;height:40px;margin:0 auto 16px;border:2px solid rgba(232,200,122,.15);border-top-color:var(--gold-bright);border-radius:50%;animation:spin .75s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loader-title{font-family:Unbounded,sans-serif;font-size:.95rem;font-weight:600;margin-bottom:6px;color:var(--gold-bright)}
-.loader-sub{font-size:13px;color:var(--muted)}
-@media(max-width:900px){.nav-indicator{display:none!important}.menu{display:flex}.links{display:none;position:fixed;top:72px;left:12px;right:12px;flex-direction:column;gap:6px;padding:14px;border-radius:18px;z-index:999;background:rgba(6,5,14,.97)!important;backdrop-filter:blur(40px);border:1px solid rgba(255,255,255,.14)}.links.open{display:flex!important}.links a{display:flex;width:100%;padding:15px 16px;font-size:15px;border-radius:14px}.links a.active{background:linear-gradient(135deg,rgba(232,200,122,.16),rgba(100,50,180,.12));color:#f5d98a}.cine-header{min-height:30vh;padding:72px 16px 28px}}
-
 .team-meta{text-align:center;color:var(--muted);font-size:13px;margin:-8px 0 28px}
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 auto 80px;max-width:960px}
 .member{padding:28px 22px;border-radius:20px;text-align:center;transition:.3s;cursor:pointer;position:relative;overflow:hidden}
-.member:hover{transform:translateY(-5px);border-color:rgba(232,200,122,.35);box-shadow:0 16px 40px rgba(0,0,0,.4)}
-.member::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(232,200,122,.12),transparent 55%);opacity:.7;pointer-events:none}
-.avatar-wrap{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;padding:3px;background:linear-gradient(145deg,rgba(232,200,122,.55),rgba(100,50,180,.35));box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 20px rgba(232,200,122,.15);position:relative;z-index:1}
+.member:hover{transform:translateY(-5px);border-color:rgba(232,200,122,.35)}
+.avatar-wrap{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;padding:3px;background:linear-gradient(145deg,rgba(232,200,122,.55),rgba(100,50,180,.35));box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(5,4,10,.6);background:#1a1528}
-.member h3{font-family:Unbounded,sans-serif;font-size:1.12rem;font-weight:700;margin-bottom:8px;position:relative;z-index:1}
-.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:10px;position:relative;z-index:1}
+.member h3{font-family:Unbounded,sans-serif;font-size:1.12rem;font-weight:700;margin-bottom:8px}
+.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:10px}
 .role{font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:rgba(232,200,122,.12);color:var(--gold-bright);border:1px solid rgba(232,200,122,.22)}
-.member p{color:var(--muted);font-size:.88rem;position:relative;z-index:1}
-.team-empty,.team-loading{text-align:center;padding:48px 20px;color:var(--muted);grid-column:1/-1}
-.team-empty b{color:var(--gold)}
-
-/* profile modal */
+.member p{color:var(--muted);font-size:.88rem}
+.team-empty{text-align:center;padding:40px;border-radius:18px;grid-column:1/-1;color:var(--muted)}
 .modal-bg{position:fixed;inset:0;z-index:200;background:rgba(2,2,10,.72);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
 .modal-bg.open{opacity:1;visibility:visible}
-.modal{width:min(420px,100%);padding:28px 24px;border-radius:22px;text-align:center;transform:translateY(12px) scale(.96);transition:.35s cubic-bezier(.22,1,.36,1)}
-.modal-bg.open .modal{transform:none}
+.modal{width:min(420px,100%);padding:28px 24px;border-radius:22px;text-align:center}
 .modal .avatar-wrap{width:110px;height:110px}
 .modal h2{font-family:Unbounded,sans-serif;font-size:1.35rem;margin:4px 0 6px}
 .modal .uname{color:var(--muted);font-size:13px;margin-bottom:12px}
-.modal .roles{margin-bottom:16px}
 .modal .close{margin-top:18px;padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:600 13px Manrope,sans-serif;cursor:pointer}
-.modal .close:hover{background:rgba(255,255,255,.1)}
+@media(max-width:900px){.menu{display:flex}.links{display:none;position:fixed;top:72px;left:12px;right:12px;flex-direction:column;gap:6px;padding:14px;border-radius:18px;z-index:999;background:rgba(6,5,14,.97)!important}.links.open{display:flex!important}.links a{display:flex;width:100%;padding:15px 16px}}
 </style>
 </head>
 <body>
-<div class="page-loader" id="pageLoader">
-  <div class="loader-box glass">
-    <div class="loader-spinner"></div>
-    <div class="loader-title" id="loaderTitle">Инициализация...</div>
-    <div class="loader-sub" id="loaderSub">Подготовка перехода</div>
-  </div>
-</div>
 <header class="top glass">
   <nav class="nav">
     <a class="brand" href="index.html"><img src="logo.png?v=2" alt="Nexus"> NEXUS <b>RP</b></a>
-    <button type="button" class="menu" aria-label="Меню" aria-expanded="false">☰</button>
+    <button type="button" class="menu" aria-label="Меню">☰</button>
     <div class="links">
       <a href="index.html">Главная</a>
       <a href="donate.html">Донат</a>
@@ -110,26 +85,20 @@ a{color:inherit;text-decoration:none}
 <section class="cine-header"><div class="inner">
   <div class="kicker">О ПРОЕКТЕ</div>
   <h1><span>Команда</span></h1>
-  <p class="lead">Люди, которые создают и развивают Roblox-проект Nexus RP. Синхронизация с Discord.</p>
+  <p class="lead">Синхронизация с Discord · Nexus RP</p>
 </div></section>
 
 <div class="wrap">
   <div class="team-meta" id="teamMeta">Загрузка…</div>
-  <div class="team-grid" id="teamGrid">
-    <div class="team-loading">Подтягиваем состав из Discord…</div>
-  </div>
+  <div class="team-grid" id="teamGrid"></div>
 </div>
 
-<div class="modal-bg" id="profileModal" role="dialog" aria-modal="true">
-  <div class="modal glass" id="profileCard"></div>
-</div>
+<div class="modal-bg" id="profileModal"><div class="modal glass" id="profileCard"></div></div>
 
-<footer class="footer">
-  <div class="wrap footer-row">
-    <span>© 2026 NEXUS RP · Roblox RolePlay</span>
-    <span>Твоя новая история.</span>
-  </div>
-</footer>
+<footer class="footer"><div class="wrap footer-row">
+  <span>© 2026 NEXUS RP · Roblox RolePlay</span>
+  <span>Твоя новая история.</span>
+</div></footer>
 
 <script src="site.js" defer></script>
 <script src="aurora.js" defer></script>
@@ -137,55 +106,31 @@ a{color:inherit;text-decoration:none}
 (function () {
   var btn = document.querySelector('.menu'), links = document.querySelector('.links');
   if (btn && links) {
-    var ignore = false;
-    function close() { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
-    function open() { links.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-    function toggle() { if (links.classList.contains('open')) close(); else open(); }
-    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (ignore) { ignore = false; return; } toggle(); });
-    btn.addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); ignore = true; toggle(); }, { passive: false });
+    btn.addEventListener('click', function () { links.classList.toggle('open'); });
     document.addEventListener('click', function (e) {
       if (!links.classList.contains('open')) return;
       if (links.contains(e.target) || btn.contains(e.target)) return;
-      close();
+      links.classList.remove('open');
     });
-    links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
   }
-})();
 
-(function () {
-  function setup() {
-    if (window.matchMedia('(max-width:900px)').matches) return;
-    var links = document.querySelector('.links');
-    if (!links || links.querySelector('.nav-indicator')) return;
-    var items = [].slice.call(links.querySelectorAll('a'));
-    if (!items.length) return;
-    var ind = document.createElement('div');
-    ind.className = 'nav-indicator';
-    links.appendChild(ind);
-    function moveTo(el) {
-      if (!el) return;
-      var lr = links.getBoundingClientRect(), er = el.getBoundingClientRect();
-      ind.style.width = Math.max(14, er.width - 6) + 'px';
-      ind.style.left = (er.left - lr.left + 3) + 'px';
-    }
-    function active() { return links.querySelector('a.active') || items[0]; }
-    requestAnimationFrame(function () { moveTo(active()); });
-    setTimeout(function () { moveTo(active()); }, 80);
-    window.addEventListener('resize', function () {
-      if (!window.matchMedia('(max-width:900px)').matches) moveTo(active());
-    });
-    items.forEach(function (a) { a.addEventListener('mouseenter', function () { moveTo(a); }); });
-    links.addEventListener('mouseleave', function () { moveTo(active()); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
-  else setup();
-})();
+  // fallback if fetch fails (file:// or cache) — same as last Discord sync
+  var FALLBACK = {
+    updated_iso: '2026-12-09T13:46:37Z',
+    count: 4,
+    guild: 'Nexus RP',
+    members: [
+      { display_name: 'probablywornet', username: 'probablywornet', avatar: 'https://cdn.discordapp.com/avatars/1006866784202276874/2cae9d250efa6f7aaa60b1b4906f7a94.png?size=256', roles: ['Владелец', 'Учредительный совет', 'Команда разработки'] },
+      { display_name: 'coldcash', username: 'coldcsh', avatar: 'https://cdn.discordapp.com/embed/avatars/5.png?size=256', roles: ['Учредительный совет', 'Команда разработки'] },
+      { display_name: 'moxitopc', username: 'moxitopc', avatar: 'https://cdn.discordapp.com/avatars/964878692402729011/31603bf500e41c4cc0f3b8c3b2cf0f78.png?size=256', roles: ['Учредительный совет', 'Команда разработки'] },
+      { display_name: 'PR/HR ✦ Media', username: 'med1aprod', avatar: 'https://cdn.discordapp.com/avatars/784821076316258354/070001cc8025ac6aad97c4b779032726.png?size=256', roles: ['Операционный директор', 'Команда разработки', 'PR менеджер'] }
+    ]
+  };
 
-(function () {
   var ROLE_DESC = {
     'Владелец': 'Основатель проекта, стратегия и развитие.',
     'Учредительный совет': 'Стратегическое управление и решения по проекту.',
-    'Операционный директор': 'Операционное управление и координация процессов.',
+    'Операционный директор': 'Операционное управление и координация.',
     'Команда разработки': 'Техническая часть сайта, бота и инфраструктуры.',
     'PR менеджер': 'Публичный образ, контент и коммуникации.'
   };
@@ -200,46 +145,32 @@ a{color:inherit;text-decoration:none}
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
-
   function describe(roles) {
     if (!roles || !roles.length) return 'Участник команды Nexus RP.';
-    for (var i = 0; i < roles.length; i++) {
-      if (ROLE_DESC[roles[i]]) return ROLE_DESC[roles[i]];
-    }
+    for (var i = 0; i < roles.length; i++) if (ROLE_DESC[roles[i]]) return ROLE_DESC[roles[i]];
     return 'Участник команды Nexus RP · Discord.';
   }
-
   function openProfile(m) {
-    var rolesHtml = (m.roles || []).map(function (r) {
-      return '<span class="role">' + esc(r) + '</span>';
-    }).join('');
     modalCard.innerHTML =
       '<div class="avatar-wrap"><img class="avatar-img" src="' + esc(m.avatar) + '" alt=""></div>' +
       '<h2>' + esc(m.display_name || m.username) + '</h2>' +
       '<div class="uname">@' + esc(m.username) + '</div>' +
-      '<div class="roles">' + rolesHtml + '</div>' +
+      '<div class="roles">' + (m.roles || []).map(function (r) { return '<span class="role">' + esc(r) + '</span>'; }).join('') + '</div>' +
       '<p>' + esc(describe(m.roles)) + '</p>' +
       '<button type="button" class="close" id="closeProfile">Закрыть</button>';
     modalBg.classList.add('open');
-    document.getElementById('closeProfile').onclick = closeProfile;
+    document.getElementById('closeProfile').onclick = function () { modalBg.classList.remove('open'); };
   }
-
-  function closeProfile() { modalBg.classList.remove('open'); }
-  modalBg.addEventListener('click', function (e) { if (e.target === modalBg) closeProfile(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeProfile(); });
+  modalBg.addEventListener('click', function (e) { if (e.target === modalBg) modalBg.classList.remove('open'); });
 
   function render(data) {
     var members = (data && data.members) || [];
     if (!members.length) {
-      grid.innerHTML = '<div class="team-empty glass" style="padding:40px;border-radius:18px">Пока никого нет в <b>team.json</b>.<br>Бот обновит список после синхронизации с Discord.</div>';
-      meta.textContent = 'Ожидаем первую синхронизацию с Discord';
+      grid.innerHTML = '<div class="team-empty glass">Список пуст. Запусти <b>/sync_team</b> в Discord.</div>';
+      meta.textContent = 'Нет данных';
       return;
     }
-    if (data.updated_iso) {
-      meta.textContent = 'Обновлено: ' + data.updated_iso + ' · ' + data.count + ' чел. · ' + (data.guild || 'Nexus RP');
-    } else {
-      meta.textContent = data.count + ' участников';
-    }
+    meta.textContent = (data.updated_iso ? 'Обновлено: ' + data.updated_iso + ' · ' : '') + members.length + ' чел. · ' + (data.guild || 'Nexus RP');
     grid.innerHTML = '';
     members.forEach(function (m) {
       var art = document.createElement('article');
@@ -247,56 +178,28 @@ a{color:inherit;text-decoration:none}
       art.innerHTML =
         '<div class="avatar-wrap"><img class="avatar-img" src="' + esc(m.avatar) + '" alt="" loading="lazy"></div>' +
         '<h3>' + esc(m.display_name || m.username) + '</h3>' +
-        '<div class="roles">' + (m.roles || []).map(function (r) {
-          return '<span class="role">' + esc(r) + '</span>';
-        }).join('') + '</div>' +
+        '<div class="roles">' + (m.roles || []).map(function (r) { return '<span class="role">' + esc(r) + '</span>'; }).join('') + '</div>' +
         '<p>' + esc(describe(m.roles)) + '</p>';
       art.addEventListener('click', function () { openProfile(m); });
       grid.appendChild(art);
     });
   }
 
-  fetch('team.json?_=' + Date.now())
-    .then(function (r) { if (!r.ok) throw new Error('no team.json'); return r.json(); })
-    .then(render)
-    .catch(function () {
-      grid.innerHTML = '<div class="team-empty glass" style="padding:40px;border-radius:18px">Не удалось загрузить <b>team.json</b>. Проверь, что бот пушит файл в репозиторий.</div>';
-      meta.textContent = 'Ошибка загрузки';
+  function tryFetch(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
     });
-})();
-
-(function () {
-  var internal = [{ title: 'Инициализация...', sub: 'Подготовка перехода' }, { title: 'Синхронизация...', sub: 'Загрузка данных Nexus' }, { title: 'Почти готово', sub: 'Формирование маршрута' }, { title: 'Переход...', sub: 'Открываем страницу' }];
-  var external = [{ title: 'Проверка безопасности...', sub: 'Анализ внешнего ресурса' }, { title: 'Верификация ссылки...', sub: 'Защита соединения' }, { title: 'Готово', sub: 'Безопасный переход' }];
-  function run(href, ext) {
-    var loader = document.getElementById('pageLoader'), titleEl = document.getElementById('loaderTitle'), subEl = document.getElementById('loaderSub');
-    if (!loader) { if (ext) window.open(href, '_blank', 'noopener'); else location.href = href; return; }
-    var phrases = ext ? external : internal;
-    loader.classList.add('active');
-    var i = 0;
-    if (titleEl) titleEl.textContent = phrases[0].title;
-    if (subEl) subEl.textContent = phrases[0].sub;
-    var iv = setInterval(function () {
-      i++;
-      if (i < phrases.length) {
-        if (titleEl) titleEl.textContent = phrases[i].title;
-        if (subEl) subEl.textContent = phrases[i].sub;
-      }
-    }, ext ? 400 : 280);
-    setTimeout(function () {
-      clearInterval(iv);
-      if (ext) { window.open(href, '_blank', 'noopener'); loader.classList.remove('active'); }
-      else location.href = href;
-    }, ext ? (1100 + Math.random() * 400) : (650 + Math.random() * 350));
   }
-  document.querySelectorAll('a[href]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      var href = link.getAttribute('href');
-      if (!href || href.charAt(0) === '#') return;
-      if (link.hasAttribute('data-external') || /^https?:\/\//i.test(href)) { e.preventDefault(); run(href, true); return; }
-      if (/\.html($|\?|#)/.test(href)) { e.preventDefault(); run(href, false); }
-    });
-  });
+
+  // try relative, absolute, then fallback
+  tryFetch('team.json?_=' + Date.now())
+    .catch(function () { return tryFetch('/team.json?_=' + Date.now()); })
+    .then(function (data) {
+      if (data && data.members && data.members.length) render(data);
+      else render(FALLBACK);
+    })
+    .catch(function () { render(FALLBACK); });
 })();
 </script>
 </body>

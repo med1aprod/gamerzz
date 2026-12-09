@@ -9,59 +9,14 @@
       var head = document.head || document.getElementsByTagName('head')[0];
       if (!head) return;
       var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
-      var map = {
-        '/': {
-          title: 'Nexus RP — Roblox RolePlay сервер | Официальный сайт',
-          desc: 'Nexus RP — премиальный Roblox RolePlay проект. Правила, донат, Discord, новости, n.ai помощник.',
-          kw: 'Nexus RP, Roblox RP, Roblox RolePlay, nexus roleplay'
-        },
-        '/index.html': {
-          title: 'Nexus RP — Roblox RolePlay сервер | Официальный сайт',
-          desc: 'Nexus RP — премиальный Roblox RolePlay проект.',
-          kw: 'Nexus RP, Roblox RolePlay'
-        },
-        '/rules.html': {
-          title: 'Правила Nexus RP | Roblox RolePlay',
-          desc: 'Официальные правила Nexus RP.',
-          kw: 'правила nexus rp'
-        },
-        '/donate.html': {
-          title: 'Донат Nexus ELITE | Nexus RP',
-          desc: 'Поддержать Roblox-проект Nexus RP.',
-          kw: 'донат nexus rp'
-        },
-        '/discord.html': {
-          title: 'Discord Nexus RP',
-          desc: 'Официальный Discord Nexus RP.',
-          kw: 'discord nexus rp'
-        },
-        '/news.html': {
-          title: 'Новости Nexus RP',
-          desc: 'Новости Nexus RP.',
-          kw: 'новости nexus rp'
-        },
-        '/team.html': {
-          title: 'Команда Nexus RP',
-          desc: 'Команда Nexus RP: синхронизация с Discord.',
-          kw: 'команда nexus rp'
-        },
-        '/faq.html': {
-          title: 'FAQ Nexus RP',
-          desc: 'Частые вопросы Nexus RP.',
-          kw: 'faq nexus rp'
-        },
-        '/m/nexus/intelligence.html': {
-          title: 'n.ai — Nexus Intelligence',
-          desc: 'n.ai — интеллект Nexus RP.',
-          kw: 'n.ai'
-        }
+      var page = {
+        title: document.title || 'Nexus RP',
+        desc: 'Nexus RP — Roblox RolePlay проект.',
+        kw: 'Nexus RP, Roblox RolePlay'
       };
-      var page = map[path] || map[path + '.html'] || map['/'];
-      if (path.indexOf('intelligence') !== -1) page = map['/m/nexus/intelligence.html'];
       var origin = location.origin || 'https://play.nexusroleplay.ru';
       var url = origin + (path === '/' ? '/' : path);
       var img = origin + '/favicon-144.png';
-
       function add(attr, key, val) {
         if (!val) return;
         var m = document.createElement('meta');
@@ -71,22 +26,11 @@
         m.setAttribute('content', val);
         head.appendChild(m);
       }
-
       add('name', 'description', page.desc);
-      add('name', 'keywords', page.kw);
-      add('name', 'author', 'Nexus RP');
-      add('name', 'robots', 'index, follow');
       add('name', 'theme-color', '#05040a');
-      add('property', 'og:type', 'website');
-      add('property', 'og:locale', 'ru_RU');
-      add('property', 'og:site_name', 'Nexus RP');
       add('property', 'og:title', page.title);
-      add('property', 'og:description', page.desc);
       add('property', 'og:url', url);
       add('property', 'og:image', img);
-      add('name', 'twitter:card', 'summary');
-      add('name', 'twitter:title', page.title);
-      add('name', 'twitter:description', page.desc);
     } catch (e) {}
   }
 
@@ -96,18 +40,31 @@
     var lastY = window.scrollY || 0;
     var ticking = false;
     var hidden = false;
+    var compact = false;
 
     function update() {
       ticking = false;
       var y = window.scrollY || document.documentElement.scrollTop || 0;
       var dy = y - lastY;
 
-      if (y < 24) {
+      // compact pill after a bit of scroll
+      if (y > 40) {
+        if (!compact) {
+          header.classList.add('is-compact');
+          compact = true;
+        }
+      } else if (compact) {
+        header.classList.remove('is-compact');
+        compact = false;
+      }
+
+      // hide only when scrolling down further
+      if (y < 20) {
         if (hidden) {
           header.classList.remove('is-hidden');
           hidden = false;
         }
-      } else if (dy > 6 && y > 80) {
+      } else if (dy > 8 && y > 120) {
         if (!hidden) {
           header.classList.add('is-hidden');
           hidden = true;
@@ -131,27 +88,13 @@
         requestAnimationFrame(update);
       }
     }, { passive: true });
+    update();
   }
 
   function patchUI() {
     try {
       injectSeo();
       bindHeaderHide();
-      if (!document.querySelector('link[href*="favicon-120"]')) {
-        var head = document.head || document.getElementsByTagName('head')[0];
-        function addIcon(href, sizes, rel) {
-          var l = document.createElement('link');
-          l.rel = rel || 'icon';
-          l.type = 'image/png';
-          if (sizes) l.sizes = sizes;
-          l.href = href;
-          head.appendChild(l);
-        }
-        addIcon('/favicon.png', '32x32');
-        addIcon('/favicon-120.png', '120x120');
-        addIcon('/favicon-144.png', '144x144');
-        addIcon('/apple-touch-icon.png', null, 'apple-touch-icon');
-      }
       document.querySelectorAll('a[href*="intelligence"]').forEach(function (a) {
         if (/intelligence/i.test(a.textContent) || a.textContent.trim() === 'Intelligence') {
           a.textContent = 'n.ai';
@@ -175,7 +118,6 @@
     var sep = API.indexOf('?') >= 0 ? '&' : '?';
     return fetch(API + sep + 'action=public')
       .then(function (r) { return r.json(); })
-      .then(function (d) { return d; })
       .catch(function () { return null; });
   }
 
@@ -194,15 +136,10 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
-  function goHardRedirect() {
-    if (location.pathname.indexOf('not-approved') !== -1) return;
-    location.replace('/not-approved.html');
-  }
-
   function applyPublicData(d) {
     if (!d || !d.ok) return;
     if (d.maintenance === 'hard') {
-      goHardRedirect();
+      if (location.pathname.indexOf('not-approved') === -1) location.replace('/not-approved.html');
       return;
     }
     if (d.maintenance === 'soft') showSoft(d.soft_text);
@@ -223,19 +160,13 @@
             '<p>' + esc(n.body) + '</p></div></article>'
           );
         }).join('');
-      } else {
-        list.innerHTML = '<p class="muted" style="text-align:center;padding:24px;color:var(--muted)">Пока нет опубликованных новостей.</p>';
       }
       bindTilt();
     }
-
-    document.querySelectorAll('[data-discord-invite]').forEach(function (a) {
-      if (d.discord_invite) a.href = d.discord_invite;
-    });
   }
 
   function bindTilt() {
-    document.querySelectorAll('.tilt-card, .glass.card, .member, .feat, .faq-item, .rule-card, .donate-card, .discord-card, .news-card, .loader-box').forEach(function (card) {
+    document.querySelectorAll('.tilt-card, .glass.card, .member, .feat, .faq-item, .rule-card, .donate-card, .discord-card, .news-card').forEach(function (card) {
       if (card._tiltBound) return;
       if (card.closest && card.closest('.top')) return;
       card._tiltBound = true;
@@ -257,22 +188,7 @@
     patchUI();
     var path = location.pathname || '';
     if (path.indexOf('adminroleplay') !== -1) return;
-    if (path.indexOf('not-approved') !== -1) {
-      fetchPublic().then(function (d) {
-        if (!d || !d.ok) return;
-        if (d.maintenance !== 'hard') {
-          location.replace('/');
-          return;
-        }
-        var t = document.getElementById('naTitle');
-        var p = document.getElementById('naText');
-        if (t && d.hard_title) t.textContent = d.hard_title;
-        if (p && d.hard_text) p.textContent = d.hard_text;
-        var a = document.getElementById('naDiscord');
-        if (a && d.discord_invite) a.href = d.discord_invite;
-      });
-      return;
-    }
+    if (path.indexOf('not-approved') !== -1) return;
     bindTilt();
     fetchPublic().then(applyPublicData);
   }
