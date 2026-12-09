@@ -29,6 +29,12 @@
       v.setAttribute('aria-hidden', 'true');
       document.body.prepend(v);
     }
+    if (!document.getElementById('nexus-prism-layer')) {
+      var prism = document.createElement('div');
+      prism.id = 'nexus-prism-layer';
+      prism.setAttribute('aria-hidden', 'true');
+      document.body.prepend(prism);
+    }
   }
   function resize() {
     if (!canvas) return;
