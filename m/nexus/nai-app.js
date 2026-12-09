@@ -3,7 +3,7 @@
   var MISTRAL_BASE = "https://api.mistral.ai/v1";
   var GROQ_BASE = "https://api.groq.com/openai/v1";
   var MISTRAL_MODEL = (CFG && CFG.mistralModel) || "mistral-small-latest";
-  var GROQ_MODEL = (CFG && CFG.groqModel) || "llama-3.3-70b-versatile";
+  var GROQ_MODEL = (CFG && CFG.groqModel) || "openai/gpt-oss-120b";
   var SYSTEM = [
     "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay) от создателей проекта.",
     "Имя только n.ai. Никогда не называй Llama, Qwen, Meta, Groq, OpenAI, ChatGPT, Mistral, Claude.",
