@@ -12,30 +12,21 @@ NEXUS RP — быстрая проверка сайта с GitHub
    npx --yes serve .
    (появится локальный адрес вида http://localhost:3000)
 
-Бесплатный хостинг из GitHub (рекомендуется)
---------------------------------------------
-Самый простой и «вечный» free для статики:
+Хостинг (нужен для работы n.ai)
+--------------------------------
+В репозитории есть vercel.json и серверный маршрут api/nai.js.
+Для полноценной работы n.ai проект нужно развернуть на Vercel:
 
-1) Cloudflare Pages  https://pages.cloudflare.com
-   - Sign in with GitHub
-   - Create project → Connect med1aprod/gamerzz
-   - Framework preset: None
-   - Build command: (пусто)
-   - Output directory: /
-   - Deploy
-   Получишь URL вида *.pages.dev — можно смотреть фоны сразу.
+1) Подключить репозиторий med1aprod/gamerzz к Vercel.
+2) Framework Preset: Other; Root Directory: ./; Build Command не нужен.
+3) В Project Settings → Environment Variables добавить GROQ_API_KEY.
+   Значение ключа вводится только в панели хостинга. Не добавляй его в config.js,
+   HTML, JavaScript, GitHub или сообщения.
+4) После добавления переменной выполнить новый Deploy.
 
-2) Netlify Drop (ещё быстрее без настроек)
-   https://app.netlify.com/drop
-   - Перетащи папку с сайтом или ZIP
-   - Мгновенный preview-URL
-
-3) GitHub Pages
-   Settings → Pages → Deploy from branch → main → / (root)
-   URL: https://med1aprod.github.io/gamerzz/
-
-Railway тоже умеет статику, но для чистого HTML/CSS/JS
-Cloudflare Pages / Netlify проще и без лимита трафика на статику.
+Статические хостинги и GitHub Pages не запускают api/nai.js как Vercel Function.
+На них страница откроется, но запрос /api/nai будет возвращать 404.
+Не используй Cloudflare для этой конфигурации.
 
 Onreza / play.nexusroleplay.ru
 ------------------------------
