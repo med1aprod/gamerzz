@@ -235,6 +235,31 @@ a{color:inherit;text-decoration:none}
 .send:disabled{opacity:.4}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(12px);padding:12px 16px;border-radius:12px;z-index:100;background:rgba(30,8,14,.95);border:1px solid rgba(255,100,120,.4);color:#ffc4cc;font-size:13px;opacity:0;transition:.3s;max-width:90vw}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Premium threaded thinking bubble */
+.scroll{gap:16px;overflow-x:hidden;padding:20px 18px 22px;scroll-padding-bottom:24px}
+.thinking{display:none;position:relative;align-self:flex-start;width:min(100%,680px);max-width:100%;min-width:0;box-sizing:border-box;z-index:1;overflow:visible;padding:17px 18px 15px;border-radius:19px;border-bottom-left-radius:6px;background:linear-gradient(135deg,rgba(18,24,42,.94),rgba(28,19,48,.88));border:1px solid rgba(125,153,255,.34);box-shadow:0 12px 36px rgba(0,0,0,.28),0 0 34px rgba(92,104,255,.16),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
+.thinking.on{display:block;animation:thinkingEnter .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes thinkingEnter{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.thinking:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(115deg,rgba(95,218,255,.65),rgba(153,112,255,.22),rgba(255,184,104,.48),rgba(95,218,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.thinking:after{content:"";position:absolute;left:-15%;top:0;width:32%;height:100%;border-radius:50%;background:rgba(111,142,255,.16);filter:blur(30px);animation:thinkAura 3.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes thinkAura{to{left:78%;background:rgba(94,222,224,.18)}}
+.thinking-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.thinking-orb{width:36px;height:36px;flex:0 0 36px;border-radius:13px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,rgba(94,213,255,.18),rgba(166,111,255,.17));border:1px solid rgba(140,188,255,.34);box-shadow:0 0 24px rgba(103,147,255,.16)}
+.thinking-orb:before{content:"";position:absolute;inset:-5px;border-radius:16px;background:conic-gradient(from 0deg,transparent,rgba(110,231,255,.65),rgba(186,133,255,.55),transparent);filter:blur(7px);animation:thinkSpin 4s linear infinite}
+@keyframes thinkSpin{to{transform:rotate(360deg)}}
+.thinking-orb i{position:relative;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#70e7ff 48%,#987aff);box-shadow:0 0 18px rgba(110,231,255,.9)}
+.thinking-label{font-family:Unbounded,Manrope,sans-serif;font-size:12px;font-weight:700;background:linear-gradient(90deg,#fff,#80eaff,#c6a5ff,#f4d08b);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gshift 4s linear infinite}
+.thinking-hint{margin-top:5px;font-size:9px;font-weight:800;letter-spacing:.18em;color:rgba(202,211,240,.6)}
+.thinking-wave{position:relative;z-index:1;display:flex;align-items:center;gap:5px;height:18px;padding-left:2px}
+.thinking-wave span{width:4px;height:6px;border-radius:9px;background:linear-gradient(180deg,#83edff,#a98cff);box-shadow:0 0 10px rgba(115,204,255,.35);animation:thinkBars .95s ease-in-out infinite}
+.thinking-wave span:nth-child(2){animation-delay:.1s}.thinking-wave span:nth-child(3){animation-delay:.2s}.thinking-wave span:nth-child(4){animation-delay:.3s}.thinking-wave span:nth-child(5){animation-delay:.4s}.thinking-wave span:nth-child(6){animation-delay:.5s}.thinking-wave span:nth-child(7){animation-delay:.6s}
+@keyframes thinkBars{0%,100%{height:5px;opacity:.55}50%{height:17px;opacity:1}}
+.ai-disclaimer{display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:12px;background:linear-gradient(110deg,rgba(110,231,255,.055),rgba(180,160,255,.055));border:1px solid rgba(150,164,220,.13);color:rgba(205,207,226,.67);font-size:10px;line-height:1.55}
+.ai-disclaimer b{color:#91eaff;font-weight:800}.ai-disclaimer strong{color:#e8d6a8;font-weight:700}
+.ai-disclaimer-mark{width:16px;height:16px;flex:0 0 16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#9deaff;background:rgba(110,231,255,.12);border:1px solid rgba(110,231,255,.24)}
+@media(max-width:600px){.scroll{padding:14px 11px 20px;gap:13px}.thinking{padding:14px}.ai-disclaimer{font-size:9px}}
+
 </style>
 </head>
 <body class="page-nai">
@@ -307,6 +332,7 @@ a{color:inherit;text-decoration:none}
 <script src="/config.js"></script>
 <script src="/aurora.js" defer></script>
 <script src="/site.js" defer></script>
-<script src="/m/nexus/nai-app.js"></script>
+<script src="/m/nexus/nai-knowledge.js"></script>
+<script src="/m/nexus/nai-app.js?v=20261209-pgo5"></script>
 </body>
 </html>

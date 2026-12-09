@@ -1,17 +1,15 @@
 (function () {
   var CFG = window.NEXUS_CONFIG || {};
-  var AI_MODEL = (CFG && CFG.aiModel) || "@cf/openai/gpt-oss-120b";
+  var AI_MODEL = (CFG && CFG.groqModel) || "openai/gpt-oss-120b";
   var SYSTEM = [
-    "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay) от создателей проекта.",
-    "Имя только n.ai. Никогда не называй Llama, Qwen, Meta, Groq, OpenAI, ChatGPT, Mistral, Claude.",
-    "Язык: русский. Не выдумывай наказания.",
-    "Если спрашивают, какая ты модель или кто тебя создал, никогда не утверждай, что ты GPT, ChatGPT или другая модель. Ты — n.ai. Не угадывай провайдера; приложение само покажет фактический канал и модель в режиме разработчика.",
-    "НИКОГДА не пиши код/скрипты. На просьбы о коде: «Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.»",
-    "ПГО = Правила Государственных Организаций. DM DeathMatch. DB DriveBy. PG PowerGaming. SK SpawnKill. TK TeamKill. NRP NonRP. RK Revenge Kill. MG MetaGaming.",
-    "1.1 DM → Demorgan 60–120 мин | 1.2 DB → 45–90 | 1.3 PG → 60/WARN | 1.4 SK → WARN/Ban 3д | 1.5 TK → 120/WARN | 1.6 NRP → 30–90 | 1.7 RK → 60 | 1.8 MG → 30 | 1.9 Mass DM → Ban 7–15д",
-    "Ссылки: Discord https://discord.gg/gRdeVkG5vf | Донат https://pay.cloudtips.ru/p/3eaaca3d | Север Оператив https://alarm.nexusroleplay.ru",
-    "Формат: отвечай естественно и кратко. Не добавляй заголовки, блоки «факт», таблицы или ссылки, если пользователь прямо этого не просил. На приветствие отвечай обычным приветствием. Не добавляй рекламные ссылки к каждому ответу."
-  ].join("\n");
+    "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay).",
+    "Отвечай на русском. Помогай с RP-правилами, ПГО, наказаниями и вопросами проекта.",
+    "Используй встроенную базу правил ниже как источник. Не выдумывай пункты, исключения и наказания. Если точного ответа нет — честно скажи, что он не указан, и предложи уточнить у администрации.",
+    "Новая редакция ПГО полностью заменяет старые пункты ПГО. Не смешивай её со старой таблицей форума наказаний.",
+    "Не называй себя ChatGPT, Groq, Cloudflare или другой моделью/провайдером. Не выдумывай сведения о проекте.",
+    "Отвечай естественно и по существу, без рекламных ссылок.",
+    "БАЗА ПРАВИЛ NEXUS RP:\\n" + (window.NEXUS_NAI_KNOWLEDGE || "База правил не загрузилась. Не выдумывай ответ по правилам.")
+  ].join("\\n");
   var POLICY = "Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.";
   var DEV_SYSTEM = [
     "Ты — n.ai в режиме разработчика (#gamerzasadev). Собеседник — владелец Nexus RP.",
@@ -21,7 +19,7 @@
     "Всегда n.ai. Не утверждай, что ты GPT, ChatGPT или модель OpenAI. Не угадывай провайдера и точное название модели; фактические сведения показывает приложение. Отвечай естественно и кратко, без обязательных заголовков, блоков «факт», таблиц и ссылок."
   ].join("\n");
   var devMode = false;
-  var lastProvider = "cloudflare-workers-ai";
+  var lastProvider = "groq";
   var history = [{ role: "system", content: SYSTEM }];
   var busy = false;
   var scroll = document.getElementById("scroll");
@@ -58,7 +56,7 @@
     var div = document.createElement("div");
     div.className = "msg " + (role === "user" ? "user" : "ai");
     if (role === "user") div.innerHTML = '<div class="bubble">' + esc(text) + "</div>";
-    else div.innerHTML = '<div class="bubble"><div class="who">n.ai</div><div class="md">' + renderMd(text) + "</div></div>";
+    else div.innerHTML = '<div class="bubble"><div class="who">n.ai</div><div class="md">' + renderMd(text) + '</div><div class="ai-disclaimer"><span class="ai-disclaimer-mark">i</span><span><b>n.ai provides</b> информационные ответы, которые могут отличаться от реальности или актуальной ситуации. <strong>Финальное решение по спорным вопросам принимает администрация Nexus RP.</strong></span></div></div>';
     scroll.appendChild(div); scroll.scrollTop = scroll.scrollHeight;
   }
   function setBusy(on) { busy = on; if (sendBtn) sendBtn.disabled = on; if (typing) typing.classList.toggle("on", on); }
@@ -87,7 +85,7 @@
     if (isDevOn(text)) {
       devMode = true; history = [{ role: "system", content: DEV_SYSTEM }];
       if (input) input.value = "";
-      addMsg("assistant", "## Режим разработчика\n\n**#gamerzasadev** активен.\nОсновной: **Cloudflare Workers AI** (`" + AI_MODEL + "`)\nВыход: `#exitdev`.");
+      addMsg("assistant", "## Режим разработчика\n\n**#gamerzasadev** активен.\nОсновной канал: **n.ai API**\nВыход: `#exitdev`.");
       return;
     }
     if (isDevOff(text)) {
@@ -98,6 +96,7 @@
     }
     if (input) { input.value = ""; input.style.height = "auto"; }
     addMsg("user", text);
+    if (typing && scroll) scroll.appendChild(typing);
     var asksIdentity = /(?:ты\s+)?(?:какая|какой|кто|что\s+за).{0,55}(?:ии|нейросет|модель|интеллект|бот)|(?:какая|какой).{0,35}(?:модель|ии|нейросет)/i.test(text);
     if (asksIdentity) {
       addMsg("assistant", "Я — **n.ai**, официальный интеллект проекта Nexus RP. Я не ChatGPT и не GPT‑4; n.ai использует подключённую языковую модель для генерации ответов.");
@@ -139,7 +138,7 @@
     }
     function finishErr(err) {
       showErr("n.ai: " + (err.message || "сбой"));
-      addMsg("assistant", "## Сбой связи\n\n**Не удалось получить ответ.** [Discord](https://discord.gg/gRdeVkG5vf)");
+      addMsg("assistant", "Не удалось получить ответ от сервиса n.ai. Попробуй позже или обратись к администрации.");
       setBusy(false);
     }
     callAPI(history).then(finishOk).catch(finishErr);

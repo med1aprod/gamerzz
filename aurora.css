@@ -368,3 +368,16 @@ header.top .brand { flex: 0 0 auto; white-space: nowrap; overflow: visible !impo
 h1.hero-title { display: block; width: fit-content; max-width: 100%; overflow: visible !important; padding-right: .14em; padding-bottom: .06em; }
 @media (prefers-reduced-motion: reduce) { body::after { animation: none !important; } }
 body.page-nai::after { display: none !important; }
+
+/* Visible prismatic light field */
+html,body{background:#05040c!important}
+body:before{content:"";position:fixed;inset:-22%;z-index:0;pointer-events:none;opacity:1;background:linear-gradient(112deg,transparent 12%,rgba(66,91,255,.04) 25%,rgba(77,217,255,.36) 34%,rgba(150,104,255,.34) 40%,rgba(255,90,172,.3) 47%,rgba(255,190,90,.25) 53%,rgba(89,242,194,.3) 60%,transparent 72%),radial-gradient(ellipse 48% 42% at 12% 22%,rgba(92,73,255,.4),transparent 72%),radial-gradient(ellipse 42% 46% at 86% 76%,rgba(40,226,204,.32),transparent 74%),radial-gradient(ellipse 38% 35% at 76% 8%,rgba(255,71,153,.28),transparent 72%);background-size:220% 220%,160% 160%,170% 170%,180% 180%;background-position:0% 48%,0% 0%,100% 100%,100% 0%;filter:blur(30px) saturate(2);mix-blend-mode:screen;animation:nexusPrismFlow 16s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes nexusPrismFlow{0%{background-position:0% 48%,0% 0%,100% 100%,100% 0%;transform:translate3d(-3%,-2%,0) rotate(-6deg) scale(1.04);filter:blur(28px) saturate(1.85)}50%{background-position:52% 54%,45% 65%,45% 20%,30% 85%;transform:translate3d(1%,2%,0) rotate(1deg) scale(1.1);filter:blur(40px) saturate(2.2)}100%{background-position:100% 48%,100% 100%,0% 0%,0% 100%;transform:translate3d(3%,-1%,0) rotate(6deg) scale(1.05);filter:blur(32px) saturate(2)}}
+body>*:not(#led-canvas):not(#scroll-veil):not(#trail-canvas):not(#custom-cursor){position:relative;z-index:1}
+#led-canvas,#trail-canvas{position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important}
+#scroll-veil{z-index:0!important;pointer-events:none!important}
+.brand{flex:0 0 auto!important;white-space:nowrap!important;min-width:max-content;padding-right:.3em;letter-spacing:.01em}
+h1.hero-title{display:block;width:max-content;max-width:calc(100vw - 36px);overflow:visible!important;padding-right:.35em;padding-bottom:.12em;letter-spacing:-.02em}
+@media(max-width:900px){h1.hero-title{max-width:calc(100vw - 32px);font-size:clamp(2.2rem,10vw,3.5rem)}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+body.page-nai:before{display:none!important}
