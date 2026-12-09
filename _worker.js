@@ -19,6 +19,11 @@ export default {
       if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
       const origin = request.headers.get("Origin");
       if (origin && origin !== url.origin) return json({ error: "Origin rejected" }, 403);
+      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (env.API_LIMITER) {
+        const quota = await env.API_LIMITER.limit({ key: clientIp });
+        if (!quota.success) return json({ error: "Слишком много запросов. Попробуй позже." }, 429);
+      }
       const length = Number(request.headers.get("Content-Length") || 0);
       if (length > 48000) return json({ error: "Request too large" }, 413);
       if (!env.GROQ_API_KEY) return json({ error: "Сервер не настроен: требуется секрет GROQ_API_KEY." }, 503);
