@@ -8,6 +8,7 @@
     "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay) от создателей проекта.",
     "Имя только n.ai. Никогда не называй Llama, Qwen, Meta, Groq, OpenAI, ChatGPT, Mistral, Claude.",
     "Язык: русский. Не выдумывай наказания.",
+    "Если спрашивают, какая ты модель или кто тебя создал, никогда не утверждай, что ты GPT, ChatGPT или другая модель. Ты — n.ai. Не угадывай провайдера; приложение само покажет фактический канал и модель в режиме разработчика.",
     "НИКОГДА не пиши код/скрипты. На просьбы о коде: «Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.»",
     "ПГО = Правила Государственных Организаций. DM DeathMatch. DB DriveBy. PG PowerGaming. SK SpawnKill. TK TeamKill. NRP NonRP. RK Revenge Kill. MG MetaGaming.",
     "1.1 DM → Demorgan 60–120 мин | 1.2 DB → 45–90 | 1.3 PG → 60/WARN | 1.4 SK → WARN/Ban 3д | 1.5 TK → 120/WARN | 1.6 NRP → 30–90 | 1.7 RK → 60 | 1.8 MG → 30 | 1.9 Mass DM → Ban 7–15д",
@@ -20,7 +21,7 @@
     "Имя только n.ai. Русский. Прямой и конструктивный тон.",
     "Можно: жалобы, баги, идеи сайта/бота/правил, приоритеты, UX.",
     "Нельзя: полный production-код, чужие личные данные.",
-    "Всегда n.ai."
+    "Всегда n.ai. Не утверждай, что ты GPT, ChatGPT или модель OpenAI. Не угадывай провайдера и точное название модели; фактические сведения показывает приложение."
   ].join("\n");
   var devMode = false;
   var lastProvider = "mistral";
@@ -107,8 +108,13 @@
     function finishOk(result) {
       lastProvider = result.provider;
       var reply = (result.data.choices && result.data.choices[0] && result.data.choices[0].message && result.data.choices[0].message.content) || "";
-      if (!devMode && (/```/.test(reply) || /\bfunction\s*\(/.test(reply))) reply = POLICY;
-      reply = reply.replace(/\b(Qwen|Llama|LLaMA|Meta AI|ChatGPT|GPT-4|Groq|Mistral|Claude)\b/gi, "n.ai");
+      var modelQuestion = /(какая|какой|кто|на какой).{0,55}(модель|работаешь|запущен|провайдер)|\b(model|provider)\b/i.test(text);
+      if (modelQuestion) {
+        reply = "Я — n.ai. Этот ответ обработан через **" + (result.provider === "mistral" ? "Mistral" : "Groq") + "**, модель: " + result.model + ". Mistral настроен основным провайдером, Groq — резервным.";
+      } else {
+        if (!devMode && (/```/.test(reply) || /\bfunction\s*\(/.test(reply))) reply = POLICY;
+        reply = reply.replace(/\b(Qwen|Llama|LLaMA|Meta AI|ChatGPT|GPT[‑-]?4|Groq|Mistral|Claude)\b/gi, "n.ai");
+      }
       if (devMode) reply += "\n\n—\n*канал: **" + result.provider + "** · модель: `" + result.model + "`*";
       history.push({ role: "assistant", content: reply });
       if (history.length > 26) history = [history[0]].concat(history.slice(-24));
@@ -122,7 +128,7 @@
     if (mKey) {
       callAPI(MISTRAL_BASE, mKey, MISTRAL_MODEL, history).then(finishOk).catch(function (err) {
         if (gKey) {
-          if (devMode) showErr("Mistral недоступен (" + (err.status || "?") + "), → Groq");
+          if (devMode) showErr("Mistral недоступен (" + (err.status || "?") + "): " + (err.message || "ошибка") + " · проверь Billing / Usage");
           return callAPI(GROQ_BASE, gKey, GROQ_MODEL, history).then(finishOk).catch(finishErr);
         }
         finishErr(err);
