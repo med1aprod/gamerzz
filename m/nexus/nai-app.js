@@ -67,23 +67,21 @@
     scroll.appendChild(div); scroll.scrollTop = scroll.scrollHeight;
   }
   function setBusy(on) { busy = on; if (sendBtn) sendBtn.disabled = on; if (typing) typing.classList.toggle("on", on); }
-  function callAPI(base, key, model, messages) {
-    return fetch(base + "/chat/completions", {
+  function callAPI(messages) {
+    return fetch("/api/nai", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-      body: JSON.stringify({ model: model, messages: messages, temperature: 0.35, max_tokens: 2200 })
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ messages: messages })
     }).then(function (res) {
-      return res.json().then(function (data) {
+      return res.json().then(function (payload) {
         if (!res.ok) {
-          var detail = data && (data.detail || data.error || data.message);
-          var msg = typeof detail === "string" ? detail : (detail && (detail.message || detail.msg)) || (data && data.message) || ("HTTP " + res.status);
-          var err = new Error(msg);
+          var err = new Error((payload && payload.error) || ("HTTP " + res.status));
           err.status = res.status;
-          err.code = (detail && detail.code) || (data && data.code) || "";
-          err.type = (detail && detail.type) || (data && data.type) || "";
+          err.code = (payload && payload.code) || "";
           throw err;
         }
-        return { data: data, model: model, provider: base.indexOf("mistral") !== -1 ? "mistral" : "groq" };
+        return payload;
       });
     });
   }
@@ -129,7 +127,6 @@
     }
     history.push({ role: "user", content: text });
     setBusy(true);
-    var mKey = getMistralKey(), gKey = getGroqKey();
     function finishOk(result) {
       lastProvider = result.provider;
       var reply = (result.data.choices && result.data.choices[0] && result.data.choices[0].message && result.data.choices[0].message.content) || "";
@@ -150,19 +147,7 @@
       addMsg("assistant", "## Сбой связи\n\n**Не удалось получить ответ.** [Discord](https://discord.gg/gRdeVkG5vf)");
       setBusy(false);
     }
-    if (mKey) {
-      callAPI(MISTRAL_BASE, mKey, MISTRAL_MODEL, history).then(finishOk).catch(function (err) {
-        if (gKey) {
-          if (devMode) showErr("Mistral недоступен (" + (err.status || "?") + (err.code ? " / " + err.code : "") + "): " + (err.message || "ошибка") + " · Billing / Usage");
-          return callAPI(GROQ_BASE, gKey, GROQ_MODEL, history).then(finishOk).catch(finishErr);
-        }
-        finishErr(err);
-      });
-    } else if (gKey) {
-      callAPI(GROQ_BASE, gKey, GROQ_MODEL, history).then(finishOk).catch(finishErr);
-    } else {
-      finishErr(new Error("нет API-ключей"));
-    }
+    callAPI(history).then(finishOk).catch(finishErr);
   }
   if (sendBtn) sendBtn.addEventListener("click", function () { send(); });
   if (input) {
