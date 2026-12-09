@@ -2,10 +2,8 @@
   'use strict';
 
   /*
-    SITE  → full-screen LED / moiré (first video)
-            textured organic edges + chromatic fringe, multi-color
-            + scroll darkening (lower = darker)
-    n.ai  → soft rainbow corner/edge glow (second video) + light LED
+    MAIN SITE → full-screen textured LED / moiré (first video)
+    n.ai     → soft rainbow edge glow (second video) + light LED
   */
 
   var reduced =
@@ -51,10 +49,7 @@
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var W = 0, H = 0, huePhase = 0;
   var MAX_TRAIL = 28;
-  var speedMul = 1;
-  var speedTimer = 0;
-  var time = 0;
-  var scrollDark = 0;
+  var speedMul = 1, speedTimer = 0, time = 0, scrollDark = 0;
   var ledOff = null, ledCtx = null, ledW = 0, ledH = 0;
 
   function makeCanvas(id) {
@@ -89,8 +84,7 @@
     cursorEl = document.createElement('div');
     cursorEl.id = 'custom-cursor';
     var img = document.createElement('img');
-    var prefix = path.indexOf('/m/') !== -1 ? '../../' : '';
-    img.src = prefix + 'cursor-logo.png';
+    img.src = (path.indexOf('/m/') !== -1 ? '../../' : '') + 'cursor-logo.png';
     img.alt = '';
     img.draggable = false;
     cursorEl.appendChild(img);
@@ -113,8 +107,7 @@
     if (tCtx) tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ledW = Math.max(140, Math.floor(W * (isTouch ? 0.26 : 0.4)));
     ledH = Math.max(80, Math.floor(H * (isTouch ? 0.26 : 0.4)));
-    ledOff.width = ledW;
-    ledOff.height = ledH;
+    if (ledOff) { ledOff.width = ledW; ledOff.height = ledH; }
     initStars();
   }
 
@@ -123,8 +116,7 @@
     stars = [];
     for (var i = 0; i < count; i++) {
       stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
+        x: Math.random() * W, y: Math.random() * H,
         r: Math.random() * 1.1 + 0.2,
         a: Math.random() * 0.32 + 0.05,
         tw: Math.random() * Math.PI * 2,
@@ -138,11 +130,9 @@
     var n = isTouch ? 5 : 7;
     for (var i = 0; i < n; i++) {
       blobs.push({
-        t: i / n + Math.random() * 0.04,
-        speed: 0.012 + Math.random() * 0.03,
-        size: 0.35 + Math.random() * 0.35,
-        colIndex: i % SOFT.length,
-        colShift: Math.random() * SOFT.length,
+        t: i / n, speed: 0.012 + Math.random() * 0.03,
+        size: 0.35 + Math.random() * 0.4,
+        colIndex: i % SOFT.length, colShift: Math.random() * SOFT.length,
         pulse: Math.random() * Math.PI * 2,
         intensity: 0.3 + Math.random() * 0.3,
       });
@@ -151,8 +141,7 @@
 
   function perimeterPoint(t) {
     t = ((t % 1) + 1) % 1;
-    var perim = 2 * (W + H);
-    var d = t * perim;
+    var perim = 2 * (W + H), d = t * perim;
     if (d < W) return { x: d, y: 0 };
     d -= W;
     if (d < H) return { x: W, y: d };
@@ -162,17 +151,14 @@
     return { x: 0, y: H - d };
   }
 
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
-  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
 
-  function colorAt(palette, idx) {
-    var P = palette || COLORS;
-    var i = ((idx % P.length) + P.length) % P.length;
-    var j = (Math.floor(i) + 1) % P.length;
+  function colorAt(arr, idx) {
+    var n = arr.length;
+    var i = ((idx % n) + n) % n;
+    var j = (Math.floor(i) + 1) % n;
     var f = i - Math.floor(i);
-    var c1 = P[Math.floor(i)];
-    var c2 = P[j];
+    var c1 = arr[Math.floor(i)], c2 = arr[j];
     return [
       Math.round(lerp(c1[0], c2[0], f)),
       Math.round(lerp(c1[1], c2[1], f)),
@@ -193,96 +179,88 @@
     }
   }
 
-  /* ═══ SITE: full LED moiré (video 1) ═══ */
+  /* ════ MAIN SITE: FULL-SCREEN moiré LED ════ */
   function renderLedField(t) {
-    var ctx = ledCtx;
-    var w = ledW, h = ledH;
+    var ctx = ledCtx, w = ledW, h = ledH;
+    if (!ctx || !w) return;
     ctx.clearRect(0, 0, w, h);
     var img = ctx.createImageData(w, h);
     var data = img.data;
 
-    var t1 = t * 0.55, t2 = t * 0.38, t3 = t * 0.72;
+    var t1 = t * 0.5, t2 = t * 0.35, t3 = t * 0.7;
     var colA = colorAt(COLORS, huePhase * 0.3);
     var colB = colorAt(COLORS, huePhase * 0.3 + 2.3);
-    var colC = colorAt(COLORS, huePhase * 0.3 + 4.2);
-    // cover more of the screen — full field feel
-    var reach = isTouch ? 0.48 : 0.55;
+    var colC = colorAt(COLORS, huePhase * 0.3 + 4);
 
+    // FULL field — organic bands across entire canvas, not only sides
     for (var y = 0; y < h; y++) {
       var ny = y / h;
-      var waveL =
-        0.55 * Math.sin(ny * 6.2 + t1) +
-        0.28 * Math.sin(ny * 13.5 - t2 * 1.3) +
-        0.18 * Math.sin(ny * 3.1 + t3) +
-        0.12 * Math.sin(ny * 22 + t1 * 2.1);
-      var waveR =
-        0.55 * Math.sin(ny * 5.7 - t1 * 0.9) +
-        0.3 * Math.sin(ny * 12.2 + t2) +
-        0.16 * Math.sin(ny * 2.8 - t3 * 1.1) +
-        0.12 * Math.sin(ny * 19 - t2 * 1.7);
-      // also top/bottom organic coverage
-      var waveT =
-        0.4 * Math.sin(ny * 0 + t1) + 0.25 * Math.sin(t2 + ny * 8);
-
-      var edgeL = (0.02 + (waveL * 0.5 + 0.5) * reach) * w;
-      var edgeR = w - (0.02 + (waveR * 0.5 + 0.5) * reach) * w;
-
-      var rMix = Math.round(colA[0] * (1 - ny) + colB[0] * ny);
-      var gMix = Math.round(colA[1] * (1 - ny) + colC[1] * ny);
-      var bMix = Math.round(colB[2] * (1 - ny) + colA[2] * ny);
+      // flowing field strength across whole surface
+      var field =
+        0.55 +
+        0.25 * Math.sin(ny * 4.5 + t1) +
+        0.2 * Math.sin(ny * 9 - t2) +
+        0.15 * Math.sin((y / h) * 2.2 + t3);
 
       for (var x = 0; x < w; x++) {
-        var i = (y * w + x) * 4;
-        var dL = edgeL - x;
-        var dR = x - edgeR;
-        var d = Math.max(dL, dR);
-
-        // also fill more toward center with weaker field
         var nx = x / w;
-        var centerDist = Math.abs(nx - 0.5) * 2; // 0 center, 1 edge
-        var field = Math.pow(centerDist, 1.15);
+        var i = (y * w + x) * 4;
 
-        if (d < -12 && field < 0.35) {
+        // organic "curtain" / blob field covering whole bg
+        var wave =
+          Math.sin(nx * 5.5 + ny * 3.2 + t1) *
+          Math.cos(nx * 3.1 - ny * 4.8 - t2) +
+          0.45 * Math.sin(nx * 11 + t3 + ny * 2) +
+          0.3 * Math.sin((nx + ny) * 7 - t1 * 1.4);
+
+        var mask = 0.5 + 0.5 * wave; // 0..1 coverage
+        mask = Math.pow(Math.max(0, Math.min(1, mask * field)), 0.85);
+
+        // stronger toward edges slightly so center stays readable
+        var edgeBias =
+          Math.min(nx, 1 - nx, ny * 0.7, (1 - ny) * 0.7) / 0.35;
+        edgeBias = Math.max(0.35, Math.min(1, edgeBias + 0.4));
+        mask *= edgeBias;
+
+        if (mask < 0.04) {
           data[i + 3] = 0;
           continue;
         }
 
-        var depth = Math.max(0, d);
-        var fringe = Math.exp(-Math.abs(d) * 0.32) * 1.15;
-        var inside = d > 0 ? Math.min(1, depth / (w * 0.14)) : 0;
-        inside = Math.max(inside, field * 0.45);
-
+        // moiré / fabric hatch
         var hatch =
-          Math.sin((x * 0.85 + y * 1.15) * 1.8 + t1 * 2) *
-          Math.sin((x * 1.1 - y * 0.7) * 2.4 - t2 * 1.5);
-        var mesh = 0.55 + 0.45 * hatch;
+          Math.sin((x * 0.9 + y * 1.2) * 1.7 + t1 * 2) *
+          Math.sin((x * 1.15 - y * 0.75) * 2.3 - t2 * 1.4);
         var grid =
           0.5 +
-          0.5 * Math.sin(x * 0.55 + y * 0.55 + t3) * Math.sin(x * 0.35 - y * 0.9);
-        var tex = mesh * 0.65 + grid * 0.35;
+          0.5 * Math.sin(x * 0.5 + y * 0.5 + t3) * Math.sin(x * 0.32 - y * 0.85);
+        var tex = 0.55 + 0.45 * (hatch * 0.6 + grid * 0.4);
+
+        // chromatic fringe where mask gradient is steep
+        var fringe = Math.abs(wave) > 0.55 ? Math.min(1, (Math.abs(wave) - 0.55) * 3) : 0;
+
+        var rMix = Math.round(colA[0] * (1 - ny) + colB[0] * ny);
+        var gMix = Math.round(colA[1] * (1 - nx) + colC[1] * nx);
+        var bMix = Math.round(colB[2] * (1 - ny) + colA[2] * ny);
 
         var r = rMix, g = gMix, b = bMix;
         if (fringe > 0.05) {
-          r = Math.min(255, r + fringe * 90);
-          g = Math.min(255, g + fringe * 40);
-          b = Math.min(255, b + fringe * 110);
-          r = Math.min(255, r + Math.sin(t1 + ny * 4) * fringe * 40);
-          b = Math.min(255, b + Math.cos(t2 + ny * 3) * fringe * 35);
+          r = Math.min(255, r + fringe * 100);
+          g = Math.min(255, g + fringe * 45);
+          b = Math.min(255, b + fringe * 120);
         }
 
-        var alphaIn = inside * tex * 0.5;
-        var alphaEdge = fringe * 0.8;
-        var a = Math.min(1, alphaIn + alphaEdge) * 255 * (1 - scrollDark * 0.25);
-        var boost = 0.7 + 0.3 * fringe + 0.25 * tex;
+        var boost = 0.65 + 0.35 * tex + fringe * 0.25;
+        var a = mask * tex * 0.72 * (1 - scrollDark * 0.4);
         data[i] = Math.min(255, r * boost);
         data[i + 1] = Math.min(255, g * boost);
         data[i + 2] = Math.min(255, b * boost);
-        data[i + 3] = a;
+        data[i + 3] = Math.min(255, a * 255);
       }
     }
     ctx.putImageData(img, 0, 0);
     if (!isTouch) {
-      ctx.globalAlpha = 0.32;
+      ctx.globalAlpha = 0.3;
       ctx.filter = 'blur(1.1px)';
       ctx.drawImage(ledOff, 0, 0);
       ctx.filter = 'none';
@@ -293,23 +271,20 @@
   function drawSiteLed(now, dt) {
     aCtx.clearRect(0, 0, W, H);
 
-    // soft center dark so text stays readable
+    // keep text readable — soft dark center
     var vg = aCtx.createRadialGradient(
-      W * 0.5, H * 0.4, Math.min(W, H) * 0.08,
-      W * 0.5, H * 0.5, Math.max(W, H) * 0.7
+      W * 0.5, H * 0.4, Math.min(W, H) * 0.1,
+      W * 0.5, H * 0.5, Math.max(W, H) * 0.8
     );
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(0.5, 'rgba(0,0,0,0.12)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.5)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.45)');
     aCtx.fillStyle = vg;
     aCtx.fillRect(0, 0, W, H);
 
     if (reduced) {
       aCtx.globalCompositeOperation = 'lighter';
-      renderLedField(time);
-      aCtx.globalAlpha = 0.35;
-      aCtx.drawImage(ledOff, 0, 0, W, H);
-      aCtx.globalAlpha = 1;
+      softCorners(SOFT, 0.2);
       aCtx.globalCompositeOperation = 'source-over';
       return;
     }
@@ -320,7 +295,7 @@
       speedTimer = 1.8 + Math.random() * 4;
     }
     time += dt * speedMul;
-    huePhase += dt;
+    huePhase += dt * 0.2 * speedMul;
 
     renderLedField(time);
     aCtx.save();
@@ -330,21 +305,37 @@
     aCtx.restore();
   }
 
-  /* ═══ n.ai: soft edge glow (video 2) ═══ */
-  function drawNaiSoft(now, dt) {
+  function softCorners(arr, strength) {
+    var corners = [[0, 0], [W, 0], [W, H], [0, H]];
+    var minDim = Math.min(W, H);
+    for (var c = 0; c < 4; c++) {
+      var col = colorAt(arr, huePhase + c * 1.6);
+      var r = minDim * 0.55;
+      var g = aCtx.createRadialGradient(corners[c][0], corners[c][1], 0, corners[c][0], corners[c][1], r);
+      g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + strength + ')');
+      g.addColorStop(1, 'transparent');
+      aCtx.fillStyle = g;
+      aCtx.fillRect(corners[c][0] - r, corners[c][1] - r, r * 2, r * 2);
+    }
+  }
+
+  /* ════ n.ai: soft EDGE glow (video 2) ════ */
+  function drawNaiEdges(now, dt) {
     aCtx.clearRect(0, 0, W, H);
 
     var vg = aCtx.createRadialGradient(
       W * 0.5, H * 0.45, Math.min(W, H) * 0.15,
-      W * 0.5, H * 0.5, Math.max(W, H) * 0.78
+      W * 0.5, H * 0.5, Math.max(W, H) * 0.75
     );
     vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.38)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.35)');
     aCtx.fillStyle = vg;
     aCtx.fillRect(0, 0, W, H);
 
     if (reduced) {
-      softCorners(0.16);
+      aCtx.globalCompositeOperation = 'lighter';
+      softCorners(SOFT, 0.16);
+      aCtx.globalCompositeOperation = 'source-over';
       return;
     }
 
@@ -364,7 +355,6 @@
       b.t += b.speed * speedMul * dt * 0.11;
       b.colShift += dt * 0.1 * speedMul;
       b.pulse += dt * (0.6 + b.speed * 4);
-
       var p = perimeterPoint(b.t);
       var inset = minDim * 0.015;
       var cx = Math.max(inset, Math.min(W - inset, p.x));
@@ -373,7 +363,6 @@
       var pulse = 0.8 + 0.2 * Math.sin(b.pulse);
       var radius = minDim * b.size * pulse * 0.95;
       var alpha = b.intensity * (isTouch ? 0.5 : 0.7);
-
       var grd = aCtx.createRadialGradient(cx, cy, 0, cx, cy, radius);
       grd.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha + ')');
       grd.addColorStop(0.4, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha * 0.28 + ')');
@@ -382,32 +371,32 @@
       aCtx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
     }
 
-    softCorners(0.14);
+    softCorners(SOFT, 0.14);
 
-    // light LED near edges
+    // very light LED near edges
     if (!isTouch) {
-      renderLedField(time * 0.65);
-      aCtx.globalAlpha = 0.28;
-      aCtx.drawImage(ledOff, 0, 0, W, H);
-      aCtx.globalAlpha = 1;
+      for (var L = 0; L < 4; L++) {
+        var phase = time * (0.35 + L * 0.08) + L;
+        var colL = colorAt(COLORS, L + time * 0.4);
+        var side = L % 2 === 0 ? 0 : W;
+        var dir = L % 2 === 0 ? 1 : -1;
+        var depth = W * 0.1;
+        aCtx.beginPath();
+        aCtx.moveTo(side, 0);
+        for (var y = 0; y <= H; y += 10) {
+          var wave = Math.sin(y * 0.012 + phase) * depth * 0.3;
+          aCtx.lineTo(side + dir * (depth * 0.35 + wave), y);
+        }
+        aCtx.lineTo(side, H);
+        aCtx.closePath();
+        var gL = aCtx.createLinearGradient(side, 0, side + dir * depth, 0);
+        gL.addColorStop(0, 'rgba(' + colL[0] + ',' + colL[1] + ',' + colL[2] + ',0.1)');
+        gL.addColorStop(1, 'transparent');
+        aCtx.fillStyle = gL;
+        aCtx.fill();
+      }
     }
 
-    aCtx.globalCompositeOperation = 'source-over';
-  }
-
-  function softCorners(strength) {
-    aCtx.globalCompositeOperation = 'lighter';
-    var corners = [[0, 0], [W, 0], [W, H], [0, H]];
-    var minDim = Math.min(W, H);
-    for (var c = 0; c < 4; c++) {
-      var col = colorAt(SOFT, huePhase + c * 1.6);
-      var r = minDim * 0.55;
-      var g = aCtx.createRadialGradient(corners[c][0], corners[c][1], 0, corners[c][0], corners[c][1], r);
-      g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + strength + ')');
-      g.addColorStop(1, 'transparent');
-      aCtx.fillStyle = g;
-      aCtx.fillRect(corners[c][0] - r, corners[c][1] - r, r * 2, r * 2);
-    }
     aCtx.globalCompositeOperation = 'source-over';
   }
 
@@ -420,13 +409,10 @@
   }
 
   function onMove(e) {
-    mouse.tx = e.clientX;
-    mouse.ty = e.clientY;
+    mouse.tx = e.clientX; mouse.ty = e.clientY;
     if (cursorEl) cursorEl.classList.add('is-visible');
   }
-  function onLeave() {
-    if (cursorEl) cursorEl.classList.remove('is-visible');
-  }
+  function onLeave() { if (cursorEl) cursorEl.classList.remove('is-visible'); }
   window.addEventListener('pointermove', onMove, { passive: true });
   document.addEventListener('mouseleave', onLeave);
   window.addEventListener('scroll', updateScrollVeil, { passive: true });
@@ -443,8 +429,7 @@
     var prevX = mouse.x, prevY = mouse.y;
     mouse.x = lerp(mouse.x, mouse.tx, 0.22);
     mouse.y = lerp(mouse.y, mouse.ty, 0.22);
-    mouse.vx = mouse.x - prevX;
-    mouse.vy = mouse.y - prevY;
+    mouse.vx = mouse.x - prevX; mouse.vy = mouse.y - prevY;
     trail.push({ x: mouse.x, y: mouse.y, life: 1 });
     while (trail.length > MAX_TRAIL) trail.shift();
     for (var i = 0; i < trail.length; i++) trail[i].life *= 0.96;
@@ -453,7 +438,7 @@
       angle = Math.max(-10, Math.min(10, angle));
       cursorEl.style.transform =
         'translate(' + mouse.x + 'px,' + mouse.y + 'px) translate(-50%,-50%) rotate(' + angle + 'deg)';
-      var c = colorAt(COLORS, huePhase * 0.4);
+      var c = colorAt(SOFT, huePhase * 0.4);
       cursorEl.style.filter =
         'drop-shadow(0 0 5px rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.9)) ' +
         'drop-shadow(0 0 14px rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.4))';
@@ -494,7 +479,7 @@
     last = now;
     if (aurora) {
       drawStars(now);
-      if (isNai) drawNaiSoft(now, dt);
+      if (isNai) drawNaiEdges(now, dt);
       else drawSiteLed(now, dt);
       updateCursor(dt);
       drawTrail();
@@ -505,10 +490,7 @@
   function start() {
     ensureCanvases();
     ensureCursor();
-    if (!aurora) {
-      requestAnimationFrame(start);
-      return;
-    }
+    if (!aurora) { requestAnimationFrame(start); return; }
     mouse.x = mouse.tx = window.innerWidth / 2;
     mouse.y = mouse.ty = window.innerHeight / 2;
     resize();
