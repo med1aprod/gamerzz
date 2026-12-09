@@ -33,35 +33,49 @@ a{color:inherit;text-decoration:none}
 .links a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .links a.active{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .menu{display:none;margin-left:auto;width:44px;height:44px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;cursor:pointer;font-size:18px;align-items:center;justify-content:center}
-.cine-header{position:relative;min-height:30vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:88px 20px 36px;text-align:center}
-.cine-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:85%;background:linear-gradient(to bottom,transparent,rgba(5,4,10,.88));pointer-events:none}
-.cine-header .inner{position:relative;z-index:2;max-width:640px}
-.cine-header .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.cine-header h1{font-family:Unbounded,sans-serif;font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:14px}
-.cine-header h1 span{background:linear-gradient(135deg,#fff 10%,var(--gold-bright) 55%,#e8b060);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.cine-header .lead{color:var(--muted);font-size:1.02rem;max-width:480px;margin:0 auto}
+.hero-team{padding:72px 20px 28px;text-align:center}
+.hero-team .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.hero-team h1{font-family:Unbounded,sans-serif;font-size:clamp(2.2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:10px}
+.hero-team h1 span{background:linear-gradient(135deg,#fff 10%,var(--gold-bright) 55%,#e8b060);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-team .lead{color:var(--muted);font-size:1rem;max-width:440px;margin:0 auto}
 .footer{padding:24px 0 36px;border-top:1px solid rgba(255,255,255,.05)}
 .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
 .footer-row span:last-child{color:var(--gold)}
-.team-meta{text-align:center;color:var(--muted);font-size:13px;margin:-8px 0 28px}
-.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 auto 80px;max-width:960px}
-.member{padding:28px 22px;border-radius:20px;text-align:center;transition:.3s;cursor:pointer;position:relative;overflow:hidden}
-.member:hover{transform:translateY(-5px);border-color:rgba(232,200,122,.35)}
-.avatar-wrap{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;padding:3px;background:linear-gradient(145deg,rgba(232,200,122,.55),rgba(100,50,180,.35));box-shadow:0 8px 24px rgba(0,0,0,.35)}
+
+.role-section{margin-bottom:40px}
+.role-section-title{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.role-section-title h2{font-family:Unbounded,sans-serif;font-size:1.05rem;font-weight:700}
+.role-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;box-shadow:0 0 10px currentColor}
+.role-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent)}
+
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.member{padding:24px 18px;border-radius:18px;text-align:center;transition:.3s;cursor:pointer;position:relative;overflow:hidden}
+.member:hover{transform:translateY(-4px);border-color:rgba(232,200,122,.35)}
+.avatar-wrap{width:80px;height:80px;margin:0 auto 12px;border-radius:50%;padding:2px;background:linear-gradient(145deg,rgba(232,200,122,.5),rgba(100,50,180,.35));box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(5,4,10,.6);background:#1a1528}
-.member h3{font-family:Unbounded,sans-serif;font-size:1.12rem;font-weight:700;margin-bottom:8px}
-.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:10px}
-.role{font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;background:rgba(232,200,122,.12);color:var(--gold-bright);border:1px solid rgba(232,200,122,.22)}
-.member p{color:var(--muted);font-size:.88rem}
-.team-empty{text-align:center;padding:40px;border-radius:18px;grid-column:1/-1;color:var(--muted)}
-.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(2,2,10,.72);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
+.member h3{font-family:Unbounded,sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:8px}
+.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:8px}
+.role-badge{font-size:10px;font-weight:700;padding:4px 9px;border-radius:8px;letter-spacing:.02em;border:1px solid transparent}
+.member p{color:var(--muted);font-size:.85rem;line-height:1.4}
+.team-empty{text-align:center;padding:40px;border-radius:18px;color:var(--muted)}
+
+.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(2,2,10,.75);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
 .modal-bg.open{opacity:1;visibility:visible}
-.modal{width:min(420px,100%);padding:28px 24px;border-radius:22px;text-align:center}
+.modal{width:min(440px,100%);padding:28px 24px;border-radius:22px;text-align:center;max-height:90vh;overflow-y:auto}
 .modal .avatar-wrap{width:110px;height:110px}
-.modal h2{font-family:Unbounded,sans-serif;font-size:1.35rem;margin:4px 0 6px}
-.modal .uname{color:var(--muted);font-size:13px;margin-bottom:12px}
-.modal .close{margin-top:18px;padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:600 13px Manrope,sans-serif;cursor:pointer}
-@media(max-width:900px){.menu{display:flex}.links{display:none;position:fixed;top:72px;left:12px;right:12px;flex-direction:column;gap:6px;padding:14px;border-radius:18px;z-index:999;background:rgba(6,5,14,.97)!important}.links.open{display:flex!important}.links a{display:flex;width:100%;padding:15px 16px}}
+.modal h2{font-family:Unbounded,sans-serif;font-size:1.35rem;margin:6px 0 4px}
+.modal .uname{color:var(--muted);font-size:13px;margin-bottom:14px}
+.modal .bio{color:#c8bfd8;font-size:14px;line-height:1.55;margin:12px 0 8px;text-align:left}
+.modal .role-list{text-align:left;margin:12px 0}
+.modal .role-list li{list-style:none;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;font-size:13px;display:flex;align-items:center;gap:8px}
+.modal .close{margin-top:16px;padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:600 13px Manrope,sans-serif;cursor:pointer}
+
+@media(max-width:900px){
+  .menu{display:flex}
+  .links{display:none;position:fixed;top:72px;left:12px;right:12px;flex-direction:column;gap:6px;padding:14px;border-radius:18px;z-index:999;background:rgba(6,5,14,.97)!important}
+  .links.open{display:flex!important}
+  .links a{display:flex;width:100%;padding:15px 16px}
+}
 </style>
 </head>
 <body>
@@ -82,16 +96,13 @@ a{color:inherit;text-decoration:none}
   </nav>
 </header>
 
-<section class="cine-header"><div class="inner">
+<section class="hero-team">
   <div class="kicker">О ПРОЕКТЕ</div>
   <h1><span>Команда</span></h1>
-  <p class="lead">Синхронизация с Discord · Nexus RP</p>
-</div></section>
+  <p class="lead">Руководство и разработка Nexus RP · синхронизация с Discord</p>
+</section>
 
-<div class="wrap">
-  <div class="team-meta" id="teamMeta">Загрузка…</div>
-  <div class="team-grid" id="teamGrid"></div>
-</div>
+<div class="wrap" id="teamRoot" style="padding-bottom:72px"></div>
 
 <div class="modal-bg" id="profileModal"><div class="modal glass" id="profileCard"></div></div>
 
@@ -114,49 +125,86 @@ a{color:inherit;text-decoration:none}
     });
   }
 
-  // fallback if fetch fails (file:// or cache) — same as last Discord sync
-  var FALLBACK = {
-    updated_iso: '2026-12-09T13:46:37Z',
-    count: 4,
-    guild: 'Nexus RP',
-    members: [
-      { display_name: 'probablywornet', username: 'probablywornet', avatar: 'https://cdn.discordapp.com/avatars/1006866784202276874/2cae9d250efa6f7aaa60b1b4906f7a94.png?size=256', roles: ['Владелец', 'Учредительный совет', 'Команда разработки'] },
-      { display_name: 'coldcash', username: 'coldcsh', avatar: 'https://cdn.discordapp.com/embed/avatars/5.png?size=256', roles: ['Учредительный совет', 'Команда разработки'] },
-      { display_name: 'moxitopc', username: 'moxitopc', avatar: 'https://cdn.discordapp.com/avatars/964878692402729011/31603bf500e41c4cc0f3b8c3b2cf0f78.png?size=256', roles: ['Учредительный совет', 'Команда разработки'] },
-      { display_name: 'PR/HR ✦ Media', username: 'med1aprod', avatar: 'https://cdn.discordapp.com/avatars/784821076316258354/070001cc8025ac6aad97c4b779032726.png?size=256', roles: ['Операционный директор', 'Команда разработки', 'PR менеджер'] }
-    ]
+  var ROLE_ORDER = [
+    'Владелец',
+    'Учредительный совет',
+    'Операционный директор',
+    'PR менеджер',
+    'Команда разработки'
+  ];
+
+  var ROLE_STYLE = {
+    'Владелец': { color: '#f5d98a', bg: 'rgba(245,217,138,0.14)', border: 'rgba(245,217,138,0.35)', icon: '◆' },
+    'Учредительный совет': { color: '#c4b5fd', bg: 'rgba(196,181,253,0.14)', border: 'rgba(196,181,253,0.35)', icon: '◇' },
+    'Операционный директор': { color: '#6ee7ff', bg: 'rgba(110,231,255,0.14)', border: 'rgba(110,231,255,0.35)', icon: '●' },
+    'PR менеджер': { color: '#fb7185', bg: 'rgba(251,113,133,0.14)', border: 'rgba(251,113,133,0.35)', icon: '✦' },
+    'Команда разработки': { color: '#4ade80', bg: 'rgba(74,222,128,0.14)', border: 'rgba(74,222,128,0.35)', icon: '⌘' }
   };
 
   var ROLE_DESC = {
-    'Владелец': 'Основатель проекта, стратегия и развитие.',
-    'Учредительный совет': 'Стратегическое управление и решения по проекту.',
-    'Операционный директор': 'Операционное управление и координация.',
-    'Команда разработки': 'Техническая часть сайта, бота и инфраструктуры.',
-    'PR менеджер': 'Публичный образ, контент и коммуникации.'
+    'Владелец': 'Основатель проекта. Стратегия, развитие и финальные решения.',
+    'Учредительный совет': 'Стратегическое управление и ключевые решения по проекту.',
+    'Операционный директор': 'Операционное управление, координация команд и процессов.',
+    'PR менеджер': 'Публичный образ, контент, коммуникации и медиа.',
+    'Команда разработки': 'Сайт, бот, инфраструктура и техническая часть проекта.'
   };
 
-  var grid = document.getElementById('teamGrid');
-  var meta = document.getElementById('teamMeta');
-  var modalBg = document.getElementById('profileModal');
-  var modalCard = document.getElementById('profileCard');
+  var FALLBACK = {
+    members: [
+      { display_name: 'probablywornet', username: 'probablywornet', avatar: 'https://cdn.discordapp.com/avatars/1006866784202276874/2cae9d250efa6f7aaa60b1b4906f7a94.png?size=256', roles: ['Владелец', 'Учредительный совет', 'Команда разработки'], priority: 1 },
+      { display_name: 'coldcash', username: 'coldcsh', avatar: 'https://cdn.discordapp.com/embed/avatars/5.png?size=256', roles: ['Учредительный совет', 'Команда разработки'], priority: 2 },
+      { display_name: 'moxitopc', username: 'moxitopc', avatar: 'https://cdn.discordapp.com/avatars/964878692402729011/31603bf500e41c4cc0f3b8c3b2cf0f78.png?size=256', roles: ['Учредительный совет', 'Команда разработки'], priority: 2 },
+      { display_name: 'PR/HR ✦ Media', username: 'med1aprod', avatar: 'https://cdn.discordapp.com/avatars/784821076316258354/070001cc8025ac6aad97c4b779032726.png?size=256', roles: ['Операционный директор', 'Команда разработки', 'PR менеджер'], priority: 3 }
+    ]
+  };
 
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
-  function describe(roles) {
-    if (!roles || !roles.length) return 'Участник команды Nexus RP.';
-    for (var i = 0; i < roles.length; i++) if (ROLE_DESC[roles[i]]) return ROLE_DESC[roles[i]];
-    return 'Участник команды Nexus RP · Discord.';
+
+  function styleOf(role) {
+    return ROLE_STYLE[role] || { color: '#c8c0d8', bg: 'rgba(255,255,255,0.08)', border: 'rgba(255,255,255,0.14)', icon: '•' };
   }
+
+  function badge(role) {
+    var s = styleOf(role);
+    return '<span class="role-badge" style="color:' + s.color + ';background:' + s.bg + ';border-color:' + s.border + '">' +
+      s.icon + ' ' + esc(role) + '</span>';
+  }
+
+  function primaryRole(m) {
+    for (var i = 0; i < ROLE_ORDER.length; i++) {
+      if ((m.roles || []).indexOf(ROLE_ORDER[i]) !== -1) return ROLE_ORDER[i];
+    }
+    return (m.roles && m.roles[0]) || 'Команда';
+  }
+
+  function describe(m) {
+    var pr = primaryRole(m);
+    return ROLE_DESC[pr] || 'Участник команды Nexus RP.';
+  }
+
+  var root = document.getElementById('teamRoot');
+  var modalBg = document.getElementById('profileModal');
+  var modalCard = document.getElementById('profileCard');
+
   function openProfile(m) {
+    var pr = primaryRole(m);
+    var s = styleOf(pr);
     modalCard.innerHTML =
-      '<div class="avatar-wrap"><img class="avatar-img" src="' + esc(m.avatar) + '" alt=""></div>' +
+      '<div class="avatar-wrap" style="background:linear-gradient(145deg,' + s.color + '88,' + s.border + ')"><img class="avatar-img" src="' + esc(m.avatar) + '" alt=""></div>' +
       '<h2>' + esc(m.display_name || m.username) + '</h2>' +
       '<div class="uname">@' + esc(m.username) + '</div>' +
-      '<div class="roles">' + (m.roles || []).map(function (r) { return '<span class="role">' + esc(r) + '</span>'; }).join('') + '</div>' +
-      '<p>' + esc(describe(m.roles)) + '</p>' +
+      '<div class="roles">' + (m.roles || []).map(badge).join('') + '</div>' +
+      '<p class="bio">' + esc(describe(m)) + '</p>' +
+      '<ul class="role-list">' +
+      (m.roles || []).map(function (r) {
+        var st = styleOf(r);
+        return '<li><span style="color:' + st.color + '">' + st.icon + '</span> <b style="color:' + st.color + '">' + esc(r) + '</b> — ' + esc(ROLE_DESC[r] || '') + '</li>';
+      }).join('') +
+      '</ul>' +
       '<button type="button" class="close" id="closeProfile">Закрыть</button>';
     modalBg.classList.add('open');
     document.getElementById('closeProfile').onclick = function () { modalBg.classList.remove('open'); };
@@ -166,22 +214,61 @@ a{color:inherit;text-decoration:none}
   function render(data) {
     var members = (data && data.members) || [];
     if (!members.length) {
-      grid.innerHTML = '<div class="team-empty glass">Список пуст. Запусти <b>/sync_team</b> в Discord.</div>';
-      meta.textContent = 'Нет данных';
+      root.innerHTML = '<div class="team-empty glass">Список пуст. Запусти <b>/sync_team</b> в Discord.</div>';
       return;
     }
-    meta.textContent = (data.updated_iso ? 'Обновлено: ' + data.updated_iso + ' · ' : '') + members.length + ' чел. · ' + (data.guild || 'Nexus RP');
-    grid.innerHTML = '';
+
+    /* group by primary role following ROLE_ORDER */
+    var groups = {};
+    ROLE_ORDER.forEach(function (r) { groups[r] = []; });
+    var other = [];
+
     members.forEach(function (m) {
-      var art = document.createElement('article');
-      art.className = 'member glass tilt-card';
-      art.innerHTML =
-        '<div class="avatar-wrap"><img class="avatar-img" src="' + esc(m.avatar) + '" alt="" loading="lazy"></div>' +
-        '<h3>' + esc(m.display_name || m.username) + '</h3>' +
-        '<div class="roles">' + (m.roles || []).map(function (r) { return '<span class="role">' + esc(r) + '</span>'; }).join('') + '</div>' +
-        '<p>' + esc(describe(m.roles)) + '</p>';
-      art.addEventListener('click', function () { openProfile(m); });
-      grid.appendChild(art);
+      var pr = primaryRole(m);
+      if (groups[pr]) groups[pr].push(m);
+      else other.push(m);
+    });
+
+    var html = '';
+    ROLE_ORDER.forEach(function (role) {
+      var list = groups[role];
+      if (!list || !list.length) return;
+      var s = styleOf(role);
+      html += '<section class="role-section">';
+      html += '<div class="role-section-title">';
+      html += '<span class="role-dot" style="color:' + s.color + ';background:' + s.color + '"></span>';
+      html += '<h2 style="color:' + s.color + '">' + s.icon + ' ' + esc(role) + '</h2>';
+      html += '<div class="role-line"></div>';
+      html += '</div>';
+      html += '<div class="team-grid">';
+      list.forEach(function (m) {
+        html += '<article class="member glass tilt-card" data-id="' + esc(m.id || m.username) + '">';
+        html += '<div class="avatar-wrap" style="background:linear-gradient(145deg,' + s.color + '99,' + s.border + ')"><img class="avatar-img" src="' + esc(m.avatar) + '" alt="" loading="lazy"></div>';
+        html += '<h3>' + esc(m.display_name || m.username) + '</h3>';
+        html += '<div class="roles">' + (m.roles || []).map(badge).join('') + '</div>';
+        html += '<p>' + esc(describe(m)) + '</p>';
+        html += '</article>';
+      });
+      html += '</div></section>';
+    });
+
+    if (other.length) {
+      html += '<section class="role-section"><div class="role-section-title"><h2>Другие</h2><div class="role-line"></div></div><div class="team-grid">';
+      other.forEach(function (m) {
+        html += '<article class="member glass tilt-card"><div class="avatar-wrap"><img class="avatar-img" src="' + esc(m.avatar) + '" alt=""></div><h3>' + esc(m.display_name || m.username) + '</h3><div class="roles">' + (m.roles || []).map(badge).join('') + '</div></article>';
+      });
+      html += '</div></section>';
+    }
+
+    root.innerHTML = html;
+
+    root.querySelectorAll('.member').forEach(function (el, idx) {
+      var all = [];
+      ROLE_ORDER.forEach(function (r) { all = all.concat(groups[r] || []); });
+      all = all.concat(other);
+      var m = all[idx];
+      if (!m) return;
+      el.addEventListener('click', function () { openProfile(m); });
     });
   }
 
@@ -192,7 +279,6 @@ a{color:inherit;text-decoration:none}
     });
   }
 
-  // try relative, absolute, then fallback
   tryFetch('team.json?_=' + Date.now())
     .catch(function () { return tryFetch('/team.json?_=' + Date.now()); })
     .then(function (data) {
