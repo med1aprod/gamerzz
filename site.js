@@ -30,22 +30,26 @@
   function bindHeader() {
     var header = document.querySelector('header.top');
     if (!header || isNai) return;
-    var thin = false;
-    function setThin(on) {
-      if (on === thin) return;
-      thin = on;
-      if (on) {
-        header.classList.add('is-thin');
+    var headerState = '';
+    function setHeaderState(next) {
+      if (next === headerState) return;
+      headerState = next;
+      header.classList.remove('is-compact', 'is-mini', 'is-thin');
+      if (next !== 'full') header.classList.add('is-' + next);
+      if (next === 'thin') {
         var links = document.querySelector('.links');
         if (links) links.classList.remove('open');
-      } else header.classList.remove('is-thin');
+      }
+      header.setAttribute('data-header-state', next);
     }
     function update() {
       var y = window.scrollY || document.documentElement.scrollTop || 0;
-      setThin(y > 56);
+      // Four deliberate stages instead of a binary open/strip toggle.
+      setHeaderState(y < 36 ? 'full' : y < 150 ? 'compact' : y < 360 ? 'mini' : 'thin');
     }
-    header.addEventListener('click', function () {
-      if (!thin) return;
+    header.addEventListener('click', function (e) {
+      if (headerState !== 'thin') return;
+      if (e.target.closest('a, button')) return;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     var ticking = false;
