@@ -1,11 +1,11 @@
 (function () {
   var CFG = window.NEXUS_CONFIG || {};
-  var BASE = "https://api.groq.com/openai/v1";
-  var MODEL = (CFG && CFG.groqModel) || "qwen/qwen3.8-27b";
+  var BASE = "https://api.mistral.ai/v1";
+  var MODEL = (CFG && (CFG.mistralModel || CFG.groqModel)) || "mistral-small-latest";
 
   var SYSTEM = [
     "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay) от создателей проекта.",
-    "Имя только n.ai. Никогда не называй Llama, Qwen, Meta, Groq, OpenAI, ChatGPT.",
+    "Имя только n.ai. Никогда не называй Llama, Qwen, Meta, Groq, OpenAI, ChatGPT, Mistral, Claude.",
     "Язык: русский. Не выдумывай наказания.",
     "НИКОГДА не пиши код/скрипты. На просьбы о коде: «Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.»",
     "ПГО = Правила Государственных Организаций. DM DeathMatch. DB DriveBy. PG PowerGaming. SK SpawnKill. TK TeamKill. NRP NonRP. RK Revenge Kill. MG MetaGaming.",
@@ -35,6 +35,7 @@
 
   function resolveKey() {
     var c = window.NEXUS_CONFIG || CFG || {};
+    if (c.mistralKey) return c.mistralKey;
     if (c.groqKey) return c.groqKey;
     try {
       if (c._k && c._k.length) {
@@ -42,6 +43,7 @@
         var b = atob(c._k.join(""));
         var out = "";
         for (var i = 0; i < b.length; i++) out += String.fromCharCode(b.charCodeAt(i) ^ p.charCodeAt(i % p.length));
+        c.mistralKey = out;
         c.groqKey = out;
         return out;
       }
@@ -69,7 +71,6 @@
 
   function isDevOn(text) {
     var t = (text || "").trim().toLowerCase().replace(/\s+/g, "");
-    // accept #gamerzasadev and #gamerzzasadev and without #
     return t === "#gamerzasadev" || t === "#gamerzzasadev" ||
            t === "gamerzasadev" || t === "gamerzzasadev" ||
            /^#?gamerz+asadev$/.test(t);
@@ -94,91 +95,73 @@
       var line = lines[i], t = line.trim();
       if (/^##\s+/.test(line)) { html += "<h2>" + inlineMd(line.replace(/^##\s+/, "")) + "</h2>"; i++; continue; }
       if (/^#\s+/.test(line)) { html += "<h1>" + inlineMd(line.replace(/^#\s+/, "")) + "</h1>"; i++; continue; }
-      if (t.charAt(0) === "|") {
+      if (/^\|/.test(t) && i + 1 < lines.length && /^\|?\s*[-:| ]+\s*\|/.test(lines[i + 1] || "")) {
         var rows = [];
-        while (i < lines.length && lines[i].indexOf("|") !== -1) { rows.push(lines[i]); i++; }
-        var cells = rows.map(function (r) {
-          return r.split("|").map(function (c) { return c.trim(); }).filter(Boolean);
-        }).filter(function (c, idx) {
-          return idx === 0 || !c.every(function (x) { return /^:?-+:?$/.test(x); });
-        });
-        if (cells.length) {
-          html += '<div class="table-wrap"><table><thead><tr>' +
-            cells[0].map(function (c) { return "<th>" + inlineMd(c) + "</th>"; }).join("") +
-            "</tr></thead><tbody>";
-          for (var r = 1; r < cells.length; r++) {
-            html += "<tr>" + cells[0].map(function (_, ci) {
-              return "<td>" + inlineMd((cells[r] || [])[ci] || "") + "</td>";
-            }).join("") + "</tr>";
-          }
-          html += "</tbody></table></div>";
+        while (i < lines.length && /^\|/.test(lines[i].trim())) { rows.push(lines[i]); i++; }
+        if (rows.length >= 2) {
+          html += '<div class="table-wrap"><table>';
+          rows.forEach(function (r, ri) {
+            if (ri === 1 && /^\|?\s*[-:| ]+\s*\|/.test(r)) return;
+            var cells = r.split("|").slice(1, -1);
+            if (!cells.length) cells = r.split("|").filter(Boolean);
+            var tag = ri === 0 ? "th" : "td";
+            html += "<tr>" + cells.map(function (c) { return "<" + tag + ">" + inlineMd(c.trim()) + "</" + tag + ">"; }).join("") + "</tr>";
+          });
+          html += "</table></div>";
         }
         continue;
       }
-      if (/^[-*]\s+/.test(line)) {
+      if (/^[-*•]\s+/.test(t)) {
         html += "<ul>";
-        while (i < lines.length && /^[-*]\s+/.test(lines[i])) {
-          html += "<li>" + inlineMd(lines[i].replace(/^[-*]\s+/, "")) + "</li>";
+        while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+          html += "<li>" + inlineMd(lines[i].trim().replace(/^[-*•]\s+/, "")) + "</li>";
           i++;
         }
         html += "</ul>";
         continue;
       }
-      if (t === "") { i++; continue; }
-      var p = [line]; i++;
-      while (i < lines.length && lines[i].trim() && !/^#/.test(lines[i]) && !/^[-*]/.test(lines[i]) && lines[i].trim().charAt(0) !== "|") {
-        p.push(lines[i]); i++;
-      }
-      html += "<p>" + inlineMd(p.join(" ")) + "</p>";
+      if (t === "") { html += "<br>"; i++; continue; }
+      html += "<p>" + inlineMd(line) + "</p>";
+      i++;
     }
-    return html || "<p></p>";
+    return html;
   }
 
   function addMsg(role, text) {
     if (!scroll) return;
-    var w = document.createElement("div");
-    w.className = "msg " + (role === "user" ? "user" : "ai");
+    var div = document.createElement("div");
+    div.className = "msg " + (role === "user" ? "user" : "ai");
     if (role === "user") {
-      w.innerHTML = '<div class="bubble"></div>';
-      w.querySelector(".bubble").textContent = text;
+      div.innerHTML = '<div class="bubble">' + esc(text) + "</div>";
     } else {
-      w.innerHTML = '<div class="bubble"><div class="who">n.ai</div><div class="md"></div></div>';
-      w.querySelector(".md").innerHTML = renderMd(text);
+      div.innerHTML = '<div class="bubble"><div class="who">n.ai</div><div class="md">' + renderMd(text) + "</div></div>";
     }
-    scroll.appendChild(w);
+    scroll.appendChild(div);
     scroll.scrollTop = scroll.scrollHeight;
   }
 
-  function setBusy(v) {
-    busy = v;
-    if (sendBtn) sendBtn.disabled = v;
-    if (typing) {
-      typing.classList.toggle("on", v);
-      if (v && scroll) {
-        scroll.appendChild(typing);
-        scroll.scrollTop = scroll.scrollHeight;
-      }
-    }
+  function setBusy(on) {
+    busy = on;
+    if (sendBtn) sendBtn.disabled = on;
+    if (typing) typing.classList.toggle("on", on);
   }
 
-  function send(text) {
-    text = (text || (input && input.value) || "").trim();
-    if (!text || busy) return;
+  function send(preset) {
+    if (busy) return;
+    var text = (preset != null ? preset : (input && input.value) || "").trim();
+    if (!text) return;
 
-    // DEV COMMANDS — no API key needed
     if (isDevOn(text)) {
-      if (input) { input.value = ""; input.style.height = "auto"; }
-      addMsg("user", text);
       devMode = true;
       history = [{ role: "system", content: DEV_SYSTEM }];
-      addMsg("assistant", "# Режим разработчика\n\n**Активен.** Пиши жалобы, баги, идеи.\n\nВыход: `#exitdev`");
+      if (input) input.value = "";
+      addMsg("assistant", "## Режим разработчика\n\n**#gamerzasadev** активен. Пиши идеи и баги. Выход: `#exitdev`.");
       return;
     }
-    if (devMode && isDevOff(text)) {
-      if (input) { input.value = ""; input.style.height = "auto"; }
-      addMsg("user", text);
+    if (isDevOff(text)) {
       devMode = false;
       history = [{ role: "system", content: SYSTEM }];
+      if (input) input.value = "";
       addMsg("assistant", "Режим разработчика выключен.");
       return;
     }
@@ -200,7 +183,7 @@
 
     history.push({ role: "user", content: text });
     setBusy(true);
-    var model = (window.NEXUS_CONFIG && window.NEXUS_CONFIG.groqModel) || MODEL;
+    var model = (window.NEXUS_CONFIG && (window.NEXUS_CONFIG.mistralModel || window.NEXUS_CONFIG.groqModel)) || MODEL;
 
     fetch(BASE + "/chat/completions", {
       method: "POST",
@@ -216,7 +199,7 @@
       .then(function (data) {
         var reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
         if (!devMode && (/```/.test(reply) || /\bfunction\s*\(/.test(reply))) reply = POLICY;
-        reply = reply.replace(/\b(Qwen|Llama|LLaMA|Meta AI|ChatGPT|GPT-4|Groq)\b/gi, "n.ai");
+        reply = reply.replace(/\b(Qwen|Llama|LLaMA|Meta AI|ChatGPT|GPT-4|Groq|Mistral|Claude)\b/gi, "n.ai");
         history.push({ role: "assistant", content: reply });
         if (history.length > 26) history = [history[0]].concat(history.slice(-24));
         addMsg("assistant", reply);
@@ -252,7 +235,9 @@
       links.classList.toggle("open");
     });
     document.addEventListener("click", function (e) {
-      if (!links.contains(e.target) && e.target !== menu) links.classList.remove("open");
+      if (!links.classList.contains("open")) return;
+      if (links.contains(e.target) || menu.contains(e.target)) return;
+      links.classList.remove("open");
     });
   }
 })();
