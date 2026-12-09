@@ -3,7 +3,7 @@ window.NEXUS_CONFIG = {
   discordInvite: "https://discord.gg/gRdeVkG5vf",
   alarmUrl: "https://alarm.nexusroleplay.ru",
   mistralModel: "mistral-small-latest",
-  groqModel: "llama-3.3-70b-versatile",
+  groqModel: "openai/gpt-oss-120b",
   _km: ["IxYMBx8NJFcfG1JdZ0pS", "REFMKCooHhghNhQZKxsf", "IWYoOVdicXBpHyYOKxUq"],
   _kg: ["KRYTKjdmJxpeXiwYb19hBlF9N", "SNSIQMpLzIXKzIeKHclOGJjBk", "NSGxUlMhwJKjobKWIYZxtYOSw", "="]
 };
