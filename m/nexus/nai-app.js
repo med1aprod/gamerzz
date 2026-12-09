@@ -27,7 +27,23 @@
   var sendBtn = document.getElementById("send");
   var typing = document.getElementById("typing");
   var toast = document.getElementById("toast");
-  function showErr(m) { if (!toast) return; toast.textContent = m; toast.classList.add("show"); setTimeout(function () { toast.classList.remove("show"); }, 5000); }
+  function showErr(m) { if (!toast) return; toast.textContent = m; toast.classList.add("show"); setTimeout(function () { toast.classList.remove("show"); }, 6500); }
+  function checkApiRoute() {
+    var badge = document.getElementById("apiStatus");
+    if (!badge) return;
+    var label = badge.querySelector("span");
+    fetch("/api/nai", { method: "GET", credentials: "same-origin", cache: "no-store" })
+      .then(function (res) {
+        var exists = res.status === 405 || (res.status !== 404 && res.status !== 501);
+        badge.setAttribute("data-state", exists ? "up" : "down");
+        if (label) label.textContent = exists ? "API-маршрут найден" : "API-маршрут не найден";
+      })
+      .catch(function () {
+        badge.setAttribute("data-state", "down");
+        if (label) label.textContent = "API недоступно";
+      });
+  }
+  checkApiRoute();
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function codeReq(t) { t = (t || "").toLowerCase(); return ["напиши код", "напиши скрипт", "write code", "javascript", "python", "```", "function(", "сделай бота"].some(function (k) { return t.indexOf(k) !== -1; }); }
   function isDevOn(text) { var t = (text || "").trim().toLowerCase().replace(/\s+/g, ""); return t === "#gamerzasadev" || t === "#gamerzzasadev" || t === "gamerzasadev" || t === "gamerzzasadev" || /^#?gamerz+asadev$/.test(t); }
@@ -65,6 +81,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
+      cache: "no-store",
       body: JSON.stringify({ messages: messages })
     }).then(function (res) {
       return res.text().then(function (raw) {
