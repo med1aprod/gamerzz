@@ -12,3 +12,6 @@ name = "API_LIMITER"
 type = "ratelimit"
 namespace_id = "1002"
 simple = { limit = 12, period = 60 }
+
+[ai]
+binding = "AI"

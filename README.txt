@@ -3,9 +3,9 @@ Repo: med1aprod/gamerzz
 
 == Уже в репозитории ==
 - Весь HTML (index, rules, donate, discord, news, team, faq, not-approved)
-- config.js — Groq key обфусцирован, подставляется сам
+- config.js — публичные настройки сайта и имя модели Workers AI (без API-ключей)
 - n.ai: /m/nexus/intelligence.html + nai-app.js
-- aurora.js / aurora.css — фон + курсор (index)
+- aurora.js / aurora.css — общий анимированный цветной фон + курсор
 - site.js — новости API, tilt, maintenance, патч меню n.ai + футер «Север Оператив» + multi-favicon links
 - vercel.json rewrites (not-approved, admin, intelligence)
 - robots.txt

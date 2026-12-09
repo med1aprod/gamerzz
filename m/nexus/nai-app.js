@@ -1,6 +1,6 @@
 (function () {
   var CFG = window.NEXUS_CONFIG || {};
-  var GROQ_MODEL = (CFG && CFG.groqModel) || "openai/gpt-oss-120b";
+  var AI_MODEL = (CFG && CFG.aiModel) || "@cf/openai/gpt-oss-120b";
   var SYSTEM = [
     "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay) от создателей проекта.",
     "Имя только n.ai. Никогда не называй Llama, Qwen, Meta, Groq, OpenAI, ChatGPT, Mistral, Claude.",
@@ -21,7 +21,7 @@
     "Всегда n.ai. Не утверждай, что ты GPT, ChatGPT или модель OpenAI. Не угадывай провайдера и точное название модели; фактические сведения показывает приложение. Отвечай естественно и кратко, без обязательных заголовков, блоков «факт», таблиц и ссылок."
   ].join("\n");
   var devMode = false;
-  var lastProvider = "mistral";
+  var lastProvider = "cloudflare-workers-ai";
   var history = [{ role: "system", content: SYSTEM }];
   var busy = false;
   var scroll = document.getElementById("scroll");
@@ -87,7 +87,7 @@
     if (isDevOn(text)) {
       devMode = true; history = [{ role: "system", content: DEV_SYSTEM }];
       if (input) input.value = "";
-      addMsg("assistant", "## Режим разработчика\n\n**#gamerzasadev** активен.\nОсновной: **Groq** (`" + GROQ_MODEL + "`)\nВыход: `#exitdev`.");
+      addMsg("assistant", "## Режим разработчика\n\n**#gamerzasadev** активен.\nОсновной: **Cloudflare Workers AI** (`" + AI_MODEL + "`)\nВыход: `#exitdev`.");
       return;
     }
     if (isDevOff(text)) {
