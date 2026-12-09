@@ -1,5 +1,5 @@
 name = "gamerzz"
-main = "_worker.js"
+main = "src/worker.js"
 compatibility_date = "2026-12-09"
 
 [assets]
