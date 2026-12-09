@@ -1,12 +1,14 @@
 window.NEXUS_ROLE_ICONS=window.NEXUS_ROLE_ICONS||{};
 (function(){
-  function load(src, next){
+  var files=['/role-icons/i-owner.js','/role-icons/i-rest-a.js','/role-icons/i-rest-b.js'];
+  var i=0;
+  function next(){
+    if(i>=files.length) return;
     var s=document.createElement('script');
-    s.src=src; s.async=false;
-    s.onload=s.onerror=function(){ if(next) next(); };
+    s.src=files[i++];
+    s.async=false;
+    s.onload=s.onerror=next;
     document.head.appendChild(s);
   }
-  load('/role-icons/i-owner.js', function(){
-    load('/role-icons/i-rest.js');
-  });
+  next();
 })();
