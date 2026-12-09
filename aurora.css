@@ -3,45 +3,162 @@ html, body {
   min-height: 100%;
 }
 
-#aurora-canvas,
-#stars-canvas,
-#trail-canvas {
+/* ═══════════════════════════════════════════
+   LED BACKGROUND — pure CSS, always visible
+   ═══════════════════════════════════════════ */
+#led-root {
   position: fixed !important;
   inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+  z-index: -5 !important;
   pointer-events: none !important;
-  border: 0 !important;
-  outline: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: block !important;
+  overflow: hidden !important;
+  background: #05040a !important;
 }
-#aurora-canvas { z-index: -3 !important; }
-#stars-canvas { z-index: -2 !important; }
-#trail-canvas { z-index: 9990 !important; }
+
+/* fabric blob — silver hatch + organic shape */
+#led-root .led-blob {
+  position: absolute;
+  width: 95vmax;
+  height: 80vmax;
+  left: 50%;
+  top: 40%;
+  translate: -50% -50%;
+  border-radius: 42% 58% 48% 52% / 48% 42% 58% 52%;
+  background:
+    /* diagonal fabric hatch */
+    repeating-linear-gradient(
+      48deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 1.5px,
+      transparent 1.5px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -42deg,
+      rgba(255, 255, 255, 0.12) 0px,
+      rgba(255, 255, 255, 0.12) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    /* silver body */
+    radial-gradient(
+      ellipse at 40% 40%,
+      rgba(230, 235, 245, 0.55) 0%,
+      rgba(180, 190, 210, 0.28) 45%,
+      transparent 70%
+    );
+  box-shadow:
+    0 0 80px 20px rgba(255, 180, 80, 0.25),
+    0 0 120px 40px rgba(150, 100, 255, 0.18),
+    0 0 160px 60px rgba(60, 220, 180, 0.12),
+    inset 0 0 60px rgba(255, 255, 255, 0.08);
+  filter: contrast(1.15) saturate(1.1);
+  animation:
+    ledMorph 14s ease-in-out infinite,
+    ledHue 10s linear infinite;
+  opacity: 0.9;
+  will-change: border-radius, transform;
+}
+
+#led-root .led-blob.b2 {
+  width: 70vmax;
+  height: 60vmax;
+  left: 30%;
+  top: 60%;
+  opacity: 0.55;
+  animation-duration: 18s, 12s;
+  animation-direction: reverse, normal;
+  box-shadow:
+    0 0 60px 15px rgba(255, 100, 160, 0.2),
+    0 0 100px 30px rgba(80, 120, 255, 0.15);
+}
+
+#led-root .led-blob.b3 {
+  width: 55vmax;
+  height: 50vmax;
+  left: 75%;
+  top: 25%;
+  opacity: 0.4;
+  animation-duration: 16s, 9s;
+}
+
+@keyframes ledMorph {
+  0%   { border-radius: 42% 58% 48% 52% / 48% 42% 58% 52%; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  25%  { border-radius: 58% 42% 55% 45% / 42% 55% 45% 58%; transform: translate(-48%, -52%) rotate(4deg) scale(1.05); }
+  50%  { border-radius: 45% 55% 42% 58% / 55% 48% 52% 45%; transform: translate(-52%, -48%) rotate(-3deg) scale(0.96); }
+  75%  { border-radius: 52% 48% 58% 42% / 45% 55% 42% 58%; transform: translate(-50%, -50%) rotate(2deg) scale(1.03); }
+  100% { border-radius: 42% 58% 48% 52% / 48% 42% 58% 52%; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+}
+
+@keyframes ledHue {
+  0%   { filter: contrast(1.15) saturate(1.1) hue-rotate(0deg); }
+  33%  { filter: contrast(1.15) saturate(1.2) hue-rotate(40deg); }
+  66%  { filter: contrast(1.15) saturate(1.15) hue-rotate(-30deg); }
+  100% { filter: contrast(1.15) saturate(1.1) hue-rotate(0deg); }
+}
+
+/* soft ambient orbs */
+#led-root .led-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  animation: ledDrift 20s ease-in-out infinite alternate;
+}
+#led-root .led-orb.o1 {
+  width: 50vmax; height: 50vmax;
+  left: -10%; top: -15%;
+  background: radial-gradient(circle, rgba(255, 200, 80, 0.5), transparent 70%);
+}
+#led-root .led-orb.o2 {
+  width: 45vmax; height: 45vmax;
+  right: -12%; top: 30%;
+  background: radial-gradient(circle, rgba(150, 100, 255, 0.4), transparent 70%);
+  animation-duration: 24s;
+}
+#led-root .led-orb.o3 {
+  width: 40vmax; height: 40vmax;
+  left: 20%; bottom: -20%;
+  background: radial-gradient(circle, rgba(60, 220, 180, 0.35), transparent 70%);
+  animation-duration: 18s;
+}
+
+@keyframes ledDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(8%, 6%) scale(1.08); }
+}
 
 /*
- * Scroll veil: ALWAYS full opacity.
- * Gradient itself goes transparent → dark.
- * Top 100% see-through so LED is fully visible.
- * Bottom nearly opaque so text is readable.
+ * Veil: top FULLY transparent → bottom nearly opaque.
+ * opacity always 1 — gradient does the work.
  */
 #scroll-veil {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
   opacity: 1 !important;
   background: linear-gradient(
     to bottom,
     rgba(5, 4, 10, 0) 0%,
-    rgba(5, 4, 10, 0) 12%,
-    rgba(5, 4, 10, 0.15) 32%,
-    rgba(5, 4, 10, 0.45) 55%,
-    rgba(5, 4, 10, 0.78) 78%,
-    rgba(5, 4, 10, 0.94) 100%
-  );
+    rgba(5, 4, 10, 0) 10%,
+    rgba(5, 4, 10, 0.18) 35%,
+    rgba(5, 4, 10, 0.5) 55%,
+    rgba(5, 4, 10, 0.82) 78%,
+    rgba(5, 4, 10, 0.95) 100%
+  ) !important;
+}
+
+/* hide old canvas if any */
+#aurora-canvas,
+#stars-canvas {
+  display: none !important;
+}
+#trail-canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9990 !important;
+  pointer-events: none !important;
 }
 
 #custom-cursor {
@@ -95,10 +212,6 @@ header.top {
   overflow: hidden;
 }
 
-/*
- * Scrolled state = thin luminous bar (черточка).
- * Full nav slides away; only a slim glowing line stays at top.
- */
 header.top.is-thin {
   top: 10px !important;
   width: min(220px, 42vw) !important;
@@ -128,8 +241,6 @@ header.top.is-thin .nav {
   height: 0 !important;
   overflow: hidden !important;
 }
-
-/* hover thin bar → briefly expand hint (optional restore via click in JS) */
 header.top.is-thin:hover {
   box-shadow:
     0 0 24px rgba(245, 217, 138, 0.7),
@@ -151,10 +262,7 @@ header.top.is-thin:hover {
     inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
-/* gold active underline on all pages */
-.links {
-  position: relative;
-}
+.links { position: relative; }
 .nav-indicator {
   position: absolute;
   bottom: 0;
@@ -166,18 +274,15 @@ header.top.is-thin:hover {
   pointer-events: none;
 }
 
-/* ── n.ai: NO LED canvas; soft own bg; INNER edge rainbow glow ── */
+/* ── n.ai ── */
+body.page-nai #led-root,
+body.page-nai #scroll-veil,
 body.page-nai #aurora-canvas,
 body.page-nai #stars-canvas,
-body.page-nai #scroll-veil,
 body.page-nai #trail-canvas {
   display: none !important;
 }
 
-/*
- * Inner edge glow (like video): light bleeds inward from panel edges,
- * not a hard outer stroke.
- */
 body.page-nai .panel {
   position: relative;
   overflow: hidden;
@@ -187,8 +292,6 @@ body.page-nai .panel {
     inset 0 0 60px rgba(110, 231, 255, 0.07),
     inset 0 0 120px rgba(180, 160, 255, 0.05) !important;
 }
-
-/* four soft corner/edge washes inside the panel */
 body.page-nai .panel::before {
   content: '';
   position: absolute;
@@ -204,8 +307,6 @@ body.page-nai .panel::before {
   animation: naiInnerPulse 8s ease-in-out infinite alternate;
   opacity: 0.85;
 }
-
-/* thin animated rainbow fringe right on the inner rim */
 body.page-nai .panel::after {
   content: '';
   position: absolute;
@@ -214,28 +315,15 @@ body.page-nai .panel::after {
   padding: 2px;
   pointer-events: none;
   z-index: 5;
-  background: linear-gradient(
-    130deg,
-    #37FFD0,
-    #6ee7ff,
-    #b4a0ff,
-    #f5d98a,
-    #ff6b9d,
-    #37FFD0
-  );
+  background: linear-gradient(130deg, #37FFD0, #6ee7ff, #b4a0ff, #f5d98a, #ff6b9d, #37FFD0);
   background-size: 300% 300%;
   animation: naiBorder 7s linear infinite;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0.85;
 }
-
 @keyframes naiBorder {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -247,7 +335,8 @@ body.page-nai .panel::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #aurora-canvas, #stars-canvas { opacity: 0.5; }
+  #led-root .led-blob,
+  #led-root .led-orb { animation: none !important; }
   header.top { transition: none; }
   body.page-nai .panel::before,
   body.page-nai .panel::after { animation: none; }
@@ -255,7 +344,6 @@ body.page-nai .panel::after {
 
 @media (max-width: 900px) {
   .nav-indicator { display: none !important; }
-  header.top.is-thin {
-    width: min(140px, 40vw) !important;
-  }
+  header.top.is-thin { width: min(140px, 40vw) !important; }
+  #led-root .led-blob { opacity: 0.75; }
 }
