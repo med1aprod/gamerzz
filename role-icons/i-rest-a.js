@@ -1,0 +1,1 @@
+window.NEXUS_ROLE_ICONS=window.NEXUS_ROLE_ICONS||{};
