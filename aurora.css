@@ -1,7 +1,7 @@
-/* Druk Wide — put OTF at /fonts/DrukWideCyr-Bold.otf */
 @font-face {
   font-family: 'Druk Wide';
-  src: url('/fonts/DrukWideCyr-Bold.otf') format('opentype');
+  src: url('/fonts/DrukWideCyr-Bold.otf') format('opentype'),
+       url('fonts/DrukWideCyr-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -12,10 +12,7 @@
   --font-body: Manrope, system-ui, sans-serif;
 }
 
-html {
-  background: #05040a !important;
-  min-height: 100%;
-}
+html { background: #05040a !important; min-height: 100%; }
 body {
   background: transparent !important;
   min-height: 100%;
@@ -23,13 +20,11 @@ body {
   font-family: var(--font-body);
 }
 
-h1, h2, .hero-title, .brand, .cine-header h1,
-.rotate-line, .kicker, .intro-title {
+h1, h2, .hero-title, .brand, .cine-header h1, .rotate-line, .kicker, .intro-title {
   font-family: var(--font-display) !important;
-  letter-spacing: 0.01em;
 }
 
-/* LED canvas sits at z=0 */
+/* LED canvas */
 #led-canvas {
   position: fixed !important;
   inset: 0 !important;
@@ -41,7 +36,7 @@ h1, h2, .hero-title, .brand, .cine-header h1,
   background: #05040a;
 }
 
-/* smooth veil — NO hard band */
+/* soft veil — no hard stripe */
 #scroll-veil {
   position: fixed !important;
   inset: 0 !important;
@@ -49,40 +44,71 @@ h1, h2, .hero-title, .brand, .cine-header h1,
   pointer-events: none !important;
   background: linear-gradient(
     to bottom,
-    rgba(5, 4, 10, 0) 0%,
-    rgba(5, 4, 10, 0) 25%,
-    rgba(5, 4, 10, 0.25) 50%,
-    rgba(5, 4, 10, 0.65) 75%,
-    rgba(5, 4, 10, 0.9) 100%
+    rgba(5,4,10,0) 0%,
+    rgba(5,4,10,0.08) 30%,
+    rgba(5,4,10,0.45) 60%,
+    rgba(5,4,10,0.82) 85%,
+    rgba(5,4,10,0.94) 100%
   ) !important;
 }
 
-body > *:not(#led-canvas):not(#scroll-veil):not(#trail-canvas):not(#custom-cursor):not(#led-root) {
+body > *:not(#led-canvas):not(#scroll-veil):not(#trail-canvas):not(#custom-cursor) {
   position: relative;
   z-index: 2;
 }
-
 header.top { z-index: 100 !important; }
 
-/* kill black stripe from cine headers */
-.cine-header::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-}
-.cine-header {
-  background: transparent !important;
-}
-
-/* page loader fully opaque so no dual-nav ghosting */
+/* ═══ PAGE LOADER — always centered, full dim ═══ */
 .page-loader {
-  background: #05040a !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: rgba(5, 4, 10, 0.88) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 .page-loader.active {
   opacity: 1 !important;
   visibility: visible !important;
+  pointer-events: auto !important;
+}
+.page-loader .loader-box {
+  margin: 0 auto !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+}
+
+/* kill black stripe */
+.cine-header::after {
+  content: none !important;
+  display: none !important;
+}
+.cine-header { background: transparent !important; }
+
+.bg-3d, #led-root, #aurora-canvas, #stars-canvas {
+  display: none !important;
+}
+body::before, body::after {
+  content: none !important;
+  display: none !important;
 }
 
 #trail-canvas {
@@ -106,33 +132,25 @@ header.top { z-index: 100 !important; }
 body.custom-cursor-on,
 body.custom-cursor-on * { cursor: none !important; }
 
-.bg-3d, #led-root, #aurora-canvas, #stars-canvas {
-  display: none !important;
-}
-body::before, body::after {
-  content: none !important;
-  display: none !important;
-}
-
 header.top {
   position: sticky !important;
   top: 12px !important;
   width: min(1140px, calc(100% - 24px)) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  transition: width 0.35s ease, height 0.35s ease, padding 0.35s ease, border-radius 0.35s ease, background 0.3s ease;
+  transition: width 0.35s ease, height 0.35s ease, padding 0.35s ease, border-radius 0.35s ease;
   overflow: hidden;
 }
 header.top.is-thin {
   top: 10px !important;
-  width: min(180px, 36vw) !important;
+  width: min(160px, 34vw) !important;
   height: 4px !important;
   min-height: 4px !important;
   padding: 0 !important;
   border-radius: 999px !important;
   border: none !important;
   background: linear-gradient(90deg, transparent, #f5d98a, transparent) !important;
-  box-shadow: 0 0 16px rgba(245, 217, 138, 0.45) !important;
+  box-shadow: 0 0 16px rgba(245,217,138,0.45) !important;
   cursor: pointer;
 }
 header.top.is-thin .nav {
@@ -157,7 +175,6 @@ header.top.is-thin .nav {
   pointer-events: none;
 }
 
-/* n.ai */
 body.page-nai #led-canvas,
 body.page-nai #scroll-veil { display: none !important; }
 body.page-nai { background: #05040c !important; }
@@ -167,9 +184,9 @@ body.page-nai .panel::before {
   content: '';
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4;
   background:
-    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(110,231,255,0.25), transparent 70%),
-    radial-gradient(ellipse 40% 80% at 0% 50%, rgba(180,160,255,0.18), transparent 70%),
-    radial-gradient(ellipse 40% 80% at 100% 50%, rgba(255,107,157,0.15), transparent 70%);
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(110,231,255,0.22), transparent 70%),
+    radial-gradient(ellipse 40% 80% at 0% 50%, rgba(180,160,255,0.16), transparent 70%),
+    radial-gradient(ellipse 40% 80% at 100% 50%, rgba(255,107,157,0.12), transparent 70%);
 }
 body.page-nai .panel::after {
   content: '';
@@ -188,7 +205,6 @@ body.page-nai .panel::after {
   100% { background-position: 0% 50%; }
 }
 
-/* force hide broken intro leftovers */
 body.page-nai .intro.done {
   display: none !important;
   opacity: 0 !important;
@@ -196,9 +212,6 @@ body.page-nai .intro.done {
   pointer-events: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #led-canvas { opacity: 0.7; }
-}
 @media (max-width: 900px) {
   .nav-indicator { display: none !important; }
 }

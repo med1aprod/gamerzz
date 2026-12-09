@@ -6,7 +6,7 @@
   var SYSTEM = [
     "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay) от создателей проекта.",
     "Имя только n.ai. Никогда не называй Llama, Qwen, Meta, Groq, OpenAI, ChatGPT.",
-    "Язык: русский. Отвечай точно. Не выдумывай наказания.",
+    "Язык: русский. Не выдумывай наказания.",
     "НИКОГДА не пиши код/скрипты. На просьбы о коде: «Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.»",
     "ПГО = Правила Государственных Организаций. DM DeathMatch. DB DriveBy. PG PowerGaming. SK SpawnKill. TK TeamKill. NRP NonRP. RK Revenge Kill. MG MetaGaming.",
     "1.1 DM → Demorgan 60–120 мин | 1.2 DB → 45–90 | 1.3 PG → 60/WARN | 1.4 SK → WARN/Ban 3д | 1.5 TK → 120/WARN | 1.6 NRP → 30–90 | 1.7 RK → 60 | 1.8 MG → 30 | 1.9 Mass DM → Ban 7–15д",
@@ -65,6 +65,18 @@
     return ["напиши код", "напиши скрипт", "write code", "javascript", "python", "```", "function(", "сделай бота"].some(function (k) {
       return t.indexOf(k) !== -1;
     });
+  }
+
+  function isDevOn(text) {
+    var t = (text || "").trim().toLowerCase().replace(/\s+/g, "");
+    // accept #gamerzasadev and #gamerzzasadev and without #
+    return t === "#gamerzasadev" || t === "#gamerzzasadev" ||
+           t === "gamerzasadev" || t === "gamerzzasadev" ||
+           /^#?gamerz+asadev$/.test(t);
+  }
+  function isDevOff(text) {
+    var t = (text || "").trim().toLowerCase();
+    return t === "#exitdev" || t === "exitdev" || /^#?exitdev\b/.test(t);
   }
 
   function inlineMd(s) {
@@ -153,17 +165,16 @@
     text = (text || (input && input.value) || "").trim();
     if (!text || busy) return;
 
-    /* ── commands FIRST, no API key needed ── */
-    var low = text.toLowerCase();
-    if (low === "#gamerzasadev" || /^#gamerzasadev\b/i.test(text)) {
+    // DEV COMMANDS — no API key needed
+    if (isDevOn(text)) {
       if (input) { input.value = ""; input.style.height = "auto"; }
       addMsg("user", text);
       devMode = true;
       history = [{ role: "system", content: DEV_SYSTEM }];
-      addMsg("assistant", "# Режим разработчика\n\n**#gamerzasadev активен.**\n\nПиши жалобы, баги, идеи.\n\nВыход: `#exitdev`");
+      addMsg("assistant", "# Режим разработчика\n\n**Активен.** Пиши жалобы, баги, идеи.\n\nВыход: `#exitdev`");
       return;
     }
-    if (devMode && (low === "#exitdev" || /^#exitdev\b/i.test(text))) {
+    if (devMode && isDevOff(text)) {
       if (input) { input.value = ""; input.style.height = "auto"; }
       addMsg("user", text);
       devMode = false;
