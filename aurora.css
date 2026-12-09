@@ -1,62 +1,64 @@
-html, body {
+/*
+ * CRITICAL: body must be TRANSPARENT so fixed #led-root is visible.
+ * Solid bg lives on #led-root, not on body.
+ */
+html {
   background: #05040a !important;
   min-height: 100%;
 }
+body {
+  background: transparent !important;
+  min-height: 100%;
+  position: relative;
+}
 
-/* ═══════════════════════════════════════════
-   LED BACKGROUND — pure CSS, always visible
-   ═══════════════════════════════════════════ */
+/* LED layer ABOVE body bg, BELOW content */
 #led-root {
   position: fixed !important;
   inset: 0 !important;
-  z-index: -5 !important;
+  z-index: 0 !important;
   pointer-events: none !important;
   overflow: hidden !important;
   background: #05040a !important;
 }
 
-/* fabric blob — silver hatch + organic shape */
 #led-root .led-blob {
   position: absolute;
   width: 95vmax;
   height: 80vmax;
   left: 50%;
   top: 40%;
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   border-radius: 42% 58% 48% 52% / 48% 42% 58% 52%;
   background:
-    /* diagonal fabric hatch */
     repeating-linear-gradient(
       48deg,
-      rgba(255, 255, 255, 0.22) 0px,
-      rgba(255, 255, 255, 0.22) 1.5px,
+      rgba(255, 255, 255, 0.28) 0px,
+      rgba(255, 255, 255, 0.28) 1.5px,
       transparent 1.5px,
       transparent 5px
     ),
     repeating-linear-gradient(
       -42deg,
-      rgba(255, 255, 255, 0.12) 0px,
-      rgba(255, 255, 255, 0.12) 1px,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
       transparent 1px,
       transparent 6px
     ),
-    /* silver body */
     radial-gradient(
       ellipse at 40% 40%,
-      rgba(230, 235, 245, 0.55) 0%,
-      rgba(180, 190, 210, 0.28) 45%,
+      rgba(235, 240, 250, 0.7) 0%,
+      rgba(190, 200, 220, 0.35) 45%,
       transparent 70%
     );
   box-shadow:
-    0 0 80px 20px rgba(255, 180, 80, 0.25),
-    0 0 120px 40px rgba(150, 100, 255, 0.18),
-    0 0 160px 60px rgba(60, 220, 180, 0.12),
-    inset 0 0 60px rgba(255, 255, 255, 0.08);
-  filter: contrast(1.15) saturate(1.1);
-  animation:
-    ledMorph 14s ease-in-out infinite,
-    ledHue 10s linear infinite;
-  opacity: 0.9;
+    0 0 80px 20px rgba(255, 180, 80, 0.35),
+    0 0 120px 40px rgba(150, 100, 255, 0.25),
+    0 0 160px 60px rgba(60, 220, 180, 0.18),
+    inset 0 0 60px rgba(255, 255, 255, 0.1);
+  filter: contrast(1.2) saturate(1.15);
+  animation: ledMorph 14s ease-in-out infinite, ledHue 10s linear infinite;
+  opacity: 1;
   will-change: border-radius, transform;
 }
 
@@ -65,12 +67,12 @@ html, body {
   height: 60vmax;
   left: 30%;
   top: 60%;
-  opacity: 0.55;
+  opacity: 0.65;
   animation-duration: 18s, 12s;
   animation-direction: reverse, normal;
   box-shadow:
-    0 0 60px 15px rgba(255, 100, 160, 0.2),
-    0 0 100px 30px rgba(80, 120, 255, 0.15);
+    0 0 60px 15px rgba(255, 100, 160, 0.3),
+    0 0 100px 30px rgba(80, 120, 255, 0.22);
 }
 
 #led-root .led-blob.b3 {
@@ -78,48 +80,47 @@ html, body {
   height: 50vmax;
   left: 75%;
   top: 25%;
-  opacity: 0.4;
+  opacity: 0.5;
   animation-duration: 16s, 9s;
 }
 
 @keyframes ledMorph {
   0%   { border-radius: 42% 58% 48% 52% / 48% 42% 58% 52%; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
-  25%  { border-radius: 58% 42% 55% 45% / 42% 55% 45% 58%; transform: translate(-48%, -52%) rotate(4deg) scale(1.05); }
-  50%  { border-radius: 45% 55% 42% 58% / 55% 48% 52% 45%; transform: translate(-52%, -48%) rotate(-3deg) scale(0.96); }
-  75%  { border-radius: 52% 48% 58% 42% / 45% 55% 42% 58%; transform: translate(-50%, -50%) rotate(2deg) scale(1.03); }
+  25%  { border-radius: 58% 42% 55% 45% / 42% 55% 45% 58%; transform: translate(-48%, -52%) rotate(4deg) scale(1.06); }
+  50%  { border-radius: 45% 55% 42% 58% / 55% 48% 52% 45%; transform: translate(-52%, -48%) rotate(-3deg) scale(0.95); }
+  75%  { border-radius: 52% 48% 58% 42% / 45% 55% 42% 58%; transform: translate(-50%, -50%) rotate(2deg) scale(1.04); }
   100% { border-radius: 42% 58% 48% 52% / 48% 42% 58% 52%; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
 }
 
 @keyframes ledHue {
-  0%   { filter: contrast(1.15) saturate(1.1) hue-rotate(0deg); }
-  33%  { filter: contrast(1.15) saturate(1.2) hue-rotate(40deg); }
-  66%  { filter: contrast(1.15) saturate(1.15) hue-rotate(-30deg); }
-  100% { filter: contrast(1.15) saturate(1.1) hue-rotate(0deg); }
+  0%   { filter: contrast(1.2) saturate(1.15) hue-rotate(0deg); }
+  33%  { filter: contrast(1.2) saturate(1.25) hue-rotate(45deg); }
+  66%  { filter: contrast(1.2) saturate(1.2) hue-rotate(-35deg); }
+  100% { filter: contrast(1.2) saturate(1.15) hue-rotate(0deg); }
 }
 
-/* soft ambient orbs */
 #led-root .led-orb {
   position: absolute;
   border-radius: 50%;
   filter: blur(60px);
-  opacity: 0.45;
+  opacity: 0.55;
   animation: ledDrift 20s ease-in-out infinite alternate;
 }
 #led-root .led-orb.o1 {
   width: 50vmax; height: 50vmax;
   left: -10%; top: -15%;
-  background: radial-gradient(circle, rgba(255, 200, 80, 0.5), transparent 70%);
+  background: radial-gradient(circle, rgba(255, 200, 80, 0.6), transparent 70%);
 }
 #led-root .led-orb.o2 {
   width: 45vmax; height: 45vmax;
   right: -12%; top: 30%;
-  background: radial-gradient(circle, rgba(150, 100, 255, 0.4), transparent 70%);
+  background: radial-gradient(circle, rgba(150, 100, 255, 0.5), transparent 70%);
   animation-duration: 24s;
 }
 #led-root .led-orb.o3 {
   width: 40vmax; height: 40vmax;
   left: 20%; bottom: -20%;
-  background: radial-gradient(circle, rgba(60, 220, 180, 0.35), transparent 70%);
+  background: radial-gradient(circle, rgba(60, 220, 180, 0.45), transparent 70%);
   animation-duration: 18s;
 }
 
@@ -128,28 +129,34 @@ html, body {
   100% { transform: translate(8%, 6%) scale(1.08); }
 }
 
-/*
- * Veil: top FULLY transparent → bottom nearly opaque.
- * opacity always 1 — gradient does the work.
- */
+/* top transparent → bottom dark */
 #scroll-veil {
   position: fixed !important;
   inset: 0 !important;
-  z-index: -1 !important;
+  z-index: 1 !important;
   pointer-events: none !important;
   opacity: 1 !important;
   background: linear-gradient(
     to bottom,
     rgba(5, 4, 10, 0) 0%,
-    rgba(5, 4, 10, 0) 10%,
-    rgba(5, 4, 10, 0.18) 35%,
-    rgba(5, 4, 10, 0.5) 55%,
-    rgba(5, 4, 10, 0.82) 78%,
-    rgba(5, 4, 10, 0.95) 100%
+    rgba(5, 4, 10, 0) 8%,
+    rgba(5, 4, 10, 0.2) 32%,
+    rgba(5, 4, 10, 0.55) 55%,
+    rgba(5, 4, 10, 0.85) 78%,
+    rgba(5, 4, 10, 0.96) 100%
   ) !important;
 }
 
-/* hide old canvas if any */
+/* content ABOVE led + veil */
+body > *:not(#led-root):not(#scroll-veil):not(#trail-canvas):not(#custom-cursor):not(#aurora-canvas):not(#stars-canvas) {
+  position: relative;
+  z-index: 2;
+}
+
+header.top {
+  z-index: 100 !important;
+}
+
 #aurora-canvas,
 #stars-canvas {
   display: none !important;
@@ -191,7 +198,6 @@ body::after {
   display: none !important;
 }
 
-/* ── Header ── */
 header.top {
   position: sticky !important;
   top: 12px !important;
@@ -241,11 +247,6 @@ header.top.is-thin .nav {
   height: 0 !important;
   overflow: hidden !important;
 }
-header.top.is-thin:hover {
-  box-shadow:
-    0 0 24px rgba(245, 217, 138, 0.7),
-    0 0 48px rgba(245, 217, 138, 0.3) !important;
-}
 
 .glass {
   background: linear-gradient(
@@ -274,13 +275,15 @@ header.top.is-thin:hover {
   pointer-events: none;
 }
 
-/* ── n.ai ── */
 body.page-nai #led-root,
 body.page-nai #scroll-veil,
 body.page-nai #aurora-canvas,
 body.page-nai #stars-canvas,
 body.page-nai #trail-canvas {
   display: none !important;
+}
+body.page-nai {
+  background: #05040c !important;
 }
 
 body.page-nai .panel {
@@ -345,5 +348,4 @@ body.page-nai .panel::after {
 @media (max-width: 900px) {
   .nav-indicator { display: none !important; }
   header.top.is-thin { width: min(140px, 40vw) !important; }
-  #led-root .led-blob { opacity: 0.75; }
 }
