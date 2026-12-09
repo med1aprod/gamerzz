@@ -34,7 +34,7 @@
     var label = badge.querySelector("span");
     fetch("/api/nai", { method: "GET", credentials: "same-origin", cache: "no-store" })
       .then(function (res) {
-        var exists = res.status === 405 || (res.status !== 404 && res.status !== 501);
+        var type = res.headers.get("content-type") || "";\n        var exists = res.status === 405 || (res.ok && /application\\/json/i.test(type)) || (res.status >= 400 && res.status !== 404 && res.status !== 501);
         badge.setAttribute("data-state", exists ? "up" : "down");
         if (label) label.textContent = exists ? "API-маршрут найден" : "API-маршрут не найден";
       })
@@ -44,7 +44,7 @@
       });
   }
   checkApiRoute();
-  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\u0027/g, "&#39;"); }
   function codeReq(t) { t = (t || "").toLowerCase(); return ["напиши код", "напиши скрипт", "write code", "javascript", "python", "```", "function(", "сделай бота"].some(function (k) { return t.indexOf(k) !== -1; }); }
   function isDevOn(text) { var t = (text || "").trim().toLowerCase().replace(/\s+/g, ""); return t === "#gamerzasadev" || t === "#gamerzzasadev" || t === "gamerzasadev" || t === "gamerzzasadev" || /^#?gamerz+asadev$/.test(t); }
   function isDevOff(text) { var t = (text || "").trim().toLowerCase(); return t === "#exitdev" || t === "exitdev" || /^#?exitdev\b/.test(t); }
