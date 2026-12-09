@@ -16,7 +16,6 @@ html, body {
 #stars-canvas { z-index: -2; }
 #trail-canvas { z-index: 9990; }
 
-/* scroll darkening — almost solid at bottom for readability */
 #scroll-veil {
   position: fixed;
   inset: 0;
@@ -25,21 +24,19 @@ html, body {
   background: linear-gradient(
     to bottom,
     rgba(5, 4, 10, 0.02) 0%,
-    rgba(5, 4, 10, 0.2) 28%,
-    rgba(5, 4, 10, 0.55) 58%,
-    rgba(5, 4, 10, 0.88) 82%,
+    rgba(5, 4, 10, 0.18) 30%,
+    rgba(5, 4, 10, 0.55) 60%,
+    rgba(5, 4, 10, 0.88) 85%,
     rgba(5, 4, 10, 0.96) 100%
   );
-  opacity: 0.18;
+  opacity: 0.15;
   transition: opacity 0.2s ease;
 }
 
 #custom-cursor {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 34px;
-  height: 34px;
+  top: 0; left: 0;
+  width: 34px; height: 34px;
   pointer-events: none;
   z-index: 9991;
   transform: translate(-50%, -50%);
@@ -49,42 +46,69 @@ html, body {
 }
 #custom-cursor.is-visible { opacity: 1; }
 #custom-cursor img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
+  width: 100%; height: 100%;
+  display: block; object-fit: contain;
 }
-
 body.custom-cursor-on,
-body.custom-cursor-on * {
-  cursor: none !important;
-}
+body.custom-cursor-on * { cursor: none !important; }
 
-/* kill old backgrounds that caused black bars / double layers */
-.bg-3d {
-  display: none !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
+.bg-3d { display: none !important; opacity: 0 !important; pointer-events: none !important; }
 body::before,
-body::after {
-  content: none !important;
-  display: none !important;
+body::after { content: none !important; display: none !important; }
+
+/* header: full glass → compact thin pill on scroll */
+header.top {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.38s ease,
+    backdrop-filter 0.38s ease;
+  will-change: transform, width, padding;
 }
 
-/* header hide on scroll down */
-header.top {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-  will-change: transform;
+/* scrolled: collapses toward a thin centered capsule */
+header.top.is-compact {
+  width: min(420px, calc(100% - 48px)) !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(18, 16, 28, 0.72) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.12) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
 }
+header.top.is-compact .brand { font-size: 12px; gap: 8px; }
+header.top.is-compact .brand img { width: 24px !important; height: 24px !important; }
+header.top.is-compact .links a { padding: 6px 9px; font-size: 12px; }
+
 header.top.is-hidden {
-  transform: translateY(calc(-100% - 20px));
+  transform: translateY(calc(-100% - 24px));
   opacity: 0;
   pointer-events: none;
 }
 
+/* stronger glass default */
+.glass {
+  background: linear-gradient(
+    165deg,
+    rgba(255,255,255,0.12) 0%,
+    rgba(255,255,255,0.045) 100%
+  ) !important;
+  backdrop-filter: blur(56px) saturate(210%) brightness(1.12) !important;
+  -webkit-backdrop-filter: blur(56px) saturate(210%) brightness(1.12) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  box-shadow:
+    0 14px 44px rgba(0,0,0,0.42),
+    inset 0 1px 0 rgba(255,255,255,0.32),
+    inset 0 -1px 0 rgba(255,255,255,0.04) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #aurora-canvas,
-  #stars-canvas { opacity: 0.5; }
+  #aurora-canvas, #stars-canvas { opacity: 0.55; }
   header.top { transition: none; }
 }
