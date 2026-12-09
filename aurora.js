@@ -18,20 +18,12 @@
     return;
   }
 
+  /* Premium ambient LED — soft particles + slow aurora, not dense matrix noise */
   var canvas, ctx, W = 0, H = 0, dpr = 1;
-  var cols = 0, rows = 0, gap = 14;
-  var dots = [];
+  var particles = [];
   var t0 = 0, last = 0;
-  var FPS = isTouch ? 20 : 28;
+  var FPS = isTouch ? 20 : 30;
   var FRAME = 1000 / FPS;
-
-  var PAL = [
-    [255, 196, 80],
-    [90, 220, 240],
-    [150, 120, 255],
-    [255, 100, 150],
-    [70, 230, 170]
-  ];
 
   function ensure() {
     if (canvas || !document.body) return;
@@ -40,7 +32,6 @@
     canvas.setAttribute('aria-hidden', 'true');
     document.body.prepend(canvas);
     ctx = canvas.getContext('2d', { alpha: false });
-
     if (!document.getElementById('scroll-veil')) {
       var v = document.createElement('div');
       v.id = 'scroll-veil';
@@ -60,21 +51,19 @@
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    gap = isTouch ? 16 : 14;
-    cols = Math.ceil(W / gap) + 1;
-    rows = Math.ceil(H / gap) + 1;
-    dots = [];
-    for (var y = 0; y < rows; y++) {
-      for (var x = 0; x < cols; x++) {
-        dots.push({
-          x: x * gap + (y % 2 ? gap * 0.15 : 0),
-          y: y * gap,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.25 + Math.random() * 0.7,
-          pi: (x + y) % PAL.length,
-          base: 0.08 + Math.random() * 0.28
-        });
-      }
+    var count = isTouch ? 80 : 140;
+    particles = [];
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.2 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: (Math.random() - 0.5) * 0.12,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.3 + Math.random() * 0.8,
+        hue: Math.random() * 360
+      });
     }
   }
 
@@ -85,39 +74,57 @@
     ctx.fillStyle = '#05040a';
     ctx.fillRect(0, 0, W, H);
 
-    // soft ambient
-    var g = ctx.createRadialGradient(W * 0.25, H * 0.2, 0, W * 0.25, H * 0.2, W * 0.6);
-    g.addColorStop(0, 'rgba(255,170,50,0.05)');
-    g.addColorStop(1, 'transparent');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    // layered aurora blobs
+    function blob(cx, cy, rad, color, a) {
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      g.addColorStop(0, color.replace('ALPHA', String(a)));
+      g.addColorStop(1, color.replace('ALPHA', '0'));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
 
-    var g2 = ctx.createRadialGradient(W * 0.8, H * 0.5, 0, W * 0.8, H * 0.5, W * 0.55);
-    g2.addColorStop(0, 'rgba(100,90,255,0.04)');
-    g2.addColorStop(1, 'transparent');
-    ctx.fillStyle = g2;
-    ctx.fillRect(0, 0, W, H);
+    var ax = W * (0.3 + 0.08 * Math.sin(t * 0.15));
+    var ay = H * (0.25 + 0.06 * Math.cos(t * 0.12));
+    blob(ax, ay, W * 0.55, 'rgba(255,180,60,ALPHA)', 0.09);
 
-    var r = isTouch ? 1.4 : 1.7;
-    for (var i = 0; i < dots.length; i++) {
-      var d = dots[i];
-      var wave = 0.5 + 0.5 * Math.sin(t * d.speed + d.phase + d.x * 0.012 + d.y * 0.01);
-      var bri = d.base * (0.4 + wave * 0.6);
+    var bx = W * (0.72 + 0.07 * Math.cos(t * 0.11));
+    var by = H * (0.45 + 0.08 * Math.sin(t * 0.14));
+    blob(bx, by, W * 0.5, 'rgba(120,100,255,ALPHA)', 0.08);
 
-      // rare sparkle
-      if (Math.sin(t * 1.2 + d.phase * 4) > 0.97) bri = Math.min(0.85, bri + 0.35);
+    var cx = W * (0.5 + 0.1 * Math.sin(t * 0.09));
+    var cy = H * (0.7 + 0.05 * Math.cos(t * 0.13));
+    blob(cx, cy, W * 0.45, 'rgba(50,220,180,ALPHA)', 0.07);
 
-      if (bri < 0.04) continue;
+    blob(W * 0.15, H * 0.6, W * 0.35, 'rgba(255,90,140,ALPHA)', 0.05);
 
-      var col = PAL[d.pi];
+    // fine LED points floating
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < -10) p.x = W + 10;
+      if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10;
+      if (p.y > H + 10) p.y = -10;
+
+      var bri = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * p.speed + p.phase));
+      var hue = (p.hue + t * 8) % 360;
+      // gold-cyan-violet range bias
+      var col;
+      if (hue < 60) col = [255, 200, 80];
+      else if (hue < 140) col = [80, 230, 200];
+      else if (hue < 220) col = [120, 160, 255];
+      else if (hue < 300) col = [180, 120, 255];
+      else col = [255, 120, 160];
+
       ctx.beginPath();
-      ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + bri.toFixed(3) + ')';
       ctx.fill();
 
-      if (bri > 0.45) {
+      if (bri > 0.55) {
         ctx.beginPath();
-        ctx.arc(d.x, d.y, r * 2.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (bri * 0.12).toFixed(3) + ')';
         ctx.fill();
       }
@@ -146,7 +153,6 @@
     img.draggable = false;
     cursorEl.appendChild(img);
     document.body.appendChild(cursorEl);
-
     trailC = document.createElement('canvas');
     trailC.id = 'trail-canvas';
     document.body.prepend(trailC);
@@ -168,7 +174,6 @@
     document.addEventListener('mouseleave', function () {
       cursorEl.classList.remove('is-visible');
     });
-
     (function loop() {
       mouse.x += (mouse.tx - mouse.x) * 0.22;
       mouse.y += (mouse.ty - mouse.y) * 0.22;
@@ -196,10 +201,7 @@
 
   function start() {
     ensure();
-    if (!canvas) {
-      requestAnimationFrame(start);
-      return;
-    }
+    if (!canvas) { requestAnimationFrame(start); return; }
     resize();
     window.addEventListener('resize', resize, { passive: true });
     t0 = performance.now();
