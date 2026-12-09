@@ -1,8 +1,5 @@
 (function () {
   var CFG = window.NEXUS_CONFIG || {};
-  var MISTRAL_BASE = "https://api.mistral.ai/v1";
-  var GROQ_BASE = "https://api.groq.com/openai/v1";
-  var MISTRAL_MODEL = (CFG && CFG.mistralModel) || "mistral-small-latest";
   var GROQ_MODEL = (CFG && CFG.groqModel) || "openai/gpt-oss-120b";
   var SYSTEM = [
     "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay) от создателей проекта.",
@@ -32,8 +29,6 @@
   var sendBtn = document.getElementById("send");
   var typing = document.getElementById("typing");
   var toast = document.getElementById("toast");
-  function getMistralKey() { var c = window.NEXUS_CONFIG || CFG || {}; return c.mistralKey || ""; }
-  function getGroqKey() { var c = window.NEXUS_CONFIG || CFG || {}; return c.groqKey || ""; }
   function showErr(m) { if (!toast) return; toast.textContent = m; toast.classList.add("show"); setTimeout(function () { toast.classList.remove("show"); }, 5000); }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function codeReq(t) { t = (t || "").toLowerCase(); return ["напиши код", "напиши скрипт", "write code", "javascript", "python", "```", "function(", "сделай бота"].some(function (k) { return t.indexOf(k) !== -1; }); }
