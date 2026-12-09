@@ -2,8 +2,10 @@
   'use strict';
 
   /*
-    Site  → textured LED / moiré edge ribbons (разные цвета + скорость)
-    n.ai  → soft rainbow corner glow (+ optional LED ribbons)
+    Site  → LED / moiré holographic edge (video-style)
+            organic blob edge + fine diagonal texture + RGB chromatic fringe
+            colors cycle (not white)
+    n.ai  → soft rainbow corner glow + light LED
   */
 
   var reduced =
@@ -24,14 +26,13 @@
   var useCursor = isIndex && !isTouch;
 
   var COLORS = [
-    [255, 210, 80],
-    [255, 120, 180],
-    [230, 60, 90],
-    [160, 90, 255],
-    [90, 130, 255],
-    [60, 220, 180],
-    [80, 255, 140],
-    [255, 160, 60],
+    [80, 220, 255],   // cyan
+    [180, 120, 255],  // violet
+    [255, 120, 200],  // pink
+    [255, 200, 90],   // gold
+    [100, 255, 170],  // mint
+    [255, 90, 120],   // rose
+    [120, 160, 255],  // blue
   ];
 
   var aurora, starsC, trailC, aCtx, sCtx, tCtx, cursorEl;
@@ -42,6 +43,11 @@
   var MAX_TRAIL = 28;
   var speedMul = 1;
   var speedTimer = 0;
+  var time = 0;
+
+  // offscreen for LED texture
+  var ledOff = null, ledCtx = null;
+  var ledW = 0, ledH = 0;
 
   function makeCanvas(id) {
     var c = document.createElement('canvas');
@@ -59,6 +65,8 @@
     aCtx = aurora.getContext('2d', { alpha: true });
     sCtx = starsC.getContext('2d', { alpha: true });
     if (trailC) tCtx = trailC.getContext('2d', { alpha: true });
+    ledOff = document.createElement('canvas');
+    ledCtx = ledOff.getContext('2d', { alpha: true });
   }
 
   function ensureCursor() {
@@ -89,20 +97,27 @@
     aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (tCtx) tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // lower res offscreen for performance
+    ledW = Math.max(160, Math.floor(W * (isTouch ? 0.28 : 0.42)));
+    ledH = Math.max(90, Math.floor(H * (isTouch ? 0.28 : 0.42)));
+    ledOff.width = ledW;
+    ledOff.height = ledH;
+
     initStars();
   }
 
   function initStars() {
-    var count = Math.min(isTouch ? 50 : 110, Math.floor((W * H) / 14000));
+    var count = Math.min(isTouch ? 40 : 90, Math.floor((W * H) / 16000));
     stars = [];
     for (var i = 0; i < count; i++) {
       stars.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: Math.random() * 1.2 + 0.2,
-        a: Math.random() * 0.4 + 0.08,
+        r: Math.random() * 1.1 + 0.2,
+        a: Math.random() * 0.35 + 0.06,
         tw: Math.random() * Math.PI * 2,
-        sp: 0.25 + Math.random() * 1.2,
+        sp: 0.2 + Math.random() * 1.1,
       });
     }
   }
@@ -112,13 +127,13 @@
     var n = isTouch ? 4 : 6;
     for (var i = 0; i < n; i++) {
       blobs.push({
-        t: i / n + Math.random() * 0.05,
-        speed: 0.015 + Math.random() * 0.04,
-        size: 0.35 + Math.random() * 0.35,
+        t: i / n + Math.random() * 0.04,
+        speed: 0.012 + Math.random() * 0.035,
+        size: 0.32 + Math.random() * 0.3,
         colIndex: i % COLORS.length,
         colShift: Math.random() * COLORS.length,
         pulse: Math.random() * Math.PI * 2,
-        intensity: 0.35 + Math.random() * 0.35,
+        intensity: 0.32 + Math.random() * 0.3,
       });
     }
   }
@@ -165,7 +180,187 @@
     }
   }
 
-  /* Soft rainbow edge glow — for n.ai */
+  /* ─── SITE: true LED moiré edge ─── */
+  function drawSiteLed(now, dt) {
+    aCtx.clearRect(0, 0, W, H);
+
+    // dark center so text stays readable
+    var vg = aCtx.createRadialGradient(
+      W * 0.5, H * 0.42, Math.min(W, H) * 0.08,
+      W * 0.5, H * 0.5, Math.max(W, H) * 0.72
+    );
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(0.55, 'rgba(0,0,0,0.15)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+    aCtx.fillStyle = vg;
+    aCtx.fillRect(0, 0, W, H);
+
+    if (reduced) {
+      softCornerWash(0.25);
+      return;
+    }
+
+    speedTimer -= dt;
+    if (speedTimer <= 0) {
+      speedMul = 0.55 + Math.random() * 1.35;
+      speedTimer = 2 + Math.random() * 4.5;
+    }
+    time += dt * speedMul;
+
+    // render LED field at low res then upscale
+    renderLedField(time);
+    aCtx.save();
+    aCtx.globalCompositeOperation = 'lighter';
+    aCtx.imageSmoothingEnabled = true;
+    aCtx.drawImage(ledOff, 0, 0, W, H);
+    aCtx.restore();
+
+    huePhase += dt;
+  }
+
+  /*
+    Pixel-style organic edge:
+    - signed distance from morphing “curtain” on left & right
+    - fine diagonal hatch (moire)
+    - chromatic fringe on the boundary (R/G/B offsets)
+  */
+  function renderLedField(t) {
+    var ctx = ledCtx;
+    var w = ledW;
+    var h = ledH;
+    ctx.clearRect(0, 0, w, h);
+
+    var img = ctx.createImageData(w, h);
+    var data = img.data;
+
+    // animation params
+    var t1 = t * 0.55;
+    var t2 = t * 0.38;
+    var t3 = t * 0.72;
+    var colA = colorAt(huePhase * 0.25);
+    var colB = colorAt(huePhase * 0.25 + 2.2);
+    var colC = colorAt(huePhase * 0.25 + 4.1);
+
+    // how far the LED zone eats into the screen (0..1 of width)
+    var reach = isTouch ? 0.34 : 0.38;
+
+    for (var y = 0; y < h; y++) {
+      var ny = y / h;
+      // organic edge curve for left & right
+      var waveL =
+        0.55 * Math.sin(ny * 6.2 + t1) +
+        0.28 * Math.sin(ny * 13.5 - t2 * 1.3) +
+        0.18 * Math.sin(ny * 3.1 + t3) +
+        0.12 * Math.sin(ny * 22 + t1 * 2.1);
+      var waveR =
+        0.55 * Math.sin(ny * 5.7 - t1 * 0.9) +
+        0.3 * Math.sin(ny * 12.2 + t2) +
+        0.16 * Math.sin(ny * 2.8 - t3 * 1.1) +
+        0.12 * Math.sin(ny * 19 - t2 * 1.7);
+
+      var edgeL = (0.08 + (waveL * 0.5 + 0.5) * reach) * w;
+      var edgeR = w - (0.08 + (waveR * 0.5 + 0.5) * reach) * w;
+
+      // vertical color mix
+      var cy = ny;
+      var rMix = Math.round(colA[0] * (1 - cy) + colB[0] * cy);
+      var gMix = Math.round(colA[1] * (1 - cy) + colC[1] * cy);
+      var bMix = Math.round(colB[2] * (1 - cy) + colA[2] * cy);
+
+      for (var x = 0; x < w; x++) {
+        var i = (y * w + x) * 4;
+
+        // distance into LED zone (positive inside)
+        var dL = edgeL - x;
+        var dR = x - edgeR;
+        var d = Math.max(dL, dR);
+
+        if (d < -8) {
+          data[i + 3] = 0;
+          continue;
+        }
+
+        // soft falloff from edge into center (transparent center)
+        var depth = Math.max(0, d);
+        var edgeSoft = 1 - Math.min(1, Math.abs(d) / 10);
+        var inside = d > 0 ? Math.min(1, depth / (w * 0.12)) : 0;
+
+        // moiré / fabric hatch
+        var hatch =
+          Math.sin((x * 0.85 + y * 1.15) * 1.8 + t1 * 2) *
+          Math.sin((x * 1.1 - y * 0.7) * 2.4 - t2 * 1.5);
+        var mesh = 0.55 + 0.45 * hatch;
+
+        // secondary fine grid
+        var grid =
+          0.5 +
+          0.5 * Math.sin(x * 0.55 + y * 0.55 + t3) *
+            Math.sin(x * 0.35 - y * 0.9);
+
+        var tex = mesh * 0.65 + grid * 0.35;
+
+        // chromatic fringe: shift channels near the edge
+        var fringe = Math.exp(-Math.abs(d) * 0.35) * 1.2;
+        var shift = fringe * 2.2;
+
+        var r = rMix;
+        var g = gMix;
+        var b = bMix;
+
+        // RGB split along edge normal-ish
+        if (fringe > 0.05) {
+          r = Math.min(255, r + fringe * 90);
+          g = Math.min(255, g + fringe * 40);
+          b = Math.min(255, b + fringe * 110);
+          // slight hue push
+          r = Math.min(255, r + Math.sin(t1 + ny * 4) * fringe * 40);
+          b = Math.min(255, b + Math.cos(t2 + ny * 3) * fringe * 35);
+        }
+
+        // brightness
+        var alphaIn = inside * tex * 0.55;
+        var alphaEdge = fringe * 0.85;
+        var a = Math.min(1, alphaIn + alphaEdge) * 255;
+
+        // boost texture contrast near edge
+        var boost = 0.7 + 0.3 * fringe + 0.25 * tex;
+        data[i] = Math.min(255, r * boost);
+        data[i + 1] = Math.min(255, g * boost);
+        data[i + 2] = Math.min(255, b * boost);
+        data[i + 3] = a;
+      }
+    }
+
+    ctx.putImageData(img, 0, 0);
+
+    // slight blur via second draw for softer look (desktop)
+    if (!isTouch) {
+      ctx.globalAlpha = 0.35;
+      ctx.filter = 'blur(1.2px)';
+      ctx.drawImage(ledOff, 0, 0);
+      ctx.filter = 'none';
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function softCornerWash(strength) {
+    strength = strength || 0.2;
+    aCtx.globalCompositeOperation = 'lighter';
+    var corners = [[0, 0], [W, 0], [W, H], [0, H]];
+    var minDim = Math.min(W, H);
+    for (var c = 0; c < 4; c++) {
+      var col = colorAt(huePhase * 0.2 + c * 1.6);
+      var r = minDim * 0.5;
+      var g = aCtx.createRadialGradient(corners[c][0], corners[c][1], 0, corners[c][0], corners[c][1], r);
+      g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + strength + ')');
+      g.addColorStop(1, 'transparent');
+      aCtx.fillStyle = g;
+      aCtx.fillRect(corners[c][0] - r, corners[c][1] - r, r * 2, r * 2);
+    }
+    aCtx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ─── n.ai: soft rainbow + light LED ─── */
   function drawSoftRainbow(now, dt) {
     aCtx.clearRect(0, 0, W, H);
 
@@ -174,24 +369,21 @@
       W * 0.5, H * 0.5, Math.max(W, H) * 0.8
     );
     vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.4)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.42)');
     aCtx.fillStyle = vg;
     aCtx.fillRect(0, 0, W, H);
 
     if (reduced) {
-      var g = aCtx.createRadialGradient(0, 0, 0, 0, 0, Math.min(W, H) * 0.5);
-      g.addColorStop(0, 'rgba(160,90,255,0.16)');
-      g.addColorStop(1, 'transparent');
-      aCtx.fillStyle = g;
-      aCtx.fillRect(0, 0, W * 0.5, H * 0.5);
+      softCornerWash(0.18);
       return;
     }
 
     speedTimer -= dt;
     if (speedTimer <= 0) {
-      speedMul = 0.4 + Math.random() * 1.5;
+      speedMul = 0.4 + Math.random() * 1.4;
       speedTimer = 2.2 + Math.random() * 5;
     }
+    time += dt * speedMul;
 
     aCtx.globalCompositeOperation = 'lighter';
     var minDim = Math.min(W, H);
@@ -209,140 +401,24 @@
       var col = colorAt(b.colIndex + b.colShift);
       var pulse = 0.75 + 0.25 * Math.sin(b.pulse);
       var radius = minDim * b.size * pulse;
-      var alpha = b.intensity * (isTouch ? 0.5 : 0.68);
+      var alpha = b.intensity * (isTouch ? 0.48 : 0.65);
 
       var grd = aCtx.createRadialGradient(cx, cy, 0, cx, cy, radius);
       grd.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha + ')');
-      grd.addColorStop(0.4, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha * 0.3 + ')');
+      grd.addColorStop(0.4, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha * 0.28 + ')');
       grd.addColorStop(1, 'transparent');
       aCtx.fillStyle = grd;
       aCtx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
     }
 
-    var corners = [[0, 0], [W, 0], [W, H], [0, H]];
-    for (var c = 0; c < 4; c++) {
-      var col2 = colorAt(huePhase * 0.15 + c * 1.7);
-      var r2 = minDim * 0.45;
-      var g2 = aCtx.createRadialGradient(corners[c][0], corners[c][1], 0, corners[c][0], corners[c][1], r2);
-      g2.addColorStop(0, 'rgba(' + col2[0] + ',' + col2[1] + ',' + col2[2] + ',0.15)');
-      g2.addColorStop(1, 'transparent');
-      aCtx.fillStyle = g2;
-      aCtx.fillRect(corners[c][0] - r2, corners[c][1] - r2, r2 * 2, r2 * 2);
-    }
+    softCornerWash(0.12);
 
-    // optional soft LED ribbons on n.ai (lighter than site)
-    drawLedRibbons(now, 0.55);
-
-    aCtx.globalCompositeOperation = 'source-over';
-    huePhase += dt;
-  }
-
-  /* Textured LED ribbons — main site (and light version for n.ai) */
-  function drawLedRibbons(now, strength) {
-    strength = strength == null ? 1 : strength;
-    var t = now * 0.00035;
-    var bands = isTouch ? 5 : 9;
-
-    for (var i = 0; i < bands; i++) {
-      var phase = t * (0.55 + i * 0.13) * (0.7 + speedMul * 0.5) + i * 1.25;
-      var col = colorAt(i * 1.2 + t * 0.9);
-      var side = i % 2 === 0 ? 0 : W;
-      var dir = i % 2 === 0 ? 1 : -1;
-      var depth = W * (0.16 + (i % 4) * 0.05);
-
-      aCtx.beginPath();
-      aCtx.moveTo(side, 0);
-      for (var y = 0; y <= H; y += 6) {
-        var wave =
-          Math.sin(y * 0.014 + phase) * depth * 0.38 +
-          Math.sin(y * 0.031 - phase * 1.35) * depth * 0.22 +
-          Math.sin(y * 0.006 + phase * 0.55) * depth * 0.28 +
-          Math.sin(y * 0.05 + phase * 2.1) * depth * 0.06;
-        aCtx.lineTo(side + dir * (depth * 0.5 + wave), y);
-      }
-      aCtx.lineTo(side, H);
-      aCtx.closePath();
-
-      var grd = aCtx.createLinearGradient(side, 0, side + dir * depth, 0);
-      var a0 = 0.2 * strength;
-      var a1 = 0.055 * strength;
-      grd.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a0 + ')');
-      grd.addColorStop(0.5, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a1 + ')');
-      grd.addColorStop(1, 'transparent');
-      aCtx.fillStyle = grd;
-      aCtx.fill();
-    }
-
-    // fine “texture” lines for LED feel
-    if (!isTouch && strength > 0.7) {
-      aCtx.save();
-      aCtx.globalAlpha = 0.04 * strength;
-      for (var L = 0; L < 18; L++) {
-        var lx = (Math.sin(t * 2 + L) * 0.5 + 0.5) * W * 0.22;
-        var colL = colorAt(L * 0.4 + t);
-        aCtx.strokeStyle = 'rgb(' + colL[0] + ',' + colL[1] + ',' + colL[2] + ')';
-        aCtx.lineWidth = 1;
-        aCtx.beginPath();
-        aCtx.moveTo(lx, 0);
-        for (var yy = 0; yy <= H; yy += 10) {
-          aCtx.lineTo(lx + Math.sin(yy * 0.04 + t * 3 + L) * 8, yy);
-        }
-        aCtx.stroke();
-        aCtx.beginPath();
-        aCtx.moveTo(W - lx, 0);
-        for (yy = 0; yy <= H; yy += 10) {
-          aCtx.lineTo(W - lx + Math.sin(yy * 0.04 - t * 3 + L) * 8, yy);
-        }
-        aCtx.stroke();
-      }
-      aCtx.restore();
-    }
-  }
-
-  /* Main site background */
-  function drawSiteLed(now, dt) {
-    aCtx.clearRect(0, 0, W, H);
-
-    var vg = aCtx.createRadialGradient(
-      W * 0.5, H * 0.4, Math.min(W, H) * 0.1,
-      W * 0.5, H * 0.5, Math.max(W, H) * 0.75
-    );
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.38)');
-    aCtx.fillStyle = vg;
-    aCtx.fillRect(0, 0, W, H);
-
-    if (reduced) {
-      aCtx.globalCompositeOperation = 'lighter';
-      drawLedRibbons(now, 0.4);
-      aCtx.globalCompositeOperation = 'source-over';
-      return;
-    }
-
-    speedTimer -= dt;
-    if (speedTimer <= 0) {
-      speedMul = 0.5 + Math.random() * 1.6;
-      speedTimer = 1.8 + Math.random() * 4.5;
-    }
-
-    aCtx.globalCompositeOperation = 'lighter';
-    drawLedRibbons(now, 1);
-
-    // moving soft spots along edges for extra depth
-    var minDim = Math.min(W, H);
-    for (var i = 0; i < blobs.length; i++) {
-      var b = blobs[i];
-      b.t += b.speed * speedMul * dt * 0.1;
-      b.colShift += dt * 0.1 * speedMul;
-      b.pulse += dt * 1.2;
-      var p = perimeterPoint(b.t);
-      var col = colorAt(b.colIndex + b.colShift);
-      var r = minDim * b.size * 0.55 * (0.8 + 0.2 * Math.sin(b.pulse));
-      var g = aCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-      g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + b.intensity * 0.35 + ')');
-      g.addColorStop(1, 'transparent');
-      aCtx.fillStyle = g;
-      aCtx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
+    // light LED pass for n.ai
+    if (!isTouch) {
+      renderLedField(time * 0.7);
+      aCtx.globalAlpha = 0.35;
+      aCtx.drawImage(ledOff, 0, 0, W, H);
+      aCtx.globalAlpha = 1;
     }
 
     aCtx.globalCompositeOperation = 'source-over';
