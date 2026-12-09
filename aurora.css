@@ -333,3 +333,38 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::after { animation: none !important; }
 }
+
+
+/* NEXUS COLOR-SWEEP — visible moving iridescent light on every main page */
+html, body { background-color: #05040a !important; }
+#led-canvas { z-index: 0 !important; }
+#scroll-veil {
+  z-index: 0 !important;
+  background: linear-gradient(180deg, rgba(5,4,10,.02), rgba(5,4,10,.08) 55%, rgba(5,4,10,.24)) !important;
+}
+body::after {
+  content: "" !important; display: block !important; position: fixed !important;
+  inset: -28% !important; z-index: 1 !important; pointer-events: none !important;
+  opacity: .96 !important; mix-blend-mode: screen !important;
+  filter: blur(30px) saturate(1.8) !important;
+  background-image:
+    radial-gradient(ellipse 66% 48% at 17% 4%, rgba(104,72,255,.24) 0%, transparent 74%),
+    linear-gradient(143deg, transparent 22%, rgba(89,92,255,.035) 32%, rgba(47,211,255,.23) 40%, rgba(177,91,255,.20) 45%, rgba(255,83,171,.17) 50%, rgba(255,181,78,.12) 55%, transparent 68%),
+    radial-gradient(ellipse 54% 44% at 82% 92%, rgba(31,220,184,.19) 0%, transparent 75%),
+    radial-gradient(ellipse 46% 38% at 78% 12%, rgba(255,79,147,.12) 0%, transparent 74%);
+  background-size: 170% 170%, 210% 210%, 165% 165%, 180% 180%;
+  background-position: 0% 0%, 0% 50%, 100% 100%, 100% 0%;
+  animation: nexusColorSweep 19s cubic-bezier(.45,0,.55,1) infinite alternate !important;
+  transform-origin: 50% 50%;
+}
+@keyframes nexusColorSweep {
+  0% { background-position: 0% 0%, 0% 50%, 100% 100%, 100% 0%; transform: translate3d(-2.5%,-1.5%,0) rotate(-5deg) scale(1.02); filter: blur(28px) saturate(1.65); }
+  50% { background-position: 40% 32%, 52% 42%, 45% 60%, 32% 55%; transform: translate3d(1%,1.5%,0) rotate(1deg) scale(1.08); filter: blur(38px) saturate(1.95); }
+  100% { background-position: 100% 100%, 100% 50%, 0% 0%, 0% 100%; transform: translate3d(2.5%,-1%,0) rotate(5deg) scale(1.04); filter: blur(32px) saturate(1.75); }
+}
+header.top { overflow: visible !important; }
+header.top.is-thin { overflow: hidden !important; }
+header.top .brand { flex: 0 0 auto; white-space: nowrap; overflow: visible !important; padding-right: .2em; margin-right: .08em; letter-spacing: .035em; }
+h1.hero-title { display: block; width: fit-content; max-width: 100%; overflow: visible !important; padding-right: .14em; padding-bottom: .06em; }
+@media (prefers-reduced-motion: reduce) { body::after { animation: none !important; } }
+body.page-nai::after { display: none !important; }
