@@ -26,22 +26,20 @@ apple-touch-icon.png
 5. Hard maintenance → /not-approved.html
 
 
-n.ai API через Cloudflare Worker
---------------------------------
-n.ai отправляет запросы на /api/nai на этом же домене. Ключ Groq больше
-не хранится в config.js или браузере: он должен быть добавлен в Cloudflare
-как секрет Worker с именем GROQ_API_KEY.
+n.ai API через Cloudflare Workers AI
+-----------------------------------
+n.ai отправляет запросы на /api/nai на том же домене. Внешний Groq API key
+не нужен: Worker вызывает модель @cf/openai/gpt-oss-120b через binding AI.
 
-Перед деплоем владелец Cloudflare должен:
-1. Проверить, что Worker gamerzz подключён к этому репозиторию и использует
-   wrangler.toml + _worker.js (Workers Static Assets).
-2. В корне проекта выполнить: npx wrangler secret put GROQ_API_KEY
-   Вставить ключ непосредственно в терминал Cloudflare/Wrangler, не в GitHub,
-   не в этот чат и не в config.js.
-3. Выполнить: npx wrangler deploy
-4. Проверить POST /api/nai. В конфигурации есть лимит 12 запросов в минуту
-   на IP. Это базовая защита от злоупотребления.
+В wrangler.toml уже добавлен [ai] binding = "AI". Cloudflare Workers AI
+учитывает использование по тарифам аккаунта; это не безлимитный бесплатный
+сервис. В Worker также настроен лимит 12 запросов в минуту на IP.
 
-Запросы идут из Cloudflare Worker к официальному API Groq. Это не VPN и не
-гарантия доступности: если Groq ограничивает сам аккаунт или регион,
-серверный маршрут эти ограничения не отменит.
+Проверка после автоматического деплоя:
+1. Убедиться, что новый deployment завершился успешно.
+2. Открыть /api/nai обычным GET-запросом — ожидается 405 Method not allowed,
+   это подтверждает, что маршрут Worker существует.
+3. Отправить сообщение в /m/nexus/intelligence.html и проверить ответ n.ai.
+
+Серверный код находится в src/worker.js и исключён из публичных assets
+через .assetsignore. API-ключи в браузере и репозитории не используются.
