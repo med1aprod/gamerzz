@@ -16,7 +16,6 @@
     path.indexOf('intelligence') !== -1 ||
     path.indexOf('/m/nexus') !== -1;
 
-  /* n.ai uses own soft CSS background + rainbow panel border — no LED canvas */
   if (isNai) {
     if (document.body) document.body.classList.add('page-nai');
     else document.addEventListener('DOMContentLoaded', function () {
@@ -42,7 +41,7 @@
   var mouse = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0 };
   var trail = [], clicks = [], stars = [];
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var W = 0, H = 0, time = 0, huePhase = 0, scrollDark = 0;
+  var W = 0, H = 0, time = 0, huePhase = 0;
   var MAX_TRAIL = 22;
   var lastFrame = 0;
   var TARGET_FPS = isTouch ? 28 : 40;
@@ -107,10 +106,9 @@
     sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (tCtx) tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    /* medium res for texture quality + speed */
-    var scale = isTouch ? 0.22 : 0.32;
-    oW = Math.max(160, Math.floor(W * scale));
-    oH = Math.max(100, Math.floor(H * scale));
+    var scale = isTouch ? 0.24 : 0.34;
+    oW = Math.max(180, Math.floor(W * scale));
+    oH = Math.max(110, Math.floor(H * scale));
     off.width = oW;
     off.height = oH;
     initStars();
@@ -148,29 +146,22 @@
 
   function drawStars(now) {
     sCtx.clearRect(0, 0, W, H);
-    var fade = 1 - scrollDark * 0.7;
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       var tw = 0.5 + 0.5 * Math.sin(now * 0.001 * s.sp + s.tw);
       sCtx.beginPath();
       sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      sCtx.fillStyle = 'rgba(230,235,255,' + (s.a * tw * fade) + ')';
+      sCtx.fillStyle = 'rgba(230,235,255,' + (s.a * tw) + ')';
       sCtx.fill();
     }
   }
 
-  /*
-   * LED fabric blob — matches reference video:
-   * dark void outside, bright silver diagonal-hatch fabric inside,
-   * rainbow chromatic fringe only on the organic edge.
-   */
   function renderFabric(t) {
     var w = oW, h = oH;
     if (!oCtx || !w) return;
     var img = oCtx.createImageData(w, h);
     var d = img.data;
 
-    /* 4 moving centers → one organic mass */
     var c1x = 0.55 + 0.28 * Math.sin(t * 0.31);
     var c1y = 0.38 + 0.30 * Math.cos(t * 0.27);
     var c2x = 0.38 + 0.30 * Math.cos(t * 0.23 + 1.2);
@@ -180,12 +171,11 @@
     var c4x = 0.28 + 0.20 * Math.sin(t * 0.35 + 0.8);
     var c4y = 0.30 + 0.22 * Math.cos(t * 0.21 + 1.6);
 
-    var r1 = 0.58 + 0.07 * Math.sin(t * 0.41);
-    var r2 = 0.50 + 0.06 * Math.cos(t * 0.37);
-    var r3 = 0.44 + 0.05 * Math.sin(t * 0.44 + 1);
-    var r4 = 0.42 + 0.05 * Math.cos(t * 0.39 + 0.6);
+    var r1 = 0.60 + 0.07 * Math.sin(t * 0.41);
+    var r2 = 0.52 + 0.06 * Math.cos(t * 0.37);
+    var r3 = 0.46 + 0.05 * Math.sin(t * 0.44 + 1);
+    var r4 = 0.44 + 0.05 * Math.cos(t * 0.39 + 0.6);
 
-    /* diagonal hatch directions */
     var a1 = 0.85 + t * 0.02;
     var hx = Math.cos(a1), hy = Math.sin(a1);
     var a2 = -0.55 + t * 0.015;
@@ -204,38 +194,34 @@
         var dx4 = (nx - c4x) / r4, dy4 = (ny - c4y) / r4;
 
         var field =
-          1.2 / (dx1 * dx1 + dy1 * dy1 + 0.0006) +
-          1.05 / (dx2 * dx2 + dy2 * dy2 + 0.0006) +
-          0.95 / (dx3 * dx3 + dy3 * dy3 + 0.0006) +
-          0.9 / (dx4 * dx4 + dy4 * dy4 + 0.0006);
+          1.25 / (dx1 * dx1 + dy1 * dy1 + 0.0005) +
+          1.1 / (dx2 * dx2 + dy2 * dy2 + 0.0005) +
+          1.0 / (dx3 * dx3 + dy3 * dy3 + 0.0005) +
+          0.95 / (dx4 * dx4 + dy4 * dy4 + 0.0005);
 
-        /* lower threshold → larger visible area like video */
-        var thr = 1.35;
-        var edgeBand = 0.85;
+        var thr = 1.25;
+        var edgeBand = 0.9;
         var mask = (field - thr) / edgeBand;
 
-        if (mask < -1.2) {
+        if (mask < -1.15) {
           d[i + 3] = 0;
           continue;
         }
 
-        var m = Math.max(0, Math.min(1, (mask + 1.2) / 2.2));
-        m = m * m * (3 - 2 * m); /* smoothstep */
+        var m = Math.max(0, Math.min(1, (mask + 1.15) / 2.15));
+        m = m * m * (3 - 2 * m);
 
-        /* edge strength for rainbow fringe */
-        var edge = 1 - Math.min(1, Math.abs(mask) / 1.1);
+        var edge = 1 - Math.min(1, Math.abs(mask) / 1.05);
         edge = Math.max(0, edge);
         edge = edge * edge;
 
-        /* fabric hatch — diagonal moiré */
         var p1 = x * hx + y * hy;
         var p2 = x * hx2 + y * hy2;
         var hatch = 0.5 + 0.5 * Math.sin(p1 * 1.4) * Math.sin(p2 * 1.55 + t * 0.55);
         var fine = 0.5 + 0.5 * Math.sin((x + y) * 1.1) * Math.sin((x - y) * 1.3);
-        var tex = 0.32 + 0.68 * (hatch * 0.62 + fine * 0.38);
+        var tex = 0.3 + 0.7 * (hatch * 0.62 + fine * 0.38);
 
-        /* bright silver body like video */
-        var base = 185 + tex * 65;
+        var base = 195 + tex * 55;
         var rr = base;
         var gg = base * 0.96;
         var bb = base * 1.05;
@@ -243,16 +229,16 @@
         if (edge > 0.03) {
           var e = edge * edge;
           var col = colorAt(fringe + nx * 2.8 + ny * 1.6);
-          rr = rr * (1 - e * 0.7) + col[0] * e;
+          rr = rr * (1 - e * 0.72) + col[0] * e;
           gg = gg * (1 - e * 0.55) + col[1] * e;
-          bb = bb * (1 - e * 0.35) + col[2] * e * 1.15;
-          rr = Math.min(255, rr + e * 60);
-          bb = Math.min(255, bb + e * 55);
+          bb = bb * (1 - e * 0.32) + col[2] * e * 1.15;
+          rr = Math.min(255, rr + e * 65);
+          bb = Math.min(255, bb + e * 58);
         }
 
-        /* high visibility; darken only when scrolled */
-        var alpha = m * (0.78 + tex * 0.22) * (1 - scrollDark * 0.55);
-        alpha = Math.min(1, alpha * (0.9 + edge * 0.2));
+        /* full brightness always — darkening is ONLY the CSS veil gradient */
+        var alpha = m * (0.82 + tex * 0.18);
+        alpha = Math.min(1, alpha * (0.92 + edge * 0.18));
 
         d[i] = rr | 0;
         d[i + 1] = gg | 0;
@@ -266,10 +252,9 @@
   function drawLed(dt) {
     aCtx.clearRect(0, 0, W, H);
     if (reduced) {
-      /* static soft corner glow fallback */
       aCtx.globalCompositeOperation = 'lighter';
-      softCorner(0, 0, 0.2);
-      softCorner(W, 0, 0.15);
+      softCorner(0, 0, 0.22);
+      softCorner(W, 0, 0.16);
       softCorner(W, H, 0.18);
       softCorner(0, H, 0.16);
       aCtx.globalCompositeOperation = 'source-over';
@@ -287,14 +272,13 @@
     aCtx.globalCompositeOperation = 'source-over';
     aCtx.drawImage(off, 0, 0, W, H);
 
-    /* holographic glow pass */
     aCtx.globalCompositeOperation = 'lighter';
-    aCtx.globalAlpha = 0.32;
+    aCtx.globalAlpha = 0.34;
     if (!isTouch) aCtx.filter = 'blur(10px)';
     aCtx.drawImage(off, 0, 0, W, H);
     aCtx.filter = 'none';
-    aCtx.globalAlpha = 0.12;
-    if (!isTouch) aCtx.filter = 'blur(24px)';
+    aCtx.globalAlpha = 0.14;
+    if (!isTouch) aCtx.filter = 'blur(26px)';
     aCtx.drawImage(off, 0, 0, W, H);
     aCtx.filter = 'none';
     aCtx.globalAlpha = 1;
@@ -312,15 +296,6 @@
     aCtx.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
 
-  function updateScrollVeil() {
-    if (!veil) return;
-    var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    var y = window.scrollY || document.documentElement.scrollTop || 0;
-    scrollDark = Math.min(0.9, (y / maxScroll) * 0.95);
-    /* 0 at top → ~0.9 at bottom */
-    veil.style.opacity = String(0.05 + scrollDark * 0.92);
-  }
-
   function onMove(e) {
     mouse.tx = e.clientX;
     mouse.ty = e.clientY;
@@ -331,7 +306,6 @@
   }
   window.addEventListener('pointermove', onMove, { passive: true });
   document.addEventListener('mouseleave', onLeave);
-  window.addEventListener('scroll', updateScrollVeil, { passive: true });
 
   if (useCursor) {
     window.addEventListener('pointerdown', function (e) {
@@ -416,7 +390,6 @@
     mouse.x = mouse.tx = window.innerWidth / 2;
     mouse.y = mouse.ty = window.innerHeight / 2;
     resize();
-    updateScrollVeil();
     window.addEventListener('resize', resize, { passive: true });
     lastFrame = performance.now();
     requestAnimationFrame(frame);

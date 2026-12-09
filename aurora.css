@@ -21,21 +21,27 @@ html, body {
 #stars-canvas { z-index: -2 !important; }
 #trail-canvas { z-index: 9990 !important; }
 
+/*
+ * Scroll veil: ALWAYS full opacity.
+ * Gradient itself goes transparent → dark.
+ * Top 100% see-through so LED is fully visible.
+ * Bottom nearly opaque so text is readable.
+ */
 #scroll-veil {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  opacity: 1 !important;
   background: linear-gradient(
     to bottom,
     rgba(5, 4, 10, 0) 0%,
-    rgba(5, 4, 10, 0.12) 25%,
+    rgba(5, 4, 10, 0) 12%,
+    rgba(5, 4, 10, 0.15) 32%,
     rgba(5, 4, 10, 0.45) 55%,
-    rgba(5, 4, 10, 0.82) 80%,
-    rgba(5, 4, 10, 0.95) 100%
+    rgba(5, 4, 10, 0.78) 78%,
+    rgba(5, 4, 10, 0.94) 100%
   );
-  opacity: 0.08;
-  transition: opacity 0.18s ease;
 }
 
 #custom-cursor {
@@ -68,7 +74,7 @@ body::after {
   display: none !important;
 }
 
-/* ── Header: full at top → thinner full-width bar when scrolled ── */
+/* ── Header ── */
 header.top {
   position: sticky !important;
   top: 12px !important;
@@ -77,36 +83,57 @@ header.top {
   margin-left: auto !important;
   margin-right: auto !important;
   transition:
-    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.4s ease,
     background 0.35s ease,
     box-shadow 0.35s ease,
-    backdrop-filter 0.35s ease,
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     top 0.35s ease;
+  overflow: hidden;
 }
 
-header.top.is-compact {
-  top: 8px !important;
-  padding: 5px 12px 5px 14px !important;
-  border-radius: 14px !important;
-  background: rgba(12, 10, 22, 0.78) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+/*
+ * Scrolled state = thin luminous bar (черточка).
+ * Full nav slides away; only a slim glowing line stays at top.
+ */
+header.top.is-thin {
+  top: 10px !important;
+  width: min(220px, 42vw) !important;
+  height: 5px !important;
+  min-height: 5px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 217, 138, 0.25) 15%,
+    rgba(245, 217, 138, 0.95) 50%,
+    rgba(245, 217, 138, 0.25) 85%,
+    transparent 100%
+  ) !important;
   box-shadow:
-    0 10px 36px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-  backdrop-filter: blur(32px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+    0 0 18px rgba(245, 217, 138, 0.55),
+    0 0 40px rgba(245, 217, 138, 0.2) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  cursor: pointer;
 }
-header.top.is-compact .brand { font-size: 13px; }
-header.top.is-compact .brand img { width: 26px !important; height: 26px !important; }
-header.top.is-compact .links a { padding: 6px 10px; font-size: 12.5px; }
+header.top.is-thin .nav {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
 
-/* do NOT hide header completely — only compact */
-header.top.is-hidden {
-  /* disabled: user wants bar always visible when scrolled */
-  transform: none !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
+/* hover thin bar → briefly expand hint (optional restore via click in JS) */
+header.top.is-thin:hover {
+  box-shadow:
+    0 0 24px rgba(245, 217, 138, 0.7),
+    0 0 48px rgba(245, 217, 138, 0.3) !important;
 }
 
 .glass {
@@ -124,26 +151,71 @@ header.top.is-hidden {
     inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
-/* n.ai: keep own soft bg, rainbow only on chat panel */
+/* gold active underline on all pages */
+.links {
+  position: relative;
+}
+.nav-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f5d98a, #c9a227);
+  box-shadow: 0 0 10px rgba(232, 200, 122, 0.55);
+  transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* ── n.ai: NO LED canvas; soft own bg; INNER edge rainbow glow ── */
 body.page-nai #aurora-canvas,
 body.page-nai #stars-canvas,
-body.page-nai #scroll-veil {
+body.page-nai #scroll-veil,
+body.page-nai #trail-canvas {
   display: none !important;
 }
 
+/*
+ * Inner edge glow (like video): light bleeds inward from panel edges,
+ * not a hard outer stroke.
+ */
 body.page-nai .panel {
   position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 60px rgba(110, 231, 255, 0.07),
+    inset 0 0 120px rgba(180, 160, 255, 0.05) !important;
 }
+
+/* four soft corner/edge washes inside the panel */
+body.page-nai .panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -5%, rgba(110, 231, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse 80% 45% at 50% 105%, rgba(245, 217, 138, 0.22), transparent 70%),
+    radial-gradient(ellipse 45% 80% at -5% 50%, rgba(180, 160, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 45% 80% at 105% 50%, rgba(255, 107, 157, 0.22), transparent 70%);
+  animation: naiInnerPulse 8s ease-in-out infinite alternate;
+  opacity: 0.85;
+}
+
+/* thin animated rainbow fringe right on the inner rim */
 body.page-nai .panel::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.5px;
+  padding: 2px;
   pointer-events: none;
-  z-index: 6;
+  z-index: 5;
   background: linear-gradient(
-    120deg,
+    130deg,
     #37FFD0,
     #6ee7ff,
     #b4a0ff,
@@ -152,7 +224,7 @@ body.page-nai .panel::after {
     #37FFD0
   );
   background-size: 300% 300%;
-  animation: naiBorder 6s linear infinite;
+  animation: naiBorder 7s linear infinite;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -161,15 +233,29 @@ body.page-nai .panel::after {
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+  opacity: 0.85;
 }
+
 @keyframes naiBorder {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+@keyframes naiInnerPulse {
+  0% { opacity: 0.65; filter: hue-rotate(0deg); }
+  100% { opacity: 1; filter: hue-rotate(25deg); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   #aurora-canvas, #stars-canvas { opacity: 0.5; }
   header.top { transition: none; }
+  body.page-nai .panel::before,
   body.page-nai .panel::after { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .nav-indicator { display: none !important; }
+  header.top.is-thin {
+    width: min(140px, 40vw) !important;
+  }
 }
