@@ -171,14 +171,12 @@
     }
   }
 
-  /* BRIGHT organic fabric blob — matches video */
   function renderLedBlob(t) {
     var ctx = oCtx, w = oW, h = oH;
     if (!ctx || !w) return;
     var img = ctx.createImageData(w, h);
     var data = img.data;
 
-    // large overlapping blobs so coverage is visible
     var cx1 = 0.62 + 0.30 * Math.sin(t * 0.28);
     var cy1 = 0.35 + 0.32 * Math.cos(t * 0.24);
     var cx2 = 0.30 + 0.34 * Math.cos(t * 0.21 + 1.1);
@@ -216,7 +214,6 @@
           0.9 / (d3x * d3x + d3y * d3y + 0.0008) +
           0.85 / (d4x * d4x + d4y * d4y + 0.0008);
 
-        // lower threshold = bigger visible area
         var threshold = 1.55;
         var raw = field - threshold;
         var edgeW = 0.7;
@@ -233,14 +230,12 @@
         edge = Math.max(0, Math.min(1, edge));
         edge = edge * edge;
 
-        // strong diagonal fabric
         var px = x * hx + y * hy;
         var py = x * hx2 + y * hy2;
         var hatch = 0.5 + 0.5 * Math.sin(px * 1.35) * Math.sin(py * 1.5 + t * 0.5);
         var fine = 0.5 + 0.5 * Math.sin((x + y) * 1.05) * Math.sin((x - y) * 1.25);
         var tex = 0.35 + 0.65 * (hatch * 0.65 + fine * 0.35);
 
-        // bright silver fabric like video
         var base = 200 + tex * 50;
         var r = base;
         var g = base * 0.97;
@@ -256,7 +251,6 @@
           b = Math.min(255, b + e * 50);
         }
 
-        // high visibility alpha
         var alpha = m * (0.72 + tex * 0.28) * (1 - scrollDark * 0.45);
         alpha *= 0.85 + 0.15 * edge;
 
@@ -289,7 +283,6 @@
     aCtx.globalCompositeOperation = 'source-over';
     aCtx.drawImage(off, 0, 0, W, H);
 
-    // glow pass for holographic feel
     aCtx.globalCompositeOperation = 'lighter';
     aCtx.globalAlpha = 0.35;
     aCtx.filter = isTouch ? 'none' : 'blur(12px)';
@@ -451,6 +444,7 @@
   function start() {
     ensureCanvases();
     ensureCursor();
+    if (isNai && document.body) document.body.classList.add('page-nai');
     if (!aurora) { requestAnimationFrame(start); return; }
     mouse.x = mouse.tx = window.innerWidth / 2;
     mouse.y = mouse.ty = window.innerHeight / 2;
