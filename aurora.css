@@ -12,14 +12,14 @@ html, body {
   height: 100%;
   pointer-events: none;
 }
-#aurora-canvas { z-index: 0; }
-#stars-canvas { z-index: 1; }
+#aurora-canvas { z-index: -3; }
+#stars-canvas { z-index: -2; }
 #trail-canvas { z-index: 9990; }
 
 #scroll-veil {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: -1;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
@@ -33,19 +33,17 @@ html, body {
   transition: opacity 0.2s ease;
 }
 
-/* n.ai page: don't block aurora with solid .fx layer */
-.fx {
+/* n.ai: show edge glow above dark bg, under UI */
+body.page-nai #aurora-canvas { z-index: 0; }
+body.page-nai #stars-canvas { z-index: 1; }
+body.page-nai .fx {
   background: transparent !important;
   opacity: 1 !important;
   z-index: 0 !important;
 }
-.fx-blur {
-  opacity: 0.32 !important;
-}
-.app, .intro {
-  position: relative;
-  z-index: 3;
-}
+body.page-nai .fx-blur { opacity: 0.28 !important; }
+body.page-nai .app,
+body.page-nai .intro { position: relative; z-index: 5; }
 
 #custom-cursor {
   position: fixed;
