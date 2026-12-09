@@ -105,6 +105,11 @@
     }
     if (input) { input.value = ""; input.style.height = "auto"; }
     addMsg("user", text);
+    var asksIdentity = /(?:ты\\s+)?(?:какая|какой|кто|что\\s+за).{0,55}(?:ии|нейросет|модель|интеллект|бот)|(?:какая|какой).{0,35}(?:модель|ии|нейросет)/i.test(text);
+    if (asksIdentity) {
+      addMsg("assistant", "Я — **n.ai**, официальный интеллект проекта Nexus RP. Я не ChatGPT и не GPT‑4; n.ai использует подключённую языковую модель для генерации ответов.");
+      return;
+    }
     if (codeReq(text) && !devMode) {
       addMsg("assistant", POLICY);
       history.push({ role: "user", content: text }, { role: "assistant", content: POLICY });
