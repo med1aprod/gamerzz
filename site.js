@@ -30,34 +30,38 @@
   function bindHeader() {
     var header = document.querySelector('header.top');
     if (!header || isNai) return;
-    var headerState = '';
-    function setHeaderState(next) {
-      if (next === headerState) return;
-      headerState = next;
+    var state = 'full';
+    function apply(next) {
+      if (next === state) return;
+      state = next;
       header.classList.remove('is-compact', 'is-mini', 'is-thin');
       if (next !== 'full') header.classList.add('is-' + next);
+      header.setAttribute('data-header-state', next);
       if (next === 'thin') {
         var links = document.querySelector('.links');
         if (links) links.classList.remove('open');
       }
-      header.setAttribute('data-header-state', next);
     }
     function update() {
-      var y = window.scrollY || document.documentElement.scrollTop || 0;
-      // Four deliberate stages instead of a binary open/strip toggle.
-      setHeaderState(y < 36 ? 'full' : y < 150 ? 'compact' : y < 360 ? 'mini' : 'thin');
+      var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+      // Hysteresis keeps the header from snapping/flickering around a single pixel threshold.
+      if (state === 'full' && y > 56) apply('compact');
+      else if (state === 'compact' && y < 18) apply('full');
+      else if (state === 'compact' && y > 160) apply('mini');
+      else if (state === 'mini' && y < 108) apply('compact');
+      else if (state === 'mini' && y > 420) apply('thin');
+      else if (state === 'thin' && y < 320) apply('mini');
     }
     header.addEventListener('click', function (e) {
-      if (headerState !== 'thin') return;
-      if (e.target.closest('a, button')) return;
+      if (state !== 'thin') return;
+      if (e.target.closest && e.target.closest('a, button')) return;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     var ticking = false;
     window.addEventListener('scroll', function () {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(function () { ticking = false; update(); });
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
     }, { passive: true });
     update();
   }
