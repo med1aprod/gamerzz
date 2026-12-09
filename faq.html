@@ -22,7 +22,7 @@ if (location.hostname === 'nexusroleplay.ru' || location.hostname === 'www.nexus
 :root{--bg:#05040a;--text:#f4f0ff;--muted:#9b93b3;--gold:#e8c87a;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-.glass{background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(40px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+/* Shared glass surface is provided by aurora.css. */
 .top{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));padding:8px 14px;border-radius:18px}
 .nav{display:flex;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:700;font-size:14px}
 .brand img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(232,200,122,.5))}.brand b{color:var(--gold)}
@@ -35,9 +35,22 @@ a{color:inherit;text-decoration:none}
 .lead{color:var(--muted);margin-bottom:28px;line-height:1.5}
 .faq-item{border-radius:16px;margin-bottom:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
 .faq-q{width:100%;text-align:left;padding:16px 18px;background:transparent;border:0;color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
-.faq-q span{color:var(--gold);transition:.25s}.faq-item.open .faq-q span{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 18px;color:#c8c0d8;line-height:1.55;font-size:14px}
-.faq-item.open .faq-a{max-height:400px;padding:0 18px 16px}
+.faq-q{align-items:center;min-height:58px;transition:background .2s ease}
+.faq-q:hover,.faq-q:focus-visible{background:rgba(255,255,255,.045);outline:none}
+.faq-q:focus-visible{box-shadow:inset 0 0 0 2px rgba(125,211,252,.55)}
+.faq-q span{flex:0 0 auto;color:var(--gold);font-size:22px;line-height:1;transition:transform .25s ease}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s cubic-bezier(.22,1,.36,1);padding:0 18px;color:#c8c0d8;line-height:1.65;font-size:14px}
+.faq-a-inner{padding:0 0 16px}
+.faq-a a{color:#8bdcff;text-decoration:underline;text-underline-offset:3px}
+.faq-search{display:flex;align-items:center;gap:10px;margin:0 0 22px;padding:12px 15px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.045);color:#fff}
+.faq-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:600 14px Manrope,sans-serif}
+.faq-search input::placeholder{color:#938aa8}
+.faq-empty{display:none;padding:22px;text-align:center;color:var(--muted);border:1px dashed rgba(255,255,255,.16);border-radius:16px}
+.faq-empty.show{display:block}
+.faq-item[hidden]{display:none!important}
+@media(max-width:600px){.wrap{padding-top:92px}.faq-q{padding:15px 14px;font-size:14px}.faq-a{padding-left:14px;padding-right:14px}.faq-a-inner{padding-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.faq-a,.faq-q span{transition:none}}
 </style>
 </head>
 <body>
@@ -56,13 +69,15 @@ a{color:inherit;text-decoration:none}
 </div></nav></header>
 <main class="wrap">
 <h1 class="page-title"><span>FAQ</span></h1>
-<p class="lead">Частые вопросы про Nexus RP — Roblox RolePlay проект.</p>
-<div class="faq-item"><button type="button" class="faq-q">Что такое Nexus RP? <span>+</span></button><div class="faq-a">Nexus RP — RolePlay проект в Roblox с акцентом на атмосферу, правила и живое сообщество. Играй персонажа, соблюдай RP-стандарты и развивайся в мире проекта.</div></div>
-<div class="faq-item"><button type="button" class="faq-q">Где Discord? <span>+</span></button><div class="faq-a">Официальный Discord: <a href="https://discord.gg/gRdeVkG5vf" style="color:#7dd3fc">discord.gg/gRdeVkG5vf</a>. Там новости, поддержка и набор.</div></div>
-<div class="faq-item"><button type="button" class="faq-q">Как донатить? <span>+</span></button><div class="faq-a">Страница <a href="/donate.html" style="color:#f5d98a">Донат</a> — пакет Nexus ELITE через CloudTips. Перед оплатой читай дисклеймер.</div></div>
-<div class="faq-item"><button type="button" class="faq-q">Где правила и наказания? <span>+</span></button><div class="faq-a">Полный список на странице <a href="/rules.html" style="color:#f5d98a">Правила</a>. Есть поиск и таблица наказаний.</div></div>
-<div class="faq-item"><button type="button" class="faq-q">Что такое n.ai? <span>+</span></button><div class="faq-a">n.ai — интеллект от создателей Nexus RP. Отвечает по правилам и проекту: <a href="/m/nexus/intelligence.html" style="color:#7dd3fc">открыть чат</a>.</div></div>
-<div class="faq-item"><button type="button" class="faq-q">Что такое Север Оператив? <span>+</span></button><div class="faq-a">Сервис тревог (ракеты / БПЛА) проекта: <a href="https://alarm.nexusroleplay.ru" target="_blank" rel="noopener" style="color:#7dd3fc">alarm.nexusroleplay.ru</a>.</div></div>
+<p class="lead">Короткие ответы о проекте, правилах и сервисах Nexus RP.</p>
+<label class="faq-search"><span aria-hidden="true">⌕</span><input id="faqSearch" type="search" placeholder="Найти ответ..." autocomplete="off" aria-label="Поиск по вопросам"></label>
+<section class="faq-item"><button type="button" class="faq-q" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">Что такое Nexus RP?<span aria-hidden="true">+</span></button><div class="faq-a" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" aria-hidden="true"><div class="faq-a-inner">Nexus RP — RolePlay проект в Roblox с акцентом на атмосферу, правила и живое сообщество. Играй персонажа, соблюдай RP-стандарты и развивайся в мире проекта.</div></div></section>
+<section class="faq-item"><button type="button" class="faq-q" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">Где Discord?<span aria-hidden="true">+</span></button><div class="faq-a" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" aria-hidden="true"><div class="faq-a-inner">Официальный Discord: <a href="https://discord.gg/gRdeVkG5vf" style="color:#7dd3fc">discord.gg/gRdeVkG5vf</a>. Там новости, поддержка и набор.</div></div></section>
+<section class="faq-item"><button type="button" class="faq-q" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">Как донатить?<span aria-hidden="true">+</span></button><div class="faq-a" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" aria-hidden="true"><div class="faq-a-inner">Страница <a href="/donate.html" style="color:#f5d98a">Донат</a> — пакет Nexus ELITE через CloudTips. Перед оплатой читай дисклеймер.</div></div></section>
+<section class="faq-item"><button type="button" class="faq-q" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">Где правила и наказания?<span aria-hidden="true">+</span></button><div class="faq-a" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" aria-hidden="true"><div class="faq-a-inner">Полный список на странице <a href="/rules.html" style="color:#f5d98a">Правила</a>. Есть поиск и таблица наказаний.</div></div></section>
+<section class="faq-item"><button type="button" class="faq-q" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5">Что такое n.ai?<span aria-hidden="true">+</span></button><div class="faq-a" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" aria-hidden="true"><div class="faq-a-inner">n.ai — интеллект от создателей Nexus RP. Отвечает по правилам и проекту: <a href="/m/nexus/intelligence.html" style="color:#7dd3fc">открыть чат</a>.</div></div></section>
+<section class="faq-item"><button type="button" class="faq-q" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6">Что такое Север Оператив?<span aria-hidden="true">+</span></button><div class="faq-a" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" aria-hidden="true"><div class="faq-a-inner">Сервис тревог (ракеты / БПЛА) проекта: <a href="https://alarm.nexusroleplay.ru" target="_blank" rel="noopener" style="color:#7dd3fc">alarm.nexusroleplay.ru</a>.</div></div></section>
+<div class="faq-empty" id="faqEmpty">Ничего не найдено. Попробуй изменить запрос.</div>
 </main>
 <footer class="site-footer" style="margin:28px auto 20px;width:min(1100px,calc(100% - 24px));padding:16px 18px;border-radius:16px;text-align:center;font-size:13px;color:#9b93b3;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px)">
 <div style="display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center">
@@ -77,17 +92,49 @@ a{color:inherit;text-decoration:none}
 <script src="aurora.js?v=20261209-pearllux3" defer></script>
 <script>
 (function(){
-  var menu=document.querySelector('.menu'), links=document.querySelector('.links');
-  if(menu&&links){menu.addEventListener('click',function(e){e.stopPropagation();links.classList.toggle('open');});document.addEventListener('click',function(e){if(!links.contains(e.target)&&e.target!==menu)links.classList.remove('open');});}
-  document.querySelectorAll('.faq-item').forEach(function(item){
-    var q=item.querySelector('.faq-q');
-    if(!q)return;
-    q.addEventListener('click',function(){
-      var open=item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(function(x){x.classList.remove('open');});
-      if(!open)item.classList.add('open');
+  var menu=document.querySelector('.menu');
+  var links=document.querySelector('.links');
+  if(menu&&links){
+    function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+    menu.setAttribute('aria-expanded','false');
+    menu.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var open=!links.classList.contains('open');links.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));});
+    document.addEventListener('click',function(e){if(!links.contains(e.target)&&!menu.contains(e.target))closeMenu();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+    links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+  }
+  var items=[].slice.call(document.querySelectorAll('.faq-item'));
+  function setOpen(item,open){
+    var button=item.querySelector('.faq-q'),panel=item.querySelector('.faq-a'),inner=item.querySelector('.faq-a-inner');
+    if(!button||!panel||!inner)return;
+    item.classList.toggle('open',open);
+    button.setAttribute('aria-expanded',String(open));
+    panel.setAttribute('aria-hidden',String(!open));
+    panel.style.maxHeight=open?(inner.scrollHeight+16)+'px':'0px';
+  }
+  items.forEach(function(item){
+    var button=item.querySelector('.faq-q');
+    if(button)button.addEventListener('click',function(){
+      var shouldOpen=button.getAttribute('aria-expanded')!=='true';
+      items.forEach(function(other){if(other!==item)setOpen(other,false);});
+      setOpen(item,shouldOpen);
     });
   });
+  window.addEventListener('resize',function(){
+    items.forEach(function(item){if(item.classList.contains('open'))setOpen(item,true);});
+  },{passive:true});
+  var search=document.getElementById('faqSearch'),empty=document.getElementById('faqEmpty');
+  if(search){
+    search.addEventListener('input',function(){
+      var query=search.value.trim().toLocaleLowerCase('ru'),visible=0;
+      items.forEach(function(item){
+        var match=!query||item.textContent.toLocaleLowerCase('ru').indexOf(query)!==-1;
+        item.hidden=!match;
+        if(match)visible++;
+        if(!match)setOpen(item,false);
+      });
+      if(empty)empty.classList.toggle('show',visible===0);
+    });
+  }
 })();
 </script>
 </body>
