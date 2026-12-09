@@ -51,8 +51,7 @@ h1, h2, .hero-title, .brand, .cine-header h1, .rotate-line, .kicker,
   ) !important;
 }
 
-/* ONE LINE selector — line break previously broke CSS and modals */
-body > *:not(#led-canvas):not(#scroll-veil):not(#trail-canvas):not(#custom-cursor):not(.modal-bg):not(.rule-modal):not(#profileModal):not(#ruleModal):not(.page-loader):not(#pageLoader) {
+body > *:not(#led-canvas):not(#scroll-veil):not(#trail-canvas):not(#custom-cursor):not(.modal-bg):not(.rule-modal):not(#profileModal):not(#ruleModal):not(.page-loader):not(#pageLoader):not(#intro) {
   position: relative;
   z-index: 2;
 }
@@ -225,6 +224,27 @@ body.page-nai .panel::after {
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+
+/* FORCE n.ai intro center */
+#intro {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 99999 !important;
+  display: block !important;
+  background: #05040c !important;
+}
+#intro-center {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  text-align: center !important;
+}
+#intro.done { display: none !important; opacity: 0 !important; visibility: hidden !important; }
+#app { opacity: 0; transition: opacity .7s ease; }
+#app.show { opacity: 1 !important; }
 
 @media (max-width: 900px) {
   .nav-indicator { display: none !important; }
