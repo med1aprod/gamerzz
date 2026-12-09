@@ -67,12 +67,41 @@
       credentials: "same-origin",
       body: JSON.stringify({ messages: messages })
     }).then(function (res) {
-      return res.json().then(function (payload) {
+      return res.text().then(function (raw) {
+        var payload = null;
+        if (raw && raw.trim()) {
+          try { payload = JSON.parse(raw); }
+          catch (parseError) {
+            var invalid = new Error("Сервер вернул не JSON (HTTP " + res.status + "). Проверь API /api/nai.");
+            invalid.status = res.status;
+            invalid.code = "INVALID_JSON";
+            throw invalid;
+          }
+        }
         if (!res.ok) {
-          var err = new Error((payload && payload.error) || ("HTTP " + res.status));
+          var message = payload && (payload.error || payload.message);
+          var err = new Error(message || (raw ? "HTTP " + res.status : "Пустой ответ сервера (HTTP " + res.status + ")"));
           err.status = res.status;
           err.code = (payload && payload.code) || "";
           throw err;
+        }
+        if (!payload || typeof payload !== "object") {
+          var empty = new Error("API /api/nai вернул пустой ответ. Серверный маршрут не отвечает корректно.");
+          empty.status = res.status;
+          empty.code = "EMPTY_RESPONSE";
+          throw empty;
+        }
+        if (payload.error) {
+          var apiErr = new Error(payload.error);
+          apiErr.status = res.status;
+          apiErr.code = payload.code || "API_ERROR";
+          throw apiErr;
+        }
+        if (!payload.data || !payload.data.choices || !payload.data.choices[0] || !payload.data.choices[0].message) {
+          var shape = new Error("Ответ API имеет неверный формат: отсутствует data.choices[0].message.");
+          shape.status = res.status;
+          shape.code = "INVALID_RESPONSE";
+          throw shape;
         }
         return payload;
       });
@@ -123,7 +152,7 @@
     setBusy(true);
     function finishOk(result) {
       lastProvider = result.provider;
-      var reply = (result.data.choices && result.data.choices[0] && result.data.choices[0].message && result.data.choices[0].message.content) || "";
+      var reply = result.data.choices[0].message.content || "";
       var modelQuestion = /(?:ты\s+)?(?:какая|какой|кто|что\s+за).{0,55}(?:ии|нейросет|модель|интеллект|бот)|(?:какая|какой).{0,35}(?:модель|ии|нейросет)|\b(model|provider)\b/i.test(text);
       if (modelQuestion) {
         reply = "Я — **n.ai**, официальный интеллект проекта Nexus RP. Я не отдельный продукт GPT или ChatGPT; ответы генерирует подключённая к n.ai языковая модель.";
