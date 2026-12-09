@@ -12,48 +12,48 @@
       var map = {
         '/': {
           title: 'Nexus RP — Roblox RolePlay сервер | Официальный сайт',
-          desc: 'Nexus RP — премиальный Roblox RolePlay проект. Правила, донат, Discord, новости, n.ai помощник. RolePlay сервер с живым сообществом.',
-          kw: 'Nexus RP, Roblox RP, Roblox RolePlay, ролекс рп, роблокс рп сервер, nexus roleplay, nexusroleplay, ролевая игра roblox, правила рп, demorgan, roblox россия'
+          desc: 'Nexus RP — премиальный Roblox RolePlay проект. Правила, донат, Discord, новости, n.ai помощник.',
+          kw: 'Nexus RP, Roblox RP, Roblox RolePlay, nexus roleplay'
         },
         '/index.html': {
           title: 'Nexus RP — Roblox RolePlay сервер | Официальный сайт',
-          desc: 'Nexus RP — премиальный Roblox RolePlay проект. Правила, донат, Discord, новости, n.ai помощник.',
-          kw: 'Nexus RP, Roblox RP, Roblox RolePlay, ролекс рп, nexus roleplay'
+          desc: 'Nexus RP — премиальный Roblox RolePlay проект.',
+          kw: 'Nexus RP, Roblox RolePlay'
         },
         '/rules.html': {
-          title: 'Правила Nexus RP — RP, ПГО, наказания | Roblox RolePlay',
-          desc: 'Официальные правила Nexus RP: DM, DB, PG, SK, TK, NRP, RK, MG, Mass DM, Bug Abuse. ПГО и форум наказаний.',
-          kw: 'правила nexus rp, demorgan, spawnkill, deathmatch, powergaming, roblox rp правила'
+          title: 'Правила Nexus RP | Roblox RolePlay',
+          desc: 'Официальные правила Nexus RP.',
+          kw: 'правила nexus rp'
         },
         '/donate.html': {
-          title: 'Донат Nexus ELITE — поддержка Nexus RP | Roblox',
-          desc: 'Поддержать Roblox-проект Nexus RP. Пакет Nexus ELITE через CloudTips. Инструкция по оплате 218 ₽.',
-          kw: 'донат nexus rp, nexus elite, cloudtips, поддержать сервер roblox'
+          title: 'Донат Nexus ELITE | Nexus RP',
+          desc: 'Поддержать Roblox-проект Nexus RP.',
+          kw: 'донат nexus rp'
         },
         '/discord.html': {
-          title: 'Discord Nexus RP — сообщество Roblox RolePlay',
-          desc: 'Официальный Discord Nexus RP: новости, анонсы, поддержка, общение игроков Roblox RolePlay.',
-          kw: 'discord nexus rp, роблокс дискорд, nexus roleplay discord'
+          title: 'Discord Nexus RP',
+          desc: 'Официальный Discord Nexus RP.',
+          kw: 'discord nexus rp'
         },
         '/news.html': {
-          title: 'Новости Nexus RP — обновления Roblox RolePlay',
-          desc: 'Официальные новости и анонсы проекта Nexus RP.',
-          kw: 'новости nexus rp, обновления roblox rp'
+          title: 'Новости Nexus RP',
+          desc: 'Новости Nexus RP.',
+          kw: 'новости nexus rp'
         },
         '/team.html': {
-          title: 'Команда Nexus RP — администрация проекта',
-          desc: 'Команда Nexus RP: основатели, совет директоров, разработка и PR.',
-          kw: 'команда nexus rp, администрация roblox rp'
+          title: 'Команда Nexus RP',
+          desc: 'Команда Nexus RP: синхронизация с Discord.',
+          kw: 'команда nexus rp'
         },
         '/faq.html': {
-          title: 'FAQ Nexus RP — частые вопросы Roblox RolePlay',
-          desc: 'Ответы на частые вопросы о Nexus RP: Discord, донат, правила, n.ai, Север Оператив.',
-          kw: 'faq nexus rp, вопросы roblox roleplay'
+          title: 'FAQ Nexus RP',
+          desc: 'Частые вопросы Nexus RP.',
+          kw: 'faq nexus rp'
         },
         '/m/nexus/intelligence.html': {
-          title: 'n.ai — Nexus Intelligence | ИИ-помощник Nexus RP',
-          desc: 'n.ai — официальный интеллект Nexus RP. Правила, наказания, донат, Discord. Помощник по проекту.',
-          kw: 'n.ai, nexus intelligence, ии nexus rp, помощник roblox rp'
+          title: 'n.ai — Nexus Intelligence',
+          desc: 'n.ai — интеллект Nexus RP.',
+          kw: 'n.ai'
         }
       };
       var page = map[path] || map[path + '.html'] || map['/'];
@@ -72,33 +72,11 @@
         head.appendChild(m);
       }
 
-      if (page.title && !document.querySelector('title')) {
-        var t = document.createElement('title');
-        t.textContent = page.title;
-        head.appendChild(t);
-      } else if (page.title && document.title && document.title.length < 12) {
-        document.title = page.title;
-      }
-
       add('name', 'description', page.desc);
       add('name', 'keywords', page.kw);
       add('name', 'author', 'Nexus RP');
-      add('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
-      add('name', 'googlebot', 'index, follow');
-      add('name', 'yandex', 'index, follow');
-      add('name', 'language', 'Russian');
-      add('name', 'revisit-after', '3 days');
-      add('name', 'rating', 'general');
+      add('name', 'robots', 'index, follow');
       add('name', 'theme-color', '#05040a');
-      add('name', 'msapplication-TileColor', '#05040a');
-      add('name', 'application-name', 'Nexus RP');
-      add('name', 'apple-mobile-web-app-title', 'Nexus RP');
-      add('name', 'apple-mobile-web-app-capable', 'yes');
-      add('name', 'format-detection', 'telephone=no');
-      add('name', 'geo.region', 'RU');
-      add('name', 'geo.placename', 'Russia');
-
-      // Open Graph
       add('property', 'og:type', 'website');
       add('property', 'og:locale', 'ru_RU');
       add('property', 'og:site_name', 'Nexus RP');
@@ -106,67 +84,59 @@
       add('property', 'og:description', page.desc);
       add('property', 'og:url', url);
       add('property', 'og:image', img);
-      add('property', 'og:image:width', '144');
-      add('property', 'og:image:height', '144');
-      add('property', 'og:image:alt', 'Nexus RP — Roblox RolePlay');
-
-      // Twitter / X
       add('name', 'twitter:card', 'summary');
       add('name', 'twitter:title', page.title);
       add('name', 'twitter:description', page.desc);
-      add('name', 'twitter:image', img);
-
-      // Yandex
-      add('name', 'yandex-verification', '');
-      var ya = document.createElement('meta');
-      ya.setAttribute('data-nexus-seo', '1');
-      ya.setAttribute('name', 'viewport');
-      // skip duplicate viewport
-
-      // JSON-LD
-      if (!document.getElementById('nexus-jsonld')) {
-        var ld = document.createElement('script');
-        ld.type = 'application/ld+json';
-        ld.id = 'nexus-jsonld';
-        ld.setAttribute('data-nexus-seo', '1');
-        ld.textContent = JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          'name': 'Nexus RP',
-          'alternateName': ['Nexus RolePlay', 'NexusRP', 'Нексус РП'],
-          'url': origin + '/',
-          'description': page.desc,
-          'inLanguage': 'ru-RU',
-          'potentialAction': {
-            '@type': 'SearchAction',
-            'target': origin + '/rules.html?q={search_term_string}',
-            'query-input': 'required name=search_term_string'
-          },
-          'publisher': {
-            '@type': 'Organization',
-            'name': 'Nexus RP',
-            'url': origin + '/',
-            'logo': { '@type': 'ImageObject', 'url': img },
-            'sameAs': ['https://discord.gg/gRdeVkG5vf', 'https://alarm.nexusroleplay.ru']
-          }
-        });
-        head.appendChild(ld);
-      }
-
-      var can = document.querySelector('link[rel="canonical"]');
-      if (!can) {
-        can = document.createElement('link');
-        can.rel = 'canonical';
-        can.href = url;
-        can.setAttribute('data-nexus-seo', '1');
-        head.appendChild(can);
-      }
     } catch (e) {}
+  }
+
+  function bindHeaderHide() {
+    var header = document.querySelector('header.top');
+    if (!header) return;
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+    var hidden = false;
+
+    function update() {
+      ticking = false;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      var dy = y - lastY;
+
+      if (y < 24) {
+        if (hidden) {
+          header.classList.remove('is-hidden');
+          hidden = false;
+        }
+      } else if (dy > 6 && y > 80) {
+        if (!hidden) {
+          header.classList.add('is-hidden');
+          hidden = true;
+          var links = document.querySelector('.links');
+          var btn = document.querySelector('.menu');
+          if (links) links.classList.remove('open');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      } else if (dy < -6) {
+        if (hidden) {
+          header.classList.remove('is-hidden');
+          hidden = false;
+        }
+      }
+      lastY = y;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
   }
 
   function patchUI() {
     try {
       injectSeo();
+      bindHeaderHide();
       if (!document.querySelector('link[href*="favicon-120"]')) {
         var head = document.head || document.getElementsByTagName('head')[0];
         function addIcon(href, sizes, rel) {
@@ -188,16 +158,14 @@
         }
       });
       if (!document.querySelector('a[href*="alarm.nexusroleplay"]') && document.body) {
-        var foot = document.querySelector('footer') || document.createElement('footer');
-        if (!foot.parentNode) {
-          foot.style.cssText = 'margin:28px auto 20px;width:min(1100px,calc(100% - 24px));padding:16px 18px;border-radius:16px;text-align:center;font-size:13px;color:#9b93b3;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px)';
-          document.body.appendChild(foot);
+        var foot = document.querySelector('footer');
+        if (foot) {
+          var bar = document.createElement('div');
+          bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center;margin-top:12px';
+          bar.innerHTML = '<a href="https://alarm.nexusroleplay.ru" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#37FFD0;box-shadow:0 0 8px #37FFD0"></span>Север Оператив</a>'
+            + '<a href="/m/nexus/intelligence.html" style="color:#c4b5fd;font-weight:600;text-decoration:none">n.ai</a>';
+          foot.appendChild(bar);
         }
-        var bar = document.createElement('div');
-        bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center;margin-top:12px';
-        bar.innerHTML = '<a href="https://alarm.nexusroleplay.ru" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#37FFD0;box-shadow:0 0 8px #37FFD0"></span>Север Оператив</a>'
-          + '<a href="/m/nexus/intelligence.html" style="color:#c4b5fd;font-weight:600;text-decoration:none">n.ai</a>';
-        foot.appendChild(bar);
       }
     } catch (e) {}
   }
@@ -227,9 +195,8 @@
   }
 
   function goHardRedirect() {
-    var target = '/not-approved.html';
     if (location.pathname.indexOf('not-approved') !== -1) return;
-    location.replace(target);
+    location.replace('/not-approved.html');
   }
 
   function applyPublicData(d) {
