@@ -275,6 +275,57 @@ a{color:inherit;text-decoration:none}
 .status[data-state="up"] i{background:#6ee7b7;box-shadow:0 0 8px #6ee7b7}
 @media(prefers-reduced-motion:reduce){.send,.composer{transition:none}}
 
+
+/* NEXUS n.ai — darker glass + visible animated ambient field */
+body.page-nai{background:#020309!important;color:#f3f2fb}
+body.page-nai .fx{z-index:0!important;isolation:isolate;opacity:1;overflow:hidden}
+body.page-nai .fx:before{opacity:.12;background-size:68px 68px}
+body.page-nai .fx:after{
+  inset:-28%;opacity:.95;filter:blur(34px);
+  background:
+    radial-gradient(ellipse 42% 38% at 18% 22%,rgba(63,72,190,.22),transparent 72%),
+    radial-gradient(ellipse 38% 44% at 84% 32%,rgba(28,132,154,.18),transparent 72%),
+    radial-gradient(ellipse 46% 40% at 52% 88%,rgba(125,58,145,.17),transparent 74%),
+    linear-gradient(118deg,transparent 24%,rgba(66,119,190,.08) 38%,rgba(139,82,190,.13) 48%,rgba(43,154,158,.09) 58%,transparent 72%);
+  background-size:170% 170%,180% 180%,160% 160%,230% 230%;
+  background-position:0 0,100% 10%,50% 100%,0 50%;
+  animation:naiAmbientDrift 24s ease-in-out infinite alternate;
+}
+@keyframes naiAmbientDrift{
+  0%{background-position:0 0,100% 10%,50% 100%,0 50%;transform:translate3d(-1.5%,-1%,0) scale(1)}
+  50%{background-position:42% 28%,48% 62%,15% 38%,55% 45%;transform:translate3d(1%,1.2%,0) scale(1.06)}
+  100%{background-position:100% 100%,0 90%,100% 0,100% 55%;transform:translate3d(1.5%,-.5%,0) scale(1.03)}
+}
+body.page-nai .fx-blur{opacity:.62;filter:blur(104px);mix-blend-mode:screen}
+body.page-nai .fx-blur.a{background:radial-gradient(circle,rgba(73,120,210,.36),transparent 69%);animation:dA 19s ease-in-out infinite}
+body.page-nai .fx-blur.b{background:radial-gradient(circle,rgba(119,77,180,.32),transparent 69%);animation:dB 23s ease-in-out infinite}
+body.page-nai .fx-blur.c{background:radial-gradient(circle,rgba(38,142,145,.25),transparent 69%);animation:dC 21s ease-in-out infinite}
+body.page-nai .nav-wrap{background:rgba(4,5,12,.82);border-color:rgba(147,157,196,.1);box-shadow:0 14px 42px rgba(0,0,0,.36)}
+body.page-nai .panel{
+  background:linear-gradient(150deg,rgba(5,7,16,.94),rgba(7,8,19,.91) 58%,rgba(13,8,23,.9))!important;
+  border-color:rgba(122,143,190,.14)!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  backdrop-filter:blur(30px) saturate(125%)!important;
+}
+body.page-nai .msg.ai .bubble{
+  background:linear-gradient(145deg,rgba(10,14,27,.94),rgba(12,9,23,.94))!important;
+  border-color:rgba(119,145,195,.13)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+body.page-nai .msg.user .bubble{
+  background:linear-gradient(145deg,rgba(31,27,43,.96),rgba(16,16,31,.96))!important;
+  border-color:rgba(155,137,194,.19)!important;
+}
+body.page-nai .composer{
+  background:linear-gradient(120deg,rgba(4,6,14,.98),rgba(10,8,19,.96))!important;
+  border-color:rgba(116,137,184,.16)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+body.page-nai .chips button{background:rgba(5,7,16,.86);border-color:rgba(125,143,183,.14);color:#9d9bb2}
+body.page-nai .hero p,body.page-nai .hero-right a{color:#77768e}
+@media(prefers-reduced-motion:reduce){
+  body.page-nai .fx:after,body.page-nai .fx-blur{animation:none!important}
+}
 </style>
 </head>
 <body class="page-nai">
