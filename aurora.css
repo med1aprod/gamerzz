@@ -12,14 +12,14 @@ html, body {
   height: 100%;
   pointer-events: none;
 }
-#aurora-canvas { z-index: -3; }
-#stars-canvas { z-index: -2; }
+#aurora-canvas { z-index: 0; }
+#stars-canvas { z-index: 1; }
 #trail-canvas { z-index: 9990; }
 
 #scroll-veil {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
@@ -31,6 +31,20 @@ html, body {
   );
   opacity: 0.15;
   transition: opacity 0.2s ease;
+}
+
+/* n.ai page: don't block aurora with solid .fx layer */
+.fx {
+  background: transparent !important;
+  opacity: 1 !important;
+  z-index: 0 !important;
+}
+.fx-blur {
+  opacity: 0.32 !important;
+}
+.app, .intro {
+  position: relative;
+  z-index: 3;
 }
 
 #custom-cursor {
@@ -56,7 +70,6 @@ body.custom-cursor-on * { cursor: none !important; }
 body::before,
 body::after { content: none !important; display: none !important; }
 
-/* header: full glass → compact thin pill on scroll */
 header.top {
   transition:
     transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -69,7 +82,6 @@ header.top {
   will-change: transform, width, padding;
 }
 
-/* scrolled: collapses toward a thin centered capsule */
 header.top.is-compact {
   width: min(420px, calc(100% - 48px)) !important;
   padding: 4px 10px !important;
@@ -92,7 +104,6 @@ header.top.is-hidden {
   pointer-events: none;
 }
 
-/* stronger glass default */
 .glass {
   background: linear-gradient(
     165deg,
