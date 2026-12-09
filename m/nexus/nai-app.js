@@ -89,7 +89,7 @@
         if (raw && raw.trim()) {
           try { payload = JSON.parse(raw); }
           catch (parseError) {
-            var invalid = new Error("Сервер вернул не JSON (HTTP " + res.status + "). Проверь API /api/nai.");
+            var invalid = new Error(res.status === 404 ? "Хостинг не нашёл маршрут /api/nai (HTTP 404). Серверная часть n.ai не подключена." : "Сервер вернул не JSON (HTTP " + res.status + "). Проверь API /api/nai.");
             invalid.status = res.status;
             invalid.code = "INVALID_JSON";
             throw invalid;
