@@ -1,0 +1,8 @@
+name = "nexus-rp"
+main = "_worker.js"
+compatibility_date = "2026-12-09"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
