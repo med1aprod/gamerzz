@@ -13,7 +13,8 @@
 
 #custom-cursor {
   position: fixed;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 34px;
   height: 34px;
   pointer-events: none;
@@ -36,6 +37,7 @@ body.custom-cursor-on * {
   cursor: none !important;
 }
 
+/* Hide old 3d bg layers if present */
 .bg-3d {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -45,5 +47,8 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #aurora-canvas, #stars-canvas { opacity: 0.6; }
+  #aurora-canvas,
+  #stars-canvas {
+    opacity: 0.55;
+  }
 }

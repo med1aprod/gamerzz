@@ -1,0 +1,43 @@
+NEXUS RP — быстрая проверка сайта с GitHub
+==========================================
+
+Репозиторий: https://github.com/med1aprod/gamerzz
+Скачать ZIP: https://github.com/med1aprod/gamerzz/archive/refs/heads/main.zip
+
+Локально
+--------
+1. Скачай ZIP и распакуй.
+2. Открой index.html в браузере
+   ИЛИ в папке проекта:
+   npx --yes serve .
+   (появится локальный адрес вида http://localhost:3000)
+
+Бесплатный хостинг из GitHub (рекомендуется)
+--------------------------------------------
+Самый простой и «вечный» free для статики:
+
+1) Cloudflare Pages  https://pages.cloudflare.com
+   - Sign in with GitHub
+   - Create project → Connect med1aprod/gamerzz
+   - Framework preset: None
+   - Build command: (пусто)
+   - Output directory: /
+   - Deploy
+   Получишь URL вида *.pages.dev — можно смотреть фоны сразу.
+
+2) Netlify Drop (ещё быстрее без настроек)
+   https://app.netlify.com/drop
+   - Перетащи папку с сайтом или ZIP
+   - Мгновенный preview-URL
+
+3) GitHub Pages
+   Settings → Pages → Deploy from branch → main → / (root)
+   URL: https://med1aprod.github.io/gamerzz/
+
+Railway тоже умеет статику, но для чистого HTML/CSS/JS
+Cloudflare Pages / Netlify проще и без лимита трафика на статику.
+
+Onreza / play.nexusroleplay.ru
+------------------------------
+Основной прод остаётся у тебя. Этот деплой — только для
+проверки дизайна до 15 числа.
