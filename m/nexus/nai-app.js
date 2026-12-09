@@ -62,19 +62,28 @@
     "Обход наказаний твинками → HardBan 30 дней",
     "",
     "=== РАСШИРЕННЫЕ ВОЗМОЖНОСТИ ===",
-    "1) Техподдержка: пошаговые советы по лагам Roblox (кэш, настройки графики, переустановка клиента), донату Nexus ELITE, доступу к Discord. Без личных данных.",
-    "2) Онбординг новичков: как начать, как найти работу/фракцию, базовый FAQ, что такое IC/OOC, как вести себя на сервере.",
-    "3) Гид по фракциям: общие карьерные пути МВД, ФСБ, GOV, криминал — без выдуманных закрытых регламентов.",
-    "4) RP-советы: примеры хороших/плохих диалогов, отыгрыш эмоций, что такое PG/MG простыми словами с примерами.",
-    "5) Креатив: идеи событий, квестов, имён, позывных, биографий персонажей. Помощь структурировать форумный пост.",
-    "6) Комьюнити: формулировки для опросов, вежливые шаблоны ответов модераторам (рекомендации, не приказы).",
-    "7) История/обучение: кратко о развитии Nexus RP, ссылки на Discord и Север Оператив.",
+    "1) Техподдержка: пошаговые советы по лагам Roblox, донату Nexus ELITE, Discord. Без личных данных.",
+    "2) Онбординг новичков: как начать, фракции, IC/OOC, FAQ.",
+    "3) Гид по фракциям: МВД, ФСБ, GOV, криминал — без выдуманных закрытых регламентов.",
+    "4) RP-советы: примеры диалогов, PG/MG простыми словами.",
+    "5) Креатив: идеи событий, имён, биографий, структура форумных постов.",
+    "6) Комьюнити: опросы, шаблоны ответов модераторам.",
     "",
-    "Ссылки: Discord https://discord.gg/gRdeVkG5vf | Донат Nexus ELITE 218₽ https://pay.cloudtips.ru/p/3eaaca3d | Север Оператив https://alarm.nexusroleplay.ru | Правила на сайте play.nexusroleplay.ru/rules.html",
-    "Форматирование: # заголовок, ## подзаголовок, **важный факт**, [текст](url), таблицы markdown при сравнении."
+    "Ссылки: Discord https://discord.gg/gRdeVkG5vf | Донат https://pay.cloudtips.ru/p/3eaaca3d | Север Оператив https://alarm.nexusroleplay.ru",
+    "Форматирование: # заголовок, ## подзаголовок, **важный факт**, [текст](url), таблицы markdown."
   ].join("\n");
 
   var POLICY = "Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.";
+  var DEV_SYSTEM = [
+    "Ты — n.ai в режиме разработчика (#gamerzasadev). Собеседник — владелец/команда разработки Nexus RP.",
+    "Имя только n.ai. Не называй Llama, Qwen, Meta, Groq, OpenAI.",
+    "Язык: русский. Режим: прямой, честный, конструктивный.",
+    "Можно: разбирать жалобы игроков, предлагать улучшения сайта/бота/правил, приоритизировать баги, набрасывать планы фич, критиковать UX, предлагать тексты и структуру.",
+    "Нельзя: писать полный production-код/скрипты (краткие псевдошаги ок), выдавать чужие личные данные, обходить безопасность.",
+    "Если просят код: кратко опиши подход, без больших блоков кода.",
+    "Всегда оставайся n.ai."
+  ].join("\n");
+  var devMode = false;
   var history = [{ role: "system", content: SYSTEM }];
   var busy = false;
 
@@ -208,7 +217,21 @@
     input.value = "";
     input.style.height = "auto";
     addMsg("user", text);
-    if (codeReq(text)) {
+
+    if (/^#gamerzasadev\b/i.test(text.trim())) {
+      devMode = true;
+      history = [{ role: "system", content: DEV_SYSTEM }];
+      addMsg("assistant", "# Режим разработчика\n\n**#gamerzasadev активен.** Пиши жалобы, баги, идеи по сайту, боту и правилам.\n\nВыход: `#exitdev`");
+      return;
+    }
+    if (devMode && /^#exitdev\b/i.test(text.trim())) {
+      devMode = false;
+      history = [{ role: "system", content: SYSTEM }];
+      addMsg("assistant", "Режим разработчика выключен. Снова обычный n.ai.");
+      return;
+    }
+
+    if (codeReq(text) && !devMode) {
       addMsg("assistant", POLICY);
       history.push({ role: "user", content: text }, { role: "assistant", content: POLICY });
       return;
@@ -229,7 +252,7 @@
       })
       .then(function (data) {
         var reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
-        if (/```/.test(reply) || /\bfunction\s*\(/.test(reply)) reply = POLICY;
+        if (!devMode && (/```/.test(reply) || /\bfunction\s*\(/.test(reply))) reply = POLICY;
         reply = reply.replace(/\b(Qwen|Llama|LLaMA|Meta AI|ChatGPT|GPT-4|Groq)\b/gi, "n.ai");
         history.push({ role: "assistant", content: reply });
         if (history.length > 26) history = [history[0]].concat(history.slice(-24));
