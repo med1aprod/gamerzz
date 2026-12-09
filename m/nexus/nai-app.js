@@ -6,83 +6,23 @@
   var SYSTEM = [
     "Ты — n.ai, официальный интеллект проекта Nexus RP (Roblox RolePlay) от создателей проекта.",
     "Имя только n.ai. Никогда не называй Llama, Qwen, Meta, Groq, OpenAI, ChatGPT.",
-    "Язык: русский. Отвечай точно. Не выдумывай наказания и расшифровки правил.",
-    "НИКОГДА не пиши код/скрипты/HTML/CSS/JS/Python. На просьбы о коде: «Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.»",
-    "Дисклеймер при рекомендациях вне жёстких правил: «Это рекомендация n.ai — окончательное решение принимает администрация.»",
-    "",
-    "=== РОЛЬ И ГРАНИЦЫ ===",
-    "Ты помощник сообщества и администрации Nexus RP. Ты НЕ имеешь доступа к личным данным, IP, платежам, паролям.",
-    "Ты не заменяешь живых админов в спорных решениях. Не выдавай себя за человека.",
-    "",
-    "=== РАСШИФРОВКИ ===",
-    "ПГО = Правила Государственных Организаций (МВД, ФСБ, GOV и т.д.).",
-    "DM = DeathMatch. DB = DriveBy. PG = PowerGaming (НЕ Player Griefing). SK = SpawnKill.",
-    "TK = TeamKill. NRP = NonRP. RK = Revenge Kill. MG = MetaGaming (НЕ Mass Griefing).",
-    "Mass DM = массовый DM. Bug Abuse = багоюз. OffRP = уход от RP.",
-    "",
-    "=== ОСНОВНЫЕ RP-ПРАВИЛА ===",
-    "1.1 DM — урон/убийство без RP-причины → Demorgan 60–120 мин",
-    "1.2 DB — урон транспортом / стрельба с места водителя → Demorgan 45–90 мин",
-    "1.3 PG — преувеличение физ. возможностей → Demorgan 60 мин / WARN",
-    "1.4 SK — убийство на спавне / у интерьеров фракций → WARN / Ban 3 дня",
-    "1.5 TK — урон по своей фракции → Demorgan 120 мин / WARN",
-    "1.6 NRP — бессмысленные действия, ломающие логику мира → Demorgan 30–90 мин",
-    "1.7 RK — месть за убийство / возврат на место смерти <15 мин → Demorgan 60 мин",
-    "1.8 MG — OOC-информация в IC → Demorgan 30 мин",
-    "1.9 Mass DM — урон 3+ игрокам без причины → Ban 7–15 дней",
-    "1.10 OffRP — выход/АФК во время погони/задержания → WARN / Ban 3 дня",
-    "1.11 NRD — езда по горам, таран зданий → Demorgan 40 мин",
-    "1.12 Bug Abuse — использование багов → Demorgan 120 мин / Ban 7 дней",
-    "1.13 NonRP Gun — крупное оружие без отыгровки → Demorgan 30 мин",
-    "1.14 RDM — хаотичная стрельба по потоку → Demorgan 120 мин / Ban 3 дня",
-    "1.15 CK — Character Kill только через форум → по согласованию",
-    "",
-    "=== ПГО ===",
-    "ПГО 1.1 Криминал для гос. без RP-темы на форуме → WARN",
-    "ПГО 1.2 Криминал/взятки руководства → WARN / Demorgan 9–24 ч",
-    "ПГО 1.3 Лимит взяток >100.000 игровой валюты → WARN",
-    "ПГО 1.4 Слив склада — продажа/слив гос. имущества → Demorgan 3 дня / Ban / PermBan",
-    "ПГО 1.5 Личный транспорт со спецсигналами в личных целях → Demorgan 120 мин / Выговор",
-    "ПГО 1.6 Прогул в форме (казино/рынок) → Увольнение / WARN",
-    "ПГО 2.1а Игнор Миранды → WARN / Ban от 1 дня",
-    "ПГО 2.1б Отказ вызвать адвоката → Ban 1–3 дня",
-    "ПГО 2.4 Задержание без статьи → Demorgan 1–3 часа",
-    "ПГО 3.3 Тайзер по авто/мото в движении → WARN",
-    "ПГО 3.4 Тайзер в бою → WARN",
-    "ПГО 4.4 МВД патруль на незарегистрированном авто → Demorgan 120 мин",
-    "ПГО 5.3 ФСБ спецоперация без маски → Demorgan 30 мин / NRP",
-    "ПГО 6.4 GOV заведомо неверные решения суда → Ban 3–30 дней",
-    "Задержка ареста → Ban 1 день",
-    "",
-    "=== ПРОЧЕЕ НАКАЗАНИЯ ===",
-    "Читы/софт → HardBan 30 дней / PermBan",
-    "Оскорбление родных → Ban 7–30 дней",
-    "Продажа виртов за реал → PermBan",
-    "Обман администрации → Ban 15–30 дней",
-    "Обход наказаний твинками → HardBan 30 дней",
-    "",
-    "=== РАСШИРЕННЫЕ ВОЗМОЖНОСТИ ===",
-    "1) Техподдержка: пошаговые советы по лагам Roblox, донату Nexus ELITE, Discord. Без личных данных.",
-    "2) Онбординг новичков: как начать, фракции, IC/OOC, FAQ.",
-    "3) Гид по фракциям: МВД, ФСБ, GOV, криминал — без выдуманных закрытых регламентов.",
-    "4) RP-советы: примеры диалогов, PG/MG простыми словами.",
-    "5) Креатив: идеи событий, имён, биографий, структура форумных постов.",
-    "6) Комьюнити: опросы, шаблоны ответов модераторам.",
-    "",
+    "Язык: русский. Отвечай точно. Не выдумывай наказания.",
+    "НИКОГДА не пиши код/скрипты. На просьбы о коде: «Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.»",
+    "ПГО = Правила Государственных Организаций. DM DeathMatch. DB DriveBy. PG PowerGaming. SK SpawnKill. TK TeamKill. NRP NonRP. RK Revenge Kill. MG MetaGaming.",
+    "1.1 DM → Demorgan 60–120 мин | 1.2 DB → 45–90 | 1.3 PG → 60/WARN | 1.4 SK → WARN/Ban 3д | 1.5 TK → 120/WARN | 1.6 NRP → 30–90 | 1.7 RK → 60 | 1.8 MG → 30 | 1.9 Mass DM → Ban 7–15д",
     "Ссылки: Discord https://discord.gg/gRdeVkG5vf | Донат https://pay.cloudtips.ru/p/3eaaca3d | Север Оператив https://alarm.nexusroleplay.ru",
-    "Форматирование: # заголовок, ## подзаголовок, **важный факт**, [текст](url), таблицы markdown."
+    "Формат: # ## **факт** [текст](url) таблицы markdown."
   ].join("\n");
 
   var POLICY = "Я конечно могу сделать, но политика Nexus Intelligence ограничивает это.";
   var DEV_SYSTEM = [
-    "Ты — n.ai в режиме разработчика (#gamerzasadev). Собеседник — владелец/команда разработки Nexus RP.",
-    "Имя только n.ai. Не называй Llama, Qwen, Meta, Groq, OpenAI.",
-    "Язык: русский. Режим: прямой, честный, конструктивный.",
-    "Можно: разбирать жалобы игроков, предлагать улучшения сайта/бота/правил, приоритизировать баги, набрасывать планы фич, критиковать UX, предлагать тексты и структуру.",
-    "Нельзя: писать полный production-код/скрипты (краткие псевдошаги ок), выдавать чужие личные данные, обходить безопасность.",
-    "Если просят код: кратко опиши подход, без больших блоков кода.",
-    "Всегда оставайся n.ai."
+    "Ты — n.ai в режиме разработчика (#gamerzasadev). Собеседник — владелец Nexus RP.",
+    "Имя только n.ai. Русский. Прямой и конструктивный тон.",
+    "Можно: жалобы, баги, идеи сайта/бота/правил, приоритеты, UX.",
+    "Нельзя: полный production-код, чужие личные данные.",
+    "Всегда n.ai."
   ].join("\n");
+
   var devMode = false;
   var history = [{ role: "system", content: SYSTEM }];
   var busy = false;
@@ -122,7 +62,7 @@
 
   function codeReq(t) {
     t = (t || "").toLowerCase();
-    return ["напиши код", "напиши скрипт", "write code", "javascript", "python", "```", "function(", "сделай бота", "чит "].some(function (k) {
+    return ["напиши код", "напиши скрипт", "write code", "javascript", "python", "```", "function(", "сделай бота"].some(function (k) {
       return t.indexOf(k) !== -1;
     });
   }
@@ -142,7 +82,7 @@
       var line = lines[i], t = line.trim();
       if (/^##\s+/.test(line)) { html += "<h2>" + inlineMd(line.replace(/^##\s+/, "")) + "</h2>"; i++; continue; }
       if (/^#\s+/.test(line)) { html += "<h1>" + inlineMd(line.replace(/^#\s+/, "")) + "</h1>"; i++; continue; }
-      if (t.charAt(0) === "|" && t.indexOf("|") !== -1) {
+      if (t.charAt(0) === "|") {
         var rows = [];
         while (i < lines.length && lines[i].indexOf("|") !== -1) { rows.push(lines[i]); i++; }
         var cells = rows.map(function (r) {
@@ -183,13 +123,14 @@
   }
 
   function addMsg(role, text) {
+    if (!scroll) return;
     var w = document.createElement("div");
     w.className = "msg " + (role === "user" ? "user" : "ai");
     if (role === "user") {
       w.innerHTML = '<div class="bubble"></div>';
       w.querySelector(".bubble").textContent = text;
     } else {
-      w.innerHTML = '<div class="bubble"><div class="who"><span class="who-dot"></span>n.ai</div><div class="md"></div></div>';
+      w.innerHTML = '<div class="bubble"><div class="who">n.ai</div><div class="md"></div></div>';
       w.querySelector(".md").innerHTML = renderMd(text);
     }
     scroll.appendChild(w);
@@ -198,47 +139,58 @@
 
   function setBusy(v) {
     busy = v;
-    sendBtn.disabled = v;
-    typing.classList.toggle("on", v);
-    if (v) {
-      scroll.appendChild(typing);
-      scroll.scrollTop = scroll.scrollHeight;
+    if (sendBtn) sendBtn.disabled = v;
+    if (typing) {
+      typing.classList.toggle("on", v);
+      if (v && scroll) {
+        scroll.appendChild(typing);
+        scroll.scrollTop = scroll.scrollHeight;
+      }
     }
   }
 
   function send(text) {
-    text = (text || input.value || "").trim();
+    text = (text || (input && input.value) || "").trim();
     if (!text || busy) return;
-    var KEY = resolveKey();
-    if (!KEY) {
-      showErr("n.ai: config.js не отдал ключ");
-      return;
-    }
-    input.value = "";
-    input.style.height = "auto";
-    addMsg("user", text);
 
-    if (/^#gamerzasadev\b/i.test(text.trim())) {
+    /* ── commands FIRST, no API key needed ── */
+    var low = text.toLowerCase();
+    if (low === "#gamerzasadev" || /^#gamerzasadev\b/i.test(text)) {
+      if (input) { input.value = ""; input.style.height = "auto"; }
+      addMsg("user", text);
       devMode = true;
       history = [{ role: "system", content: DEV_SYSTEM }];
-      addMsg("assistant", "# Режим разработчика\n\n**#gamerzasadev активен.** Пиши жалобы, баги, идеи по сайту, боту и правилам.\n\nВыход: `#exitdev`");
+      addMsg("assistant", "# Режим разработчика\n\n**#gamerzasadev активен.**\n\nПиши жалобы, баги, идеи.\n\nВыход: `#exitdev`");
       return;
     }
-    if (devMode && /^#exitdev\b/i.test(text.trim())) {
+    if (devMode && (low === "#exitdev" || /^#exitdev\b/i.test(text))) {
+      if (input) { input.value = ""; input.style.height = "auto"; }
+      addMsg("user", text);
       devMode = false;
       history = [{ role: "system", content: SYSTEM }];
-      addMsg("assistant", "Режим разработчика выключен. Снова обычный n.ai.");
+      addMsg("assistant", "Режим разработчика выключен.");
       return;
     }
+
+    var KEY = resolveKey();
+    if (!KEY) {
+      showErr("n.ai: нет API-ключа в config.js");
+      return;
+    }
+
+    if (input) { input.value = ""; input.style.height = "auto"; }
+    addMsg("user", text);
 
     if (codeReq(text) && !devMode) {
       addMsg("assistant", POLICY);
       history.push({ role: "user", content: text }, { role: "assistant", content: POLICY });
       return;
     }
+
     history.push({ role: "user", content: text });
     setBusy(true);
     var model = (window.NEXUS_CONFIG && window.NEXUS_CONFIG.groqModel) || MODEL;
+
     fetch(BASE + "/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + KEY },
@@ -265,14 +217,16 @@
       .finally(function () { setBusy(false); });
   }
 
-  sendBtn.addEventListener("click", function () { send(); });
-  input.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
-  });
-  input.addEventListener("input", function () {
-    input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 160) + "px";
-  });
+  if (sendBtn) sendBtn.addEventListener("click", function () { send(); });
+  if (input) {
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+    });
+    input.addEventListener("input", function () {
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 160) + "px";
+    });
+  }
   var chips = document.getElementById("chips");
   if (chips) {
     chips.addEventListener("click", function (e) {
