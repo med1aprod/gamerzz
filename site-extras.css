@@ -28,3 +28,8 @@
   width: 32px !important; height: 32px !important; object-fit: contain !important;
   filter: drop-shadow(0 0 8px rgba(232,200,122,0.55)) brightness(1.1) !important;
 }
+
+/* safety: no accidental black strip under sticky header */
+header.top {
+  background-clip: padding-box;
+}

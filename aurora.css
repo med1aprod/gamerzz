@@ -1,3 +1,8 @@
+html, body {
+  background: #05040a !important;
+  min-height: 100%;
+}
+
 #aurora-canvas,
 #stars-canvas,
 #trail-canvas {
@@ -11,7 +16,7 @@
 #stars-canvas { z-index: -2; }
 #trail-canvas { z-index: 9990; }
 
-/* scroll darkening veil — stronger lower on the page */
+/* scroll darkening — almost solid at bottom for readability */
 #scroll-veil {
   position: fixed;
   inset: 0;
@@ -19,13 +24,14 @@
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(5, 4, 10, 0.05) 0%,
-    rgba(5, 4, 10, 0.25) 35%,
-    rgba(5, 4, 10, 0.55) 70%,
-    rgba(5, 4, 10, 0.82) 100%
+    rgba(5, 4, 10, 0.02) 0%,
+    rgba(5, 4, 10, 0.2) 28%,
+    rgba(5, 4, 10, 0.55) 58%,
+    rgba(5, 4, 10, 0.88) 82%,
+    rgba(5, 4, 10, 0.96) 100%
   );
-  opacity: 0.2;
-  transition: opacity 0.25s ease;
+  opacity: 0.18;
+  transition: opacity 0.2s ease;
 }
 
 #custom-cursor {
@@ -54,17 +60,31 @@ body.custom-cursor-on * {
   cursor: none !important;
 }
 
+/* kill old backgrounds that caused black bars / double layers */
 .bg-3d {
+  display: none !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
-body::before {
-  opacity: 0.02 !important;
+body::before,
+body::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* header hide on scroll down */
+header.top {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  will-change: transform;
+}
+header.top.is-hidden {
+  transform: translateY(calc(-100% - 20px));
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   #aurora-canvas,
-  #stars-canvas {
-    opacity: 0.55;
-  }
+  #stars-canvas { opacity: 0.5; }
+  header.top { transition: none; }
 }
