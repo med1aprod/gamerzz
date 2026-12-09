@@ -165,3 +165,35 @@
   else init();
   window.NEXUS = { fetchPublic: fetchPublic };
 })();
+
+/* Rules tabs — capture phase so they always work */
+(function () {
+  function activate(tab) {
+    if (!tab) return;
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+    tab.classList.add('active');
+    var id = tab.getAttribute('data-tab');
+    var panel = document.getElementById('panel-' + id);
+    if (panel) panel.classList.add('active');
+    var indicator = document.getElementById('tabsIndicator');
+    var tabs = document.querySelector('.tabs');
+    if (indicator && tabs) {
+      var tr = tabs.getBoundingClientRect(), er = tab.getBoundingClientRect();
+      indicator.style.width = er.width + 'px';
+      indicator.style.left = (er.left - tr.left) + 'px';
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest && e.target.closest('.tab');
+    if (!tab || !tab.closest('.tabs')) return;
+    e.preventDefault();
+    activate(tab);
+  }, true);
+  function boot() {
+    var first = document.querySelector('.tab.active') || document.querySelector('.tab');
+    if (first) setTimeout(function () { activate(first); }, 30);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
