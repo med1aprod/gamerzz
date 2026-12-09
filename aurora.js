@@ -16,12 +16,11 @@
     return;
   }
 
+  /* Premium mesh aurora — liquid light, cinematic */
   var canvas, ctx, W = 0, H = 0, dpr = 1;
   var t0 = 0, last = 0;
-  var FPS = isTouch ? 24 : 32;
+  var FPS = isTouch ? 22 : 30;
   var FRAME = 1000 / FPS;
-  var orbs = [];
-  var blob = { cx: 0.5, cy: 0.42, r: 0.28 };
 
   function ensure() {
     if (canvas || !document.body) return;
@@ -42,112 +41,115 @@
     if (!canvas) return;
     W = window.innerWidth;
     H = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.6);
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    orbs = [
-      { x: 0.22, y: 0.28, r: 0.22, c: [70, 60, 180], a: 0.18, sp: 0.12, ph: 0 },
-      { x: 0.78, y: 0.35, r: 0.2, c: [255, 160, 50], a: 0.14, sp: 0.1, ph: 1.2 },
-      { x: 0.55, y: 0.72, r: 0.24, c: [90, 50, 200], a: 0.12, sp: 0.09, ph: 2.4 },
-      { x: 0.35, y: 0.6, r: 0.16, c: [255, 120, 60], a: 0.1, sp: 0.14, ph: 0.7 },
-      { x: 0.7, y: 0.2, r: 0.14, c: [120, 100, 255], a: 0.11, sp: 0.11, ph: 3.1 }
-    ];
   }
 
-  function morphRadius(t, base) {
-    return base * (1 + 0.08 * Math.sin(t * 0.35) + 0.05 * Math.sin(t * 0.61 + 1.3));
+  function orb(x, y, r, rgb, a) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')');
+    g.addColorStop(0.4, 'rgba(' + rgb + ',' + (a * 0.35) + ')');
+    g.addColorStop(1, 'rgba(' + rgb + ',0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   function draw(now) {
     if (!ctx) return;
     var t = (now - t0) * 0.001;
-    ctx.fillStyle = '#06050c';
+
+    // deep base
+    ctx.fillStyle = '#06050e';
     ctx.fillRect(0, 0, W, H);
 
-    for (var i = 0; i < 4; i++) {
-      var yy = H * (0.15 + i * 0.2) + Math.sin(t * 0.2 + i) * 18;
-      var g = ctx.createLinearGradient(0, yy - 40, 0, yy + 40);
-      g.addColorStop(0, 'rgba(20,18,35,0)');
-      g.addColorStop(0.5, 'rgba(40,35,70,' + (0.06 + i * 0.01) + ')');
-      g.addColorStop(1, 'rgba(20,18,35,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, yy - 50, W, 100);
-    }
+    // slow mesh blobs
+    var s = Math.min(W, H);
 
-    for (var o = 0; o < orbs.length; o++) {
-      var orb = orbs[o];
-      var ox = W * (orb.x + 0.04 * Math.sin(t * orb.sp + orb.ph));
-      var oy = H * (orb.y + 0.035 * Math.cos(t * orb.sp * 0.9 + orb.ph));
-      var rr = Math.min(W, H) * orb.r;
-      var grd = ctx.createRadialGradient(ox, oy, 0, ox, oy, rr);
-      var col = orb.c;
-      grd.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + orb.a + ')');
-      grd.addColorStop(0.45, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (orb.a * 0.35) + ')');
-      grd.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
-      ctx.fillStyle = grd;
-      ctx.fillRect(ox - rr, oy - rr, rr * 2, rr * 2);
-    }
+    // amber top-left
+    orb(
+      W * (0.2 + 0.06 * Math.sin(t * 0.17)),
+      H * (0.22 + 0.05 * Math.cos(t * 0.14)),
+      s * 0.55,
+      '255,170,55',
+      0.16
+    );
 
-    var bcx = W * (blob.cx + 0.02 * Math.sin(t * 0.18));
-    var bcy = H * (blob.cy + 0.015 * Math.cos(t * 0.22));
-    var br = Math.min(W, H) * morphRadius(t, blob.r);
+    // indigo center-right
+    orb(
+      W * (0.72 + 0.05 * Math.cos(t * 0.13)),
+      H * (0.4 + 0.06 * Math.sin(t * 0.11)),
+      s * 0.6,
+      '100,80,255',
+      0.15
+    );
 
-    var glow = ctx.createRadialGradient(bcx, bcy, br * 0.2, bcx, bcy, br * 1.35);
-    glow.addColorStop(0, 'rgba(90,80,140,0.12)');
-    glow.addColorStop(0.5, 'rgba(40,30,70,0.06)');
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = glow;
+    // cyan bottom
+    orb(
+      W * (0.45 + 0.07 * Math.sin(t * 0.1)),
+      H * (0.78 + 0.04 * Math.cos(t * 0.16)),
+      s * 0.5,
+      '40,210,200',
+      0.12
+    );
+
+    // violet mid
+    orb(
+      W * (0.55 + 0.04 * Math.cos(t * 0.19)),
+      H * (0.3 + 0.05 * Math.sin(t * 0.12)),
+      s * 0.4,
+      '160,100,255',
+      0.1
+    );
+
+    // rose accent
+    orb(
+      W * (0.15 + 0.03 * Math.sin(t * 0.21)),
+      H * (0.65 + 0.04 * Math.cos(t * 0.15)),
+      s * 0.35,
+      '255,90,140',
+      0.08
+    );
+
+    // central dark chrome core
+    var cx = W * 0.5 + Math.sin(t * 0.12) * W * 0.03;
+    var cy = H * 0.42 + Math.cos(t * 0.1) * H * 0.02;
+    var cr = s * (0.22 + 0.03 * Math.sin(t * 0.3));
+    var core = ctx.createRadialGradient(cx - cr * 0.2, cy - cr * 0.25, 0, cx, cy, cr);
+    core.addColorStop(0, 'rgba(80,70,110,0.35)');
+    core.addColorStop(0.45, 'rgba(25,20,45,0.25)');
+    core.addColorStop(1, 'rgba(8,6,16,0)');
+    ctx.fillStyle = core;
     ctx.beginPath();
-    ctx.arc(bcx, bcy, br * 1.35, 0, Math.PI * 2);
+    ctx.arc(cx, cy, cr, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.save();
-    ctx.translate(bcx, bcy);
-    ctx.rotate(t * 0.05);
-    for (var k = 0; k < 5; k++) {
-      var ang = (k / 5) * Math.PI * 2 + t * 0.15;
-      var rx = br * (0.55 + 0.2 * Math.sin(t * 0.4 + k));
-      var ry = br * (0.45 + 0.18 * Math.cos(t * 0.35 + k * 0.8));
-      var eg = ctx.createRadialGradient(
-        Math.cos(ang) * br * 0.15, Math.sin(ang) * br * 0.1, 0,
-        0, 0, Math.max(rx, ry)
-      );
-      eg.addColorStop(0, 'rgba(55,50,75,0.55)');
-      eg.addColorStop(0.4, 'rgba(25,22,40,0.4)');
-      eg.addColorStop(1, 'rgba(10,8,18,0)');
-      ctx.fillStyle = eg;
-      ctx.beginPath();
-      ctx.ellipse(
-        Math.cos(ang) * br * 0.12,
-        Math.sin(ang) * br * 0.1,
-        rx, ry, ang * 0.3, 0, Math.PI * 2
-      );
-      ctx.fill();
-    }
-    var hi = ctx.createRadialGradient(-br * 0.25, -br * 0.3, 0, 0, 0, br * 0.7);
-    hi.addColorStop(0, 'rgba(200,190,255,0.14)');
-    hi.addColorStop(0.35, 'rgba(140,130,180,0.05)');
+    // specular highlight on core
+    var hi = ctx.createRadialGradient(cx - cr * 0.3, cy - cr * 0.35, 0, cx, cy, cr * 0.7);
+    hi.addColorStop(0, 'rgba(220,210,255,0.12)');
     hi.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = hi;
     ctx.beginPath();
-    ctx.arc(0, 0, br * 0.75, 0, Math.PI * 2);
+    ctx.arc(cx, cy, cr * 0.7, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
 
-    for (var p = 0; p < 40; p++) {
-      var px = (Math.sin(p * 12.9898 + t * 0.08) * 0.5 + 0.5) * W;
-      var py = (Math.cos(p * 78.233 + t * 0.06) * 0.5 + 0.5) * H;
-      var pr = 1 + (p % 3) * 0.6;
-      var pa = 0.08 + 0.12 * (0.5 + 0.5 * Math.sin(t * 0.5 + p));
-      var isAmber = p % 3 === 0;
+    // fine dust particles
+    var n = isTouch ? 28 : 48;
+    for (var i = 0; i < n; i++) {
+      var px = (Math.sin(i * 17.13 + t * 0.07) * 0.5 + 0.5) * W;
+      var py = (Math.cos(i * 43.77 + t * 0.05) * 0.5 + 0.5) * H;
+      var a = 0.06 + 0.1 * (0.5 + 0.5 * Math.sin(t * 0.4 + i));
+      var amber = i % 3 === 0;
       ctx.beginPath();
-      ctx.arc(px, py, pr, 0, Math.PI * 2);
-      ctx.fillStyle = isAmber
-        ? 'rgba(255,170,70,' + pa + ')'
-        : 'rgba(140,120,255,' + pa + ')';
+      ctx.arc(px, py, 1.2 + (i % 3) * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = amber
+        ? 'rgba(255,190,90,' + a + ')'
+        : 'rgba(150,130,255,' + a + ')';
       ctx.fill();
     }
   }
