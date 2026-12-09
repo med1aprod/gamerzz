@@ -22,7 +22,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.55}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1140px,calc(100% - 32px));margin:0 auto}
-.glass{background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.045));backdrop-filter:blur(56px) saturate(210%) brightness(1.12);-webkit-backdrop-filter:blur(56px) saturate(210%) brightness(1.12);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.32)}
+.glass{background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.045));backdrop-filter:blur(56px) saturate(210%);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.32)}
 .top{position:sticky;top:12px;z-index:100;margin:12px auto 0;width:min(1140px,calc(100% - 24px));padding:8px 12px 8px 16px;border-radius:18px}
 .nav{display:flex;align-items:center;gap:10px;position:relative}
 .brand{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.03em;font-size:14px}
@@ -41,13 +41,11 @@ a{color:inherit;text-decoration:none}
 .footer{padding:24px 0 36px;border-top:1px solid rgba(255,255,255,.05)}
 .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
 .footer-row span:last-child{color:var(--gold)}
-
 .role-section{margin-bottom:40px}
 .role-section-title{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.role-section-title h2{font-family:Unbounded,sans-serif;font-size:1.05rem;font-weight:700}
-.role-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;box-shadow:0 0 10px currentColor}
+.role-section-title h2{font-family:Unbounded,sans-serif;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.role-section-title img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,.2))}
 .role-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent)}
-
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .member{padding:24px 18px;border-radius:18px;text-align:center;transition:.3s;cursor:pointer;position:relative;overflow:hidden}
 .member:hover{transform:translateY(-4px);border-color:rgba(232,200,122,.35)}
@@ -55,10 +53,10 @@ a{color:inherit;text-decoration:none}
 .avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(5,4,10,.6);background:#1a1528}
 .member h3{font-family:Unbounded,sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:8px}
 .roles{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:8px}
-.role-badge{font-size:10px;font-weight:700;padding:4px 9px;border-radius:8px;letter-spacing:.02em;border:1px solid transparent}
+.role-badge{font-size:10px;font-weight:700;padding:4px 9px;border-radius:8px;letter-spacing:.02em;border:1px solid transparent;display:inline-flex;align-items:center;gap:5px}
+.role-badge img{width:14px;height:14px;object-fit:contain}
 .member p{color:var(--muted);font-size:.85rem;line-height:1.4}
 .team-empty{text-align:center;padding:40px;border-radius:18px;color:var(--muted)}
-
 .modal-bg{position:fixed;inset:0;z-index:200;background:rgba(2,2,10,.75);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
 .modal-bg.open{opacity:1;visibility:visible}
 .modal{width:min(440px,100%);padding:28px 24px;border-radius:22px;text-align:center;max-height:90vh;overflow-y:auto}
@@ -68,8 +66,8 @@ a{color:inherit;text-decoration:none}
 .modal .bio{color:#c8bfd8;font-size:14px;line-height:1.55;margin:12px 0 8px;text-align:left}
 .modal .role-list{text-align:left;margin:12px 0}
 .modal .role-list li{list-style:none;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:6px;font-size:13px;display:flex;align-items:center;gap:8px}
+.modal .role-list img{width:18px;height:18px;object-fit:contain}
 .modal .close{margin-top:16px;padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:600 13px Manrope,sans-serif;cursor:pointer}
-
 @media(max-width:900px){
   .menu{display:flex}
   .links{display:none;position:fixed;top:72px;left:12px;right:12px;flex-direction:column;gap:6px;padding:14px;border-radius:18px;z-index:999;background:rgba(6,5,14,.97)!important}
@@ -125,36 +123,58 @@ a{color:inherit;text-decoration:none}
     });
   }
 
+  /* hierarchy order */
   var ROLE_ORDER = [
     'Владелец',
-    'Учредительный совет',
     'Операционный директор',
-    'PR менеджер',
-    'Команда разработки'
+    'WEB Developer',
+    'Учредительный совет',
+    'Команда разработки',
+    'PR менеджер'
   ];
 
+  var ROLE_ID_MAP = {
+    '1505647979154112737': 'Владелец',
+    '1507118964504002771': 'Операционный директор',
+    '1580244512041869332': 'WEB Developer',
+    '1519412454269124761': 'Учредительный совет',
+    '1506012367803384021': 'Команда разработки',
+    '1519715767984062467': 'PR менеджер'
+  };
+
+  var ROLE_ICON = {
+    'Владелец': 'role-icons/role-owner.png',
+    'Операционный директор': 'role-icons/role-coo.png',
+    'WEB Developer': 'role-icons/role-dev.png',
+    'Учредительный совет': 'role-icons/role-board.png',
+    'Команда разработки': 'role-icons/role-dev.png',
+    'PR менеджер': 'role-icons/role-pr.png'
+  };
+
   var ROLE_STYLE = {
-    'Владелец': { color: '#f5d98a', bg: 'rgba(245,217,138,0.14)', border: 'rgba(245,217,138,0.35)', icon: '◆' },
-    'Учредительный совет': { color: '#c4b5fd', bg: 'rgba(196,181,253,0.14)', border: 'rgba(196,181,253,0.35)', icon: '◇' },
-    'Операционный директор': { color: '#6ee7ff', bg: 'rgba(110,231,255,0.14)', border: 'rgba(110,231,255,0.35)', icon: '●' },
-    'PR менеджер': { color: '#fb7185', bg: 'rgba(251,113,133,0.14)', border: 'rgba(251,113,133,0.35)', icon: '✦' },
-    'Команда разработки': { color: '#4ade80', bg: 'rgba(74,222,128,0.14)', border: 'rgba(74,222,128,0.35)', icon: '⌘' }
+    'Владелец': { color: '#f5d98a', bg: 'rgba(245,217,138,0.14)', border: 'rgba(245,217,138,0.35)' },
+    'Операционный директор': { color: '#5eead4', bg: 'rgba(94,234,212,0.14)', border: 'rgba(94,234,212,0.35)' },
+    'WEB Developer': { color: '#c4b5fd', bg: 'rgba(196,181,253,0.14)', border: 'rgba(196,181,253,0.35)' },
+    'Учредительный совет': { color: '#93c5fd', bg: 'rgba(147,197,253,0.14)', border: 'rgba(147,197,253,0.35)' },
+    'Команда разработки': { color: '#a78bfa', bg: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.35)' },
+    'PR менеджер': { color: '#fb7185', bg: 'rgba(251,113,133,0.14)', border: 'rgba(251,113,133,0.35)' }
   };
 
   var ROLE_DESC = {
     'Владелец': 'Основатель проекта. Стратегия, развитие и финальные решения.',
-    'Учредительный совет': 'Стратегическое управление и ключевые решения по проекту.',
-    'Операционный директор': 'Операционное управление, координация команд и процессов.',
-    'PR менеджер': 'Публичный образ, контент, коммуникации и медиа.',
-    'Команда разработки': 'Сайт, бот, инфраструктура и техническая часть проекта.'
+    'Операционный директор': 'Операционное управление, координация команд, WEB.',
+    'WEB Developer': 'Разработка и поддержка сайта и веб-сервисов.',
+    'Учредительный совет': 'Стратегическое управление и ключевые решения.',
+    'Команда разработки': 'Сайт, бот, инфраструктура и техническая часть.',
+    'PR менеджер': 'Публичный образ, контент, коммуникации и медиа.'
   };
 
   var FALLBACK = {
     members: [
       { display_name: 'probablywornet', username: 'probablywornet', avatar: 'https://cdn.discordapp.com/avatars/1006866784202276874/2cae9d250efa6f7aaa60b1b4906f7a94.png?size=256', roles: ['Владелец', 'Учредительный совет', 'Команда разработки'], priority: 1 },
-      { display_name: 'coldcash', username: 'coldcsh', avatar: 'https://cdn.discordapp.com/embed/avatars/5.png?size=256', roles: ['Учредительный совет', 'Команда разработки'], priority: 2 },
-      { display_name: 'moxitopc', username: 'moxitopc', avatar: 'https://cdn.discordapp.com/avatars/964878692402729011/31603bf500e41c4cc0f3b8c3b2cf0f78.png?size=256', roles: ['Учредительный совет', 'Команда разработки'], priority: 2 },
-      { display_name: 'PR/HR ✦ Media', username: 'med1aprod', avatar: 'https://cdn.discordapp.com/avatars/784821076316258354/070001cc8025ac6aad97c4b779032726.png?size=256', roles: ['Операционный директор', 'Команда разработки', 'PR менеджер'], priority: 3 }
+      { display_name: 'PR/HR ✦ Media', username: 'med1aprod', avatar: 'https://cdn.discordapp.com/avatars/784821076316258354/070001cc8025ac6aad97c4b779032726.png?size=256', roles: ['Операционный директор', 'WEB Developer', 'Команда разработки', 'PR менеджер'], priority: 2 },
+      { display_name: 'coldcash', username: 'coldcsh', avatar: 'https://cdn.discordapp.com/embed/avatars/5.png?size=256', roles: ['Учредительный совет', 'Команда разработки'], priority: 3 },
+      { display_name: 'moxitopc', username: 'moxitopc', avatar: 'https://cdn.discordapp.com/avatars/964878692402729011/31603bf500e41c4cc0f3b8c3b2cf0f78.png?size=256', roles: ['Учредительный совет', 'Команда разработки'], priority: 3 }
     ]
   };
 
@@ -165,13 +185,20 @@ a{color:inherit;text-decoration:none}
   }
 
   function styleOf(role) {
-    return ROLE_STYLE[role] || { color: '#c8c0d8', bg: 'rgba(255,255,255,0.08)', border: 'rgba(255,255,255,0.14)', icon: '•' };
+    return ROLE_STYLE[role] || { color: '#c8c0d8', bg: 'rgba(255,255,255,0.08)', border: 'rgba(255,255,255,0.14)' };
+  }
+
+  function iconHtml(role, size) {
+    var src = ROLE_ICON[role];
+    if (!src) return '';
+    var w = size || 14;
+    return '<img src="' + src + '" alt="" width="' + w + '" height="' + w + '" style="width:' + w + 'px;height:' + w + 'px;object-fit:contain" onerror="this.style.display=\'none\'">';
   }
 
   function badge(role) {
     var s = styleOf(role);
     return '<span class="role-badge" style="color:' + s.color + ';background:' + s.bg + ';border-color:' + s.border + '">' +
-      s.icon + ' ' + esc(role) + '</span>';
+      iconHtml(role, 14) + ' ' + esc(role) + '</span>';
   }
 
   function primaryRole(m) {
@@ -182,8 +209,7 @@ a{color:inherit;text-decoration:none}
   }
 
   function describe(m) {
-    var pr = primaryRole(m);
-    return ROLE_DESC[pr] || 'Участник команды Nexus RP.';
+    return ROLE_DESC[primaryRole(m)] || 'Участник команды Nexus RP.';
   }
 
   var root = document.getElementById('teamRoot');
@@ -202,7 +228,7 @@ a{color:inherit;text-decoration:none}
       '<ul class="role-list">' +
       (m.roles || []).map(function (r) {
         var st = styleOf(r);
-        return '<li><span style="color:' + st.color + '">' + st.icon + '</span> <b style="color:' + st.color + '">' + esc(r) + '</b> — ' + esc(ROLE_DESC[r] || '') + '</li>';
+        return '<li>' + iconHtml(r, 18) + ' <b style="color:' + st.color + '">' + esc(r) + '</b> — ' + esc(ROLE_DESC[r] || '') + '</li>';
       }).join('') +
       '</ul>' +
       '<button type="button" class="close" id="closeProfile">Закрыть</button>';
@@ -218,7 +244,6 @@ a{color:inherit;text-decoration:none}
       return;
     }
 
-    /* group by primary role following ROLE_ORDER */
     var groups = {};
     ROLE_ORDER.forEach(function (r) { groups[r] = []; });
     var other = [];
@@ -236,13 +261,12 @@ a{color:inherit;text-decoration:none}
       var s = styleOf(role);
       html += '<section class="role-section">';
       html += '<div class="role-section-title">';
-      html += '<span class="role-dot" style="color:' + s.color + ';background:' + s.color + '"></span>';
-      html += '<h2 style="color:' + s.color + '">' + s.icon + ' ' + esc(role) + '</h2>';
+      html += '<h2 style="color:' + s.color + '">' + iconHtml(role, 28) + esc(role) + '</h2>';
       html += '<div class="role-line"></div>';
       html += '</div>';
       html += '<div class="team-grid">';
       list.forEach(function (m) {
-        html += '<article class="member glass tilt-card" data-id="' + esc(m.id || m.username) + '">';
+        html += '<article class="member glass tilt-card">';
         html += '<div class="avatar-wrap" style="background:linear-gradient(145deg,' + s.color + '99,' + s.border + ')"><img class="avatar-img" src="' + esc(m.avatar) + '" alt="" loading="lazy"></div>';
         html += '<h3>' + esc(m.display_name || m.username) + '</h3>';
         html += '<div class="roles">' + (m.roles || []).map(badge).join('') + '</div>';
@@ -262,10 +286,10 @@ a{color:inherit;text-decoration:none}
 
     root.innerHTML = html;
 
+    var all = [];
+    ROLE_ORDER.forEach(function (r) { all = all.concat(groups[r] || []); });
+    all = all.concat(other);
     root.querySelectorAll('.member').forEach(function (el, idx) {
-      var all = [];
-      ROLE_ORDER.forEach(function (r) { all = all.concat(groups[r] || []); });
-      all = all.concat(other);
       var m = all[idx];
       if (!m) return;
       el.addEventListener('click', function () { openProfile(m); });
