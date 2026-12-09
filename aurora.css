@@ -6,16 +6,20 @@ html, body {
 #aurora-canvas,
 #stars-canvas,
 #trail-canvas {
-  position: fixed;
-  inset: 0;
+  position: fixed !important;
+  inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  pointer-events: none;
-  display: block;
+  pointer-events: none !important;
+  border: 0 !important;
+  outline: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
 }
-#aurora-canvas { z-index: -3; }
-#stars-canvas { z-index: -2; }
-#trail-canvas { z-index: 9990; }
+#aurora-canvas { z-index: -3 !important; }
+#stars-canvas { z-index: -2 !important; }
+#trail-canvas { z-index: 9990 !important; }
 
 #scroll-veil {
   position: fixed;
@@ -24,20 +28,14 @@ html, body {
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    transparent 0%,
-    rgba(5, 4, 10, 0.15) 35%,
-    rgba(5, 4, 10, 0.55) 65%,
-    rgba(5, 4, 10, 0.92) 100%
+    rgba(5, 4, 10, 0) 0%,
+    rgba(5, 4, 10, 0.12) 25%,
+    rgba(5, 4, 10, 0.45) 55%,
+    rgba(5, 4, 10, 0.82) 80%,
+    rgba(5, 4, 10, 0.95) 100%
   );
-  opacity: 0.2;
-  transition: opacity 0.2s ease;
-}
-
-/* n.ai: no site LED canvas interference */
-body.page-nai #aurora-canvas,
-body.page-nai #stars-canvas,
-body.page-nai #scroll-veil {
-  display: none !important;
+  opacity: 0.08;
+  transition: opacity 0.18s ease;
 }
 
 #custom-cursor {
@@ -59,86 +57,115 @@ body.page-nai #scroll-veil {
 body.custom-cursor-on,
 body.custom-cursor-on * { cursor: none !important; }
 
-.bg-3d { display: none !important; }
+.bg-3d {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 body::before,
-body::after { content: none !important; display: none !important; }
-
-/* Header: full at top → slim full-width bar when scrolled */
-header.top {
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.28s ease,
-    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.35s ease;
-  will-change: transform, padding, width;
+body::after {
+  content: none !important;
+  display: none !important;
 }
 
-/* slim bar STUCK TO TOP, almost full width — not a floating center pill */
-header.top.is-compact {
-  top: 8px !important;
-  width: min(1100px, calc(100% - 24px)) !important;
+/* ── Header: full at top → thinner full-width bar when scrolled ── */
+header.top {
+  position: sticky !important;
+  top: 12px !important;
+  z-index: 100 !important;
+  width: min(1140px, calc(100% - 24px)) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding: 5px 10px 5px 12px !important;
-  border-radius: 14px !important;
-  background: rgba(12, 10, 22, 0.82) !important;
-  border: 1px solid rgba(255,255,255,0.14) !important;
-  box-shadow: 0 10px 36px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1) !important;
-  backdrop-filter: blur(30px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  transition:
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease,
+    top 0.35s ease;
 }
-header.top.is-compact .brand { font-size: 12px; }
-header.top.is-compact .brand img { width: 26px !important; height: 26px !important; }
-header.top.is-compact .links a { padding: 6px 10px; font-size: 12px; }
-header.top.is-compact .menu { width: 36px; height: 36px; }
 
-/* only hide further down */
+header.top.is-compact {
+  top: 8px !important;
+  padding: 5px 12px 5px 14px !important;
+  border-radius: 14px !important;
+  background: rgba(12, 10, 22, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+}
+header.top.is-compact .brand { font-size: 13px; }
+header.top.is-compact .brand img { width: 26px !important; height: 26px !important; }
+header.top.is-compact .links a { padding: 6px 10px; font-size: 12.5px; }
+
+/* do NOT hide header completely — only compact */
 header.top.is-hidden {
-  transform: translateY(calc(-100% - 16px));
-  opacity: 0;
-  pointer-events: none;
+  /* disabled: user wants bar always visible when scrolled */
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
 }
 
 .glass {
-  background: linear-gradient(165deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.04) 100%) !important;
-  backdrop-filter: blur(52px) saturate(200%) brightness(1.1) !important;
-  -webkit-backdrop-filter: blur(52px) saturate(200%) brightness(1.1) !important;
-  border: 1px solid rgba(255,255,255,0.18) !important;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  ) !important;
+  backdrop-filter: blur(56px) saturate(210%) brightness(1.12) !important;
+  -webkit-backdrop-filter: blur(56px) saturate(210%) brightness(1.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
-/* n.ai panel rainbow border */
+/* n.ai: keep own soft bg, rainbow only on chat panel */
+body.page-nai #aurora-canvas,
+body.page-nai #stars-canvas,
+body.page-nai #scroll-veil {
+  display: none !important;
+}
+
 body.page-nai .panel {
   position: relative;
 }
 body.page-nai .panel::after {
-  content: "";
+  content: '';
   position: absolute;
-  inset: -1px;
+  inset: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: linear-gradient(
-    120deg,
-    #6ee7ff, #b4a0ff, #ff7ab8, #f5d98a, #6ee7ff, #7cffb2, #6ee7ff
-  );
-  background-size: 300% 300%;
-  animation: naiBorder 8s linear infinite;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
   pointer-events: none;
   z-index: 6;
-  opacity: 0.85;
+  background: linear-gradient(
+    120deg,
+    #37FFD0,
+    #6ee7ff,
+    #b4a0ff,
+    #f5d98a,
+    #ff6b9d,
+    #37FFD0
+  );
+  background-size: 300% 300%;
+  animation: naiBorder 6s linear infinite;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 @keyframes naiBorder {
   0% { background-position: 0% 50%; }
-  100% { background-position: 300% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
