@@ -52,7 +52,40 @@
     var t = (now - t0) * 0.001;
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
-    ctx.fillStyle = '#06050c'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#05040b'; ctx.fillRect(0, 0, W, H);
+    // Atmospheric gradient and restrained technical grid.
+    var atmosphere = ctx.createLinearGradient(0, 0, W, H);
+    atmosphere.addColorStop(0, 'rgba(94,82,210,0.075)');
+    atmosphere.addColorStop(0.48, 'rgba(4,12,26,0)');
+    atmosphere.addColorStop(1, 'rgba(34,180,168,0.055)');
+    ctx.fillStyle = atmosphere; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.globalAlpha = 0.13;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(180,205,255,0.13)';
+    var gridStep = isTouch ? 92 : 76;
+    for (var gx = (t * 2 % gridStep); gx < W; gx += gridStep) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (var gy = (t * 1.2 % gridStep); gy < H; gy += gridStep) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+    ctx.restore();
+    // Slow translucent aurora ribbon.
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.lineWidth = Math.max(28, Math.min(W,H) * 0.055);
+    var ribbon = ctx.createLinearGradient(0, H*0.2, W, H*0.8);
+    ribbon.addColorStop(0, 'rgba(95,95,255,0)');
+    ribbon.addColorStop(0.32, 'rgba(104,130,255,0.035)');
+    ribbon.addColorStop(0.68, 'rgba(64,220,196,0.038)');
+    ribbon.addColorStop(1, 'rgba(95,95,255,0)');
+    ctx.strokeStyle = ribbon;
+    ctx.beginPath();
+    ctx.moveTo(-W*0.12, H*(0.58 + Math.sin(t*0.12)*0.035));
+    ctx.bezierCurveTo(W*0.22, H*(0.26 + Math.cos(t*0.1)*0.05), W*0.68, H*(0.82 + Math.sin(t*0.09)*0.04), W*1.12, H*(0.4 + Math.cos(t*0.11)*0.035));
+    ctx.stroke();
+    ctx.restore();
     var mx = mouse.x * W, my = mouse.y * H;
     blob(W*0.18+Math.sin(t*0.14)*50+(mx-W*0.5)*0.05, H*0.22+Math.cos(t*0.11)*35, Math.min(W,H)*0.55, 'rgba(70,50,190,0.28)', 'rgba(70,50,190,0)');
     blob(W*0.82+Math.cos(t*0.12)*45+(mx-W*0.5)*0.04, H*0.28+Math.sin(t*0.1)*30, Math.min(W,H)*0.5, 'rgba(255,140,50,0.18)', 'rgba(255,140,50,0)');
