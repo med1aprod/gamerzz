@@ -409,7 +409,7 @@ body.page-nai:before{display:none!important}
 }
 #scroll-veil{background:linear-gradient(to bottom,rgba(5,4,10,0) 0%,rgba(5,4,10,.04) 52%,rgba(5,4,10,.22) 100%)!important}
 body.page-nai #nexus-prism-layer{display:none!important}
-@media(prefers-reduced-motion:reduce){#nexus-prism-layer{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#nexus-prism-layer,#nexus-prism-layer::before{animation:none!important}}
 @media(max-width:700px){#nexus-prism-layer{inset:-28%!important;filter:blur(42px) saturate(1.9)}}
 
 /* Header has four stable scroll states with interpolation between them. */
@@ -450,13 +450,14 @@ body:before{opacity:0!important;background:none!important;filter:none!important;
 #nexus-prism-layer::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(132deg,transparent 24%,rgba(255,255,255,.02) 35%,rgba(255,255,255,.16) 41%,rgba(255,255,255,.025) 44%,rgba(157,205,255,.09) 46%,rgba(238,178,255,.08) 48%,transparent 54%);
-  filter:blur(5px);opacity:.9;transform:translate3d(2%,0,0);
+  filter:blur(5px);opacity:.9;transform:translate3d(2%,0,0);animation:nexusPearlSweep 18s cubic-bezier(.4,0,.6,1) infinite alternate;
 }
 #nexus-prism-layer::after{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
   background:repeating-linear-gradient(118deg,rgba(255,255,255,.09) 0 1px,transparent 1px 4px);
   mix-blend-mode:soft-light;
 }
+@keyframes nexusPearlSweep{0%{transform:translate3d(-8%,0,0);opacity:.55}100%{transform:translate3d(8%,0,0);opacity:1}}
 @keyframes nexusPearlDrift{
   0%{transform:translate3d(-4%,-2%,0) rotate(-5deg) scale(1.06)}
   50%{transform:translate3d(1%,2%,0) rotate(0deg) scale(1.1)}
