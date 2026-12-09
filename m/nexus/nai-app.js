@@ -116,9 +116,9 @@
     function finishOk(result) {
       lastProvider = result.provider;
       var reply = (result.data.choices && result.data.choices[0] && result.data.choices[0].message && result.data.choices[0].message.content) || "";
-      var modelQuestion = /(какая|какой|кто|на какой).{0,55}(модель|работаешь|запущен|провайдер)|\b(model|provider)\b/i.test(text);
+      var modelQuestion = /(?:ты\s+)?(?:какая|какой|кто|что\s+за).{0,55}(?:ии|нейросет|модель|интеллект|бот)|(?:какая|какой).{0,35}(?:модель|ии|нейросет)|\b(model|provider)\b/i.test(text);
       if (modelQuestion) {
-        reply = "Я — n.ai. Этот ответ обработан через **" + (result.provider === "mistral" ? "Mistral" : "Groq") + "**, модель: " + result.model + ". Mistral настроен основным провайдером, Groq — резервным.";
+        reply = "Я — **n.ai**, официальный интеллект проекта Nexus RP. Я не отдельный продукт GPT или ChatGPT; ответы генерирует подключённая к n.ai языковая модель.";
       } else {
         if (!devMode && (/```/.test(reply) || /\bfunction\s*\(/.test(reply))) reply = POLICY;
         reply = reply.replace(/\b(Qwen|Llama|LLaMA|Meta AI|ChatGPT|GPT[‑-]?4|Groq|Mistral|Claude)\b/gi, "n.ai");
