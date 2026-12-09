@@ -501,3 +501,12 @@ header.top.is-thin{
 }
 header.top.is-thin .nav,header.top.is-thin .nav-wrap{opacity:0!important;transform:scale(.72)!important;min-height:0!important;height:0!important;padding:0!important;overflow:hidden!important;pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){header.top,header.top *{transition:none!important}#nexus-prism-layer{animation:none!important}}
+
+
+/* FINAL HEADER CONTRACT: two modes only, no compact/mini visual states. */
+header.top.is-compact,header.top.is-mini{width:min(1140px,calc(100% - 24px))!important}
+header.top.is-compact .nav,header.top.is-mini .nav,
+header.top.is-compact .nav-wrap,header.top.is-mini .nav-wrap{padding:8px 12px!important;min-height:0!important}
+header.top.is-compact .brand,header.top.is-mini .brand{transform:none!important}
+header.top.is-compact .brand img,header.top.is-mini .brand img{width:32px!important;height:32px!important}
+header.top.is-compact .links a,header.top.is-mini .links a{padding:8px 12px!important;font-size:13px!important}
