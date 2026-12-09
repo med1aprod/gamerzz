@@ -10,7 +10,7 @@ if (window.location.hostname === 'nexusroleplay.ru' || window.location.hostname 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05040a">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="/aurora.css?v=20261209-prism5">
+<link rel="stylesheet" href="/aurora.css?v=20261209-pearllux">
 <link rel="stylesheet" href="site-extras.css">
 <script src="config.js"></script>
 <script src="role-icons-embed.js"></script>
@@ -71,9 +71,18 @@ a{color:inherit;text-decoration:none}
   .links.open{display:flex!important}
   .links a{display:flex;width:100%;padding:15px 16px}
 }
+
+.page-transition{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:rgba(5,5,12,.72);-webkit-backdrop-filter:blur(26px) saturate(145%);backdrop-filter:blur(26px) saturate(145%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
+.page-transition::before{content:"";position:absolute;inset:-35%;background:linear-gradient(128deg,transparent 34%,rgba(255,255,255,.02) 41%,rgba(255,255,255,.2) 46%,rgba(210,226,255,.15) 49%,rgba(242,216,255,.12) 52%,transparent 60%);filter:blur(24px);transform:translateX(-35%);transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.page-transition.active{opacity:1;visibility:visible;pointer-events:auto}
+.page-transition.active::before{transform:translateX(35%)}
+.page-transition-card{position:relative;padding:24px 34px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045));box-shadow:0 24px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.3);text-align:center}
+.page-transition-card b{display:block;font:800 16px Unbounded,sans-serif;letter-spacing:.18em;color:#f4f5ff}
+.page-transition-card span{display:block;margin-top:8px;color:rgba(230,235,255,.65);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 </style>
 </head>
 <body>
+<div class="page-transition" id="pageTransition" aria-hidden="true"><div class="page-transition-card"><b>NEXUS RP</b><span id="transitionCaption">Подготавливаем переход</span></div></div>
 <header class="top glass">
   <nav class="nav">
     <a class="brand" href="index.html"><img src="logo.png?v=2" alt="Nexus"> NEXUS <b>RP</b></a>
@@ -91,8 +100,8 @@ a{color:inherit;text-decoration:none}
 <div class="wrap" id="teamRoot" style="padding-bottom:72px"></div>
 <div class="modal-bg" id="profileModal"><div class="modal glass" id="profileCard"></div></div>
 <footer class="footer"><div class="wrap footer-row"><span>© 2026 NEXUS RP · Roblox RolePlay</span><span>Твоя новая история.</span></div></footer>
-<script src="site.js" defer></script>
-<script src="aurora.js" defer></script>
+<script src="site.js?v=20261209-header4" defer></script>
+<script src="aurora.js?v=20261209-pearllux" defer></script>
 <script>
 (function(){
   var btn=document.querySelector('.menu'),links=document.querySelector('.links');
@@ -133,6 +142,26 @@ a{color:inherit;text-decoration:none}
   tryFetch('team.json?_='+Date.now()).catch(function(){return tryFetch('/team.json?_='+Date.now());})
     .then(function(data){if(data&&data.members&&data.members.length)render(data);else render(FALLBACK);})
     .catch(function(){render(FALLBACK);});
+})();
+</script>
+
+<script>
+(function(){
+  var layer=document.getElementById('pageTransition'),caption=document.getElementById('transitionCaption');
+  if(!layer)return;
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var link=e.target.closest&&e.target.closest('a[href]');
+    if(!link||link.target==='_blank'||link.hasAttribute('download'))return;
+    var href=link.getAttribute('href');
+    if(!href||href.charAt(0)==='#'||/^(mailto:|tel:|javascript:)/i.test(href))return;
+    var url;try{url=new URL(href,location.href)}catch(_){return}
+    if(url.href===location.href)return;
+    e.preventDefault();
+    caption.textContent=url.origin===location.origin?'Открываем следующую страницу':'Безопасный переход на внешний сайт';
+    layer.classList.add('active');layer.setAttribute('aria-hidden','false');
+    window.setTimeout(function(){location.assign(url.href)},340);
+  },true);
 })();
 </script>
 </body>
