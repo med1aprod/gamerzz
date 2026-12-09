@@ -1,7 +1,12 @@
 window.NEXUS_ROLE_ICONS=window.NEXUS_ROLE_ICONS||{};
-['owner','coo','dev','board','pr'].forEach(function(k){
-  var s=document.createElement('script');
-  s.src='/role-icons/i-'+k+'.js';
-  s.async=false;
-  document.head.appendChild(s);
-});
+(function(){
+  function load(src, next){
+    var s=document.createElement('script');
+    s.src=src; s.async=false;
+    s.onload=s.onerror=function(){ if(next) next(); };
+    document.head.appendChild(s);
+  }
+  load('/role-icons/i-owner.js', function(){
+    load('/role-icons/i-rest.js');
+  });
+})();
