@@ -8,9 +8,10 @@ html, body {
 #trail-canvas {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
   pointer-events: none;
+  display: block;
 }
 #aurora-canvas { z-index: -3; }
 #stars-canvas { z-index: -2; }
@@ -23,27 +24,21 @@ html, body {
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(5, 4, 10, 0.02) 0%,
-    rgba(5, 4, 10, 0.18) 30%,
-    rgba(5, 4, 10, 0.55) 60%,
-    rgba(5, 4, 10, 0.88) 85%,
-    rgba(5, 4, 10, 0.96) 100%
+    transparent 0%,
+    rgba(5, 4, 10, 0.15) 35%,
+    rgba(5, 4, 10, 0.55) 65%,
+    rgba(5, 4, 10, 0.92) 100%
   );
-  opacity: 0.15;
+  opacity: 0.2;
   transition: opacity 0.2s ease;
 }
 
-/* n.ai: show edge glow above dark bg, under UI */
-body.page-nai #aurora-canvas { z-index: 0; }
-body.page-nai #stars-canvas { z-index: 1; }
-body.page-nai .fx {
-  background: transparent !important;
-  opacity: 1 !important;
-  z-index: 0 !important;
+/* n.ai: no site LED canvas interference */
+body.page-nai #aurora-canvas,
+body.page-nai #stars-canvas,
+body.page-nai #scroll-veil {
+  display: none !important;
 }
-body.page-nai .fx-blur { opacity: 0.28 !important; }
-body.page-nai .app,
-body.page-nai .intro { position: relative; z-index: 5; }
 
 #custom-cursor {
   position: fixed;
@@ -64,60 +59,90 @@ body.page-nai .intro { position: relative; z-index: 5; }
 body.custom-cursor-on,
 body.custom-cursor-on * { cursor: none !important; }
 
-.bg-3d { display: none !important; opacity: 0 !important; pointer-events: none !important; }
+.bg-3d { display: none !important; }
 body::before,
 body::after { content: none !important; display: none !important; }
 
+/* Header: full at top → slim full-width bar when scrolled */
 header.top {
   transition:
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.3s ease,
-    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.38s ease,
-    backdrop-filter 0.38s ease;
-  will-change: transform, width, padding;
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease;
+  will-change: transform, padding, width;
 }
 
+/* slim bar STUCK TO TOP, almost full width — not a floating center pill */
 header.top.is-compact {
-  width: min(420px, calc(100% - 48px)) !important;
-  padding: 4px 10px !important;
-  border-radius: 999px !important;
-  background: rgba(18, 16, 28, 0.72) !important;
+  top: 8px !important;
+  width: min(1100px, calc(100% - 24px)) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 5px 10px 5px 12px !important;
+  border-radius: 14px !important;
+  background: rgba(12, 10, 22, 0.82) !important;
   border: 1px solid rgba(255,255,255,0.14) !important;
-  box-shadow:
-    0 8px 32px rgba(0,0,0,0.45),
-    inset 0 1px 0 rgba(255,255,255,0.12) !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  box-shadow: 0 10px 36px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
 }
-header.top.is-compact .brand { font-size: 12px; gap: 8px; }
-header.top.is-compact .brand img { width: 24px !important; height: 24px !important; }
-header.top.is-compact .links a { padding: 6px 9px; font-size: 12px; }
+header.top.is-compact .brand { font-size: 12px; }
+header.top.is-compact .brand img { width: 26px !important; height: 26px !important; }
+header.top.is-compact .links a { padding: 6px 10px; font-size: 12px; }
+header.top.is-compact .menu { width: 36px; height: 36px; }
 
+/* only hide further down */
 header.top.is-hidden {
-  transform: translateY(calc(-100% - 24px));
+  transform: translateY(calc(-100% - 16px));
   opacity: 0;
   pointer-events: none;
 }
 
 .glass {
+  background: linear-gradient(165deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.04) 100%) !important;
+  backdrop-filter: blur(52px) saturate(200%) brightness(1.1) !important;
+  -webkit-backdrop-filter: blur(52px) saturate(200%) brightness(1.1) !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+
+/* n.ai panel rainbow border */
+body.page-nai .panel {
+  position: relative;
+}
+body.page-nai .panel::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
   background: linear-gradient(
-    165deg,
-    rgba(255,255,255,0.12) 0%,
-    rgba(255,255,255,0.045) 100%
-  ) !important;
-  backdrop-filter: blur(56px) saturate(210%) brightness(1.12) !important;
-  -webkit-backdrop-filter: blur(56px) saturate(210%) brightness(1.12) !important;
-  border: 1px solid rgba(255,255,255,0.2) !important;
-  box-shadow:
-    0 14px 44px rgba(0,0,0,0.42),
-    inset 0 1px 0 rgba(255,255,255,0.32),
-    inset 0 -1px 0 rgba(255,255,255,0.04) !important;
+    120deg,
+    #6ee7ff, #b4a0ff, #ff7ab8, #f5d98a, #6ee7ff, #7cffb2, #6ee7ff
+  );
+  background-size: 300% 300%;
+  animation: naiBorder 8s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0.85;
+}
+@keyframes naiBorder {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #aurora-canvas, #stars-canvas { opacity: 0.55; }
+  #aurora-canvas, #stars-canvas { opacity: 0.5; }
   header.top { transition: none; }
+  body.page-nai .panel::after { animation: none; }
 }

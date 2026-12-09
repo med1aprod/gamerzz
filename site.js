@@ -3,38 +3,7 @@
   var CFG = window.NEXUS_CONFIG || {};
   var API = CFG.apiUrl || '';
 
-  function injectSeo() {
-    try {
-      if (document.querySelector('meta[data-nexus-seo]')) return;
-      var head = document.head || document.getElementsByTagName('head')[0];
-      if (!head) return;
-      var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
-      var page = {
-        title: document.title || 'Nexus RP',
-        desc: 'Nexus RP — Roblox RolePlay проект.',
-        kw: 'Nexus RP, Roblox RolePlay'
-      };
-      var origin = location.origin || 'https://play.nexusroleplay.ru';
-      var url = origin + (path === '/' ? '/' : path);
-      var img = origin + '/favicon-144.png';
-      function add(attr, key, val) {
-        if (!val) return;
-        var m = document.createElement('meta');
-        m.setAttribute('data-nexus-seo', '1');
-        if (attr === 'name') m.setAttribute('name', key);
-        else m.setAttribute('property', key);
-        m.setAttribute('content', val);
-        head.appendChild(m);
-      }
-      add('name', 'description', page.desc);
-      add('name', 'theme-color', '#05040a');
-      add('property', 'og:title', page.title);
-      add('property', 'og:url', url);
-      add('property', 'og:image', img);
-    } catch (e) {}
-  }
-
-  function bindHeaderHide() {
+  function bindHeader() {
     var header = document.querySelector('header.top');
     if (!header) return;
     var lastY = window.scrollY || 0;
@@ -47,36 +16,27 @@
       var y = window.scrollY || document.documentElement.scrollTop || 0;
       var dy = y - lastY;
 
-      // compact pill after a bit of scroll
-      if (y > 40) {
-        if (!compact) {
-          header.classList.add('is-compact');
-          compact = true;
-        }
-      } else if (compact) {
-        header.classList.remove('is-compact');
-        compact = false;
-      }
+      // at very top — full header
+      if (y < 12) {
+        if (compact) { header.classList.remove('is-compact'); compact = false; }
+        if (hidden) { header.classList.remove('is-hidden'); hidden = false; }
+      } else {
+        // scrolled a bit — slim top bar (still visible)
+        if (!compact) { header.classList.add('is-compact'); compact = true; }
 
-      // hide only when scrolling down further
-      if (y < 20) {
-        if (hidden) {
-          header.classList.remove('is-hidden');
-          hidden = false;
-        }
-      } else if (dy > 8 && y > 120) {
-        if (!hidden) {
-          header.classList.add('is-hidden');
-          hidden = true;
-          var links = document.querySelector('.links');
-          var btn = document.querySelector('.menu');
-          if (links) links.classList.remove('open');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
-        }
-      } else if (dy < -6) {
-        if (hidden) {
-          header.classList.remove('is-hidden');
-          hidden = false;
+        // further down + scrolling down — hide
+        if (dy > 10 && y > 140) {
+          if (!hidden) {
+            header.classList.add('is-hidden');
+            hidden = true;
+            var links = document.querySelector('.links');
+            var btn = document.querySelector('.menu');
+            if (links) links.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        } else if (dy < -8) {
+          // scrolling up — show slim bar again
+          if (hidden) { header.classList.remove('is-hidden'); hidden = false; }
         }
       }
       lastY = y;
@@ -93,38 +53,21 @@
 
   function patchUI() {
     try {
-      injectSeo();
-      bindHeaderHide();
+      bindHeader();
       document.querySelectorAll('a[href*="intelligence"]').forEach(function (a) {
-        if (/intelligence/i.test(a.textContent) || a.textContent.trim() === 'Intelligence') {
-          a.textContent = 'n.ai';
-        }
+        if (/intelligence/i.test(a.textContent) || a.textContent.trim() === 'Intelligence') a.textContent = 'n.ai';
       });
-      if (!document.querySelector('a[href*="alarm.nexusroleplay"]') && document.body) {
-        var foot = document.querySelector('footer');
-        if (foot) {
-          var bar = document.createElement('div');
-          bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center;margin-top:12px';
-          bar.innerHTML = '<a href="https://alarm.nexusroleplay.ru" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#37FFD0;box-shadow:0 0 8px #37FFD0"></span>Север Оператив</a>'
-            + '<a href="/m/nexus/intelligence.html" style="color:#c4b5fd;font-weight:600;text-decoration:none">n.ai</a>';
-          foot.appendChild(bar);
-        }
-      }
     } catch (e) {}
   }
 
   function fetchPublic() {
     if (!API) return Promise.resolve(null);
     var sep = API.indexOf('?') >= 0 ? '&' : '?';
-    return fetch(API + sep + 'action=public')
-      .then(function (r) { return r.json(); })
-      .catch(function () { return null; });
+    return fetch(API + sep + 'action=public').then(function (r) { return r.json(); }).catch(function () { return null; });
   }
 
   function esc(s) {
-    return String(s || '')
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
   function showSoft(text) {
@@ -143,58 +86,42 @@
       return;
     }
     if (d.maintenance === 'soft') showSoft(d.soft_text);
-
     var list = document.getElementById('newsList');
-    if (list) {
-      if (d.news && d.news.length) {
-        list.innerHTML = d.news.map(function (n) {
-          return (
-            '<article class="news-card glass tilt-card">' +
-            '<div class="news-accent"></div><div class="news-body">' +
-            '<div class="news-meta">' +
-            (n.date ? '<span class="date">' + esc(n.date) + '</span>' : '') +
-            (n.status ? '<span class="news-status">' + esc(n.status) + '</span>' : '') +
-            (n.category ? '<span class="news-tag">' + esc(n.category) + '</span>' : '') +
-            '</div>' +
-            '<h3>' + esc(n.title) + '</h3>' +
-            '<p>' + esc(n.body) + '</p></div></article>'
-          );
-        }).join('');
-      }
+    if (list && d.news && d.news.length) {
+      list.innerHTML = d.news.map(function (n) {
+        return '<article class="news-card glass tilt-card"><div class="news-accent"></div><div class="news-body"><div class="news-meta">' +
+          (n.date ? '<span class="date">' + esc(n.date) + '</span>' : '') +
+          (n.status ? '<span class="news-status">' + esc(n.status) + '</span>' : '') +
+          '</div><h3>' + esc(n.title) + '</h3><p>' + esc(n.body) + '</p></div></article>';
+      }).join('');
       bindTilt();
     }
   }
 
   function bindTilt() {
-    document.querySelectorAll('.tilt-card, .glass.card, .member, .feat, .faq-item, .rule-card, .donate-card, .discord-card, .news-card').forEach(function (card) {
-      if (card._tiltBound) return;
-      if (card.closest && card.closest('.top')) return;
+    document.querySelectorAll('.tilt-card, .glass.card, .member').forEach(function (card) {
+      if (card._tiltBound || (card.closest && card.closest('.top'))) return;
       card._tiltBound = true;
       card.classList.add('tilt-card');
       card.addEventListener('mousemove', function (e) {
         var r = card.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - 0.5;
         var y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform =
-          'perspective(900px) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 7) + 'deg) translateY(-2px)';
+        card.style.transform = 'perspective(900px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg) translateY(-2px)';
       });
-      card.addEventListener('mouseleave', function () {
-        card.style.transform = '';
-      });
+      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
     });
   }
 
   function init() {
     patchUI();
     var path = location.pathname || '';
-    if (path.indexOf('adminroleplay') !== -1) return;
-    if (path.indexOf('not-approved') !== -1) return;
+    if (path.indexOf('adminroleplay') !== -1 || path.indexOf('not-approved') !== -1) return;
     bindTilt();
     fetchPublic().then(applyPublicData);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-
   window.NEXUS = { fetchPublic: fetchPublic };
 })();
