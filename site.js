@@ -34,8 +34,8 @@
     function apply(next) {
       if (next === state) return;
       state = next;
-      header.classList.remove('is-compact', 'is-mini', 'is-thin');
-      if (next !== 'full') header.classList.add('is-' + next);
+      header.classList.toggle('is-thin', next === 'thin');
+      header.classList.remove('is-compact', 'is-mini');
       header.setAttribute('data-header-state', next);
       if (next === 'thin') {
         var links = document.querySelector('.links');
@@ -44,13 +44,8 @@
     }
     function update() {
       var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-      // Hysteresis keeps the header from snapping/flickering around a single pixel threshold.
-      if (state === 'full' && y > 56) apply('compact');
-      else if (state === 'compact' && y < 18) apply('full');
-      else if (state === 'compact' && y > 160) apply('mini');
-      else if (state === 'mini' && y < 108) apply('compact');
-      else if (state === 'mini' && y > 420) apply('thin');
-      else if (state === 'thin' && y < 320) apply('mini');
+      if (state === 'full' && y > 72) apply('thin');
+      else if (state === 'thin' && y < 24) apply('full');
     }
     header.addEventListener('click', function (e) {
       if (state !== 'thin') return;
