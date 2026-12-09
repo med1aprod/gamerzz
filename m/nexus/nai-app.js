@@ -74,7 +74,15 @@
       body: JSON.stringify({ model: model, messages: messages, temperature: 0.35, max_tokens: 2200 })
     }).then(function (res) {
       return res.json().then(function (data) {
-        if (!res.ok) { var msg = (data && data.error && data.error.message) || ("HTTP " + res.status); var err = new Error(msg); err.status = res.status; throw err; }
+        if (!res.ok) {
+          var detail = data && (data.detail || data.error || data.message);
+          var msg = typeof detail === "string" ? detail : (detail && (detail.message || detail.msg)) || (data && data.message) || ("HTTP " + res.status);
+          var err = new Error(msg);
+          err.status = res.status;
+          err.code = (detail && detail.code) || (data && data.code) || "";
+          err.type = (detail && detail.type) || (data && data.type) || "";
+          throw err;
+        }
         return { data: data, model: model, provider: base.indexOf("mistral") !== -1 ? "mistral" : "groq" };
       });
     });
@@ -128,7 +136,7 @@
     if (mKey) {
       callAPI(MISTRAL_BASE, mKey, MISTRAL_MODEL, history).then(finishOk).catch(function (err) {
         if (gKey) {
-          if (devMode) showErr("Mistral недоступен (" + (err.status || "?") + "): " + (err.message || "ошибка") + " · проверь Billing / Usage");
+          if (devMode) showErr("Mistral недоступен (" + (err.status || "?") + (err.code ? " / " + err.code : "") + "): " + (err.message || "ошибка") + " · Billing / Usage");
           return callAPI(GROQ_BASE, gKey, GROQ_MODEL, history).then(finishOk).catch(finishErr);
         }
         finishErr(err);
