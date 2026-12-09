@@ -381,3 +381,7 @@ h1.hero-title{display:block;width:max-content;max-width:calc(100vw - 36px);overf
 @media(max-width:900px){h1.hero-title{max-width:calc(100vw - 32px);font-size:clamp(2.2rem,10vw,3.5rem)}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
 body.page-nai:before{display:none!important}
+
+/* Keep the moving spectrum visible through the atmospheric canvas and veil. */
+#led-canvas{opacity:.38!important}
+#scroll-veil{opacity:.22!important;background:transparent!important}
