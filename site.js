@@ -141,7 +141,7 @@
   }
 
   function bindTilt() {
-    document.querySelectorAll('.tilt-card, .glass.card, .member, .feat, .faq-item, .rule-card, .donate-card, .discord-card, .news-card').forEach(function (card) {
+    document.querySelectorAll('.tilt-card, .glass.card, .member, .feat, .rule-card, .donate-card, .discord-card, .news-card').forEach(function (card) {
       if (card._tiltBound) return;
       if (card.closest && card.closest('.top')) return;
       card._tiltBound = true;
