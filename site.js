@@ -4,6 +4,7 @@
   var API = CFG.apiUrl || '';
   var path = (location.pathname || '').toLowerCase();
   var isNai = path.indexOf('intelligence') !== -1 || path.indexOf('/m/nexus') !== -1;
+  var isFaq = /(?:^|\/)faq(?:\.html)?\/?$/.test(path);
 
   function injectSeo() {
     try {
@@ -44,11 +45,16 @@
     }
     function update() {
       var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-      if (state === 'full' && y > 72) apply('thin');
-      else if (state === 'thin' && y < 24) apply('full');
+      if (isFaq) {
+        if (state === 'full' && y > 72) { state = 'compact'; header.classList.add('is-compact'); header.setAttribute('data-header-state','compact'); }
+        else if (state === 'compact' && y < 24) { state = 'full'; header.classList.remove('is-compact'); header.setAttribute('data-header-state','full'); }
+      } else {
+        if (state === 'full' && y > 72) apply('thin');
+        else if (state === 'thin' && y < 24) apply('full');
+      }
     }
     header.addEventListener('click', function (e) {
-      if (state !== 'thin') return;
+      if (state !== 'thin' || isFaq) return;
       if (e.target.closest && e.target.closest('a, button')) return;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -62,7 +68,7 @@
   }
 
   function bindNavIndicator() {
-    if (isNai) return;
+    if (isNai || isFaq) return;
     if (window.matchMedia('(max-width:900px)').matches) return;
     var links = document.querySelector('.links');
     if (!links || links.querySelector('.nav-indicator')) return;
