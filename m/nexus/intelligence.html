@@ -11,11 +11,11 @@ if (location.hostname === 'nexusroleplay.ru' || location.hostname === 'www.nexus
 <meta name="theme-color" content="#05040c">
 <title>n.ai — Nexus Intelligence</title>
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="/aurora.css?v=20261209-prism4">
+<link rel="stylesheet" href="/aurora.css?v=20261211-liquidglass2">
 <script src="/config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05040c;--text:#f5f2ff;--muted:#958dad;--gold:#e8c87a;--cyan:#6ee7ff}
+:root{--bg:#05040c;--text:#f5f2ff;--muted:#958dad;--gold:#9b7cff;--cyan:#6ee7ff}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
 body{min-height:100dvh;overflow:hidden}
@@ -40,7 +40,7 @@ a{color:inherit;text-decoration:none}
       rgba(110,231,255,.95) 0%,
       rgba(110,231,255,.7) 18%,
       rgba(180,160,255,.65) 42%,
-      rgba(232,200,122,.45) 62%,
+      rgba(155,124,255,.45) 62%,
       rgba(5,4,12,.2) 100%);
   transform:translate(-40%,40%);
   filter:blur(8px);
@@ -83,7 +83,7 @@ a{color:inherit;text-decoration:none}
 }
 .intro-mark span{
   font-family:Unbounded,sans-serif;font-weight:800;font-size:1.45rem;
-  background:linear-gradient(120deg,#fff,#6ee7ff,#b4a0ff,#f5d98a);
+  background:linear-gradient(120deg,#fff,#6ee7ff,#b4a0ff,#62f2d4);
   background-size:200% auto;-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;animation:gshift 4s ease infinite;
 }
@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}
 }
 .intro-title em{
   font-style:normal;
-  background:linear-gradient(110deg,#fff,#6ee7ff,#b4a0ff,#f5d98a);
+  background:linear-gradient(110deg,#fff,#6ee7ff,#b4a0ff,#62f2d4);
   background-size:200% auto;-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;animation:gshift 5s ease infinite;
 }
@@ -115,12 +115,12 @@ a{color:inherit;text-decoration:none}
 .fx-blur{z-index:1;opacity:.48;mix-blend-mode:screen}
 .fx-blur.a{background:radial-gradient(circle,rgba(110,231,255,.52),transparent 68%)}
 .fx-blur.b{background:radial-gradient(circle,rgba(180,160,255,.43),transparent 68%)}
-.fx-blur.c{background:radial-gradient(circle,rgba(232,200,122,.3),transparent 68%)}
+.fx-blur.c{background:radial-gradient(circle,rgba(155,124,255,.3),transparent 68%)}
 
 .fx-blur{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4}
 .fx-blur.a{width:min(640px,85vw);height:min(640px,85vw);left:-18%;top:-20%;background:radial-gradient(circle,rgba(110,231,255,.45),transparent 68%);animation:dA 22s ease-in-out infinite}
 .fx-blur.b{width:min(560px,75vw);height:min(560px,75vw);right:-15%;top:25%;background:radial-gradient(circle,rgba(180,160,255,.35),transparent 68%);animation:dB 26s ease-in-out infinite}
-.fx-blur.c{width:min(480px,70vw);height:min(480px,70vw);left:25%;bottom:-22%;background:radial-gradient(circle,rgba(232,200,122,.25),transparent 68%);animation:dC 24s ease-in-out infinite}
+.fx-blur.c{width:min(480px,70vw);height:min(480px,70vw);left:25%;bottom:-22%;background:radial-gradient(circle,rgba(155,124,255,.25),transparent 68%);animation:dC 24s ease-in-out infinite}
 @keyframes dA{0%,100%{transform:translate(0,0)}50%{transform:translate(8%,10%)}}
 @keyframes dB{0%,100%{transform:translate(0,0)}50%{transform:translate(-10%,-6%)}}
 @keyframes dC{0%,100%{transform:translate(0,0)}50%{transform:translate(6%,-8%)}}
@@ -154,7 +154,7 @@ a{color:inherit;text-decoration:none}
 .msg.user{align-self:flex-end}
 .msg.ai{align-self:flex-start;width:min(100%,680px)}
 .bubble{padding:14px 16px;border-radius:18px;font-size:14.5px;line-height:1.65}
-.msg.user .bubble{background:linear-gradient(145deg,rgba(232,200,122,.18),rgba(110,80,200,.14));border:1px solid rgba(232,200,122,.28);border-bottom-right-radius:5px}
+.msg.user .bubble{background:linear-gradient(145deg,rgba(155,124,255,.18),rgba(110,80,200,.14));border:1px solid rgba(155,124,255,.28);border-bottom-right-radius:5px}
 .msg.ai .bubble{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:5px}
 .who{margin-bottom:8px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6ee7ff}
 .md h1{font-family:Unbounded,sans-serif;font-size:1.1rem;margin:8px 0;background:linear-gradient(110deg,#fff,#6ee7ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -165,7 +165,7 @@ a{color:inherit;text-decoration:none}
 .md .hl{display:inline;padding:.12em .45em;border-radius:7px;font-weight:700;background:linear-gradient(135deg,rgba(110,231,255,.22),rgba(180,160,255,.2))}
 .md .table-wrap{margin:12px 0;border-radius:12px;overflow:auto;border:1px solid rgba(255,255,255,.1)}
 .md table{width:100%;border-collapse:collapse;font-size:13px}
-.md th{padding:10px 12px;text-align:left;color:var(--gold);background:rgba(232,200,122,.08)}
+.md th{padding:10px 12px;text-align:left;color:var(--gold);background:rgba(155,124,255,.08)}
 .md td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:#c8bfd8}
 /* thinking — stronger pulse + soft glow */
 .thinking{
@@ -205,7 +205,7 @@ a{color:inherit;text-decoration:none}
 }
 .thinking-label{
   font-size:12px;font-weight:650;
-  background:linear-gradient(90deg,#6ee7ff,#b4a0ff,#f5d98a,#6ee7ff);
+  background:linear-gradient(90deg,#6ee7ff,#b4a0ff,#62f2d4,#6ee7ff);
   background-size:200% auto;-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;animation:gshift 3s linear infinite;
 }
@@ -231,7 +231,7 @@ a{color:inherit;text-decoration:none}
 .chips button{flex-shrink:0;padding:8px 13px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--muted);font:600 12px Manrope,sans-serif}
 .composer{display:flex;gap:10px;align-items:flex-end;padding:6px;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1)}
 .composer textarea{flex:1;min-height:46px;max-height:140px;resize:none;padding:12px;border:none;background:transparent;color:#fff;font:500 15px Manrope,sans-serif;outline:none}
-.send{width:46px;height:46px;border:none;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,#6ee7ff,#8b7cf7 55%,#e8c87a);color:#0a0814;font-size:18px;font-weight:800}
+.send{width:46px;height:46px;border:none;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,#6ee7ff,#8b7cf7 55%,#9b7cff);color:#0a0814;font-size:18px;font-weight:800}
 .send:disabled{opacity:.4}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(12px);padding:12px 16px;border-radius:12px;z-index:100;background:rgba(30,8,14,.95);border:1px solid rgba(255,100,120,.4);color:#ffc4cc;font-size:13px;opacity:0;transition:.3s;max-width:90vw}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -268,7 +268,7 @@ a{color:inherit;text-decoration:none}
 .composer:focus-within{border-color:rgba(110,231,255,.48);box-shadow:0 0 0 3px rgba(110,231,255,.07),0 12px 34px rgba(0,0,0,.2)}
 .send{box-shadow:0 6px 20px rgba(110,180,255,.2);transition:transform .2s,filter .2s,box-shadow .2s}
 .send:hover:not(:disabled){transform:translateY(-2px);filter:saturate(1.2);box-shadow:0 9px 24px rgba(150,120,255,.28)}
-.status[data-state="checking"]{color:#f5d98a}
+.status[data-state="checking"]{color:#62f2d4}
 .status[data-state="down"]{color:#ff9cae}
 .status[data-state="up"]{color:#6ee7b7}
 .status[data-state="down"] i{background:#ff718c;box-shadow:0 0 8px #ff718c}
@@ -396,7 +396,7 @@ body.page-nai .hero p,body.page-nai .hero-right a{color:#77768e}
 })();
 </script>
 <script src="/config.js"></script>
-<script src="/aurora.js?v=20261209-prism4" defer></script>
+<script src="/aurora.js?v=20261211-liquidglass2" defer></script>
 <script src="/site.js?v=20261211-header7" defer></script>
 <script src="/m/nexus/nai-knowledge.js"></script>
 <script src="/m/nexus/nai-app.js?v=20261209-pgo5"></script>

@@ -22,7 +22,7 @@
         head.appendChild(m);
       }
       add('name', 'description', 'Nexus RP — Roblox RolePlay проект.');
-      add('name', 'theme-color', '#05040a');
+      add('name', 'theme-color', '#080716');
       add('property', 'og:title', document.title || 'Nexus RP');
       add('property', 'og:image', origin + '/favicon-144.png');
     } catch (e) {}
@@ -30,7 +30,7 @@
 
   function bindHeader() {
     var header = document.querySelector('header.top');
-    if (!header || isNai) return;
+    if (!header || isNai || isFaq) return;
     var state = 'full';
     function apply(next) {
       if (next === state) return;

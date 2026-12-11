@@ -8,16 +8,16 @@ if (window.location.hostname === 'nexusroleplay.ru' || window.location.hostname 
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#05040a">
+<meta name="theme-color" content="#080716">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="/aurora.css?v=20261209-prism4">
-<link rel="stylesheet" href="site-extras.css">
+<link rel="stylesheet" href="/aurora.css?v=20261211-liquidglass2">
+<link rel="stylesheet" href="site-extras.css?v=20261211-liquidglass2">
 <script src="config.js"></script>
 <script src="role-icons-embed.js"></script>
 <title>Команда — Nexus RP</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05040a;--text:#f4f0ff;--muted:#a39bb8;--gold:#e8c87a;--gold-bright:#f5d98a}
+:root{--bg:#080716;--text:#f4f0ff;--muted:#a39bb8;--gold:#9b7cff;--gold-bright:#62f2d4}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.55}
 a{color:inherit;text-decoration:none}
@@ -47,7 +47,7 @@ a{color:inherit;text-decoration:none}
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .member{padding:24px 18px;border-radius:18px;text-align:center;cursor:pointer;transition:.25s}
 .member:hover{transform:translateY(-4px)}
-.avatar-wrap{width:80px;height:80px;margin:0 auto 12px;border-radius:50%;padding:2px;background:linear-gradient(145deg,rgba(232,200,122,.5),rgba(100,50,180,.35))}
+.avatar-wrap{width:80px;height:80px;margin:0 auto 12px;border-radius:50%;padding:2px;background:linear-gradient(145deg,rgba(155,124,255,.5),rgba(100,50,180,.35))}
 .avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid rgba(5,4,10,.6);background:#1a1528}
 .member h3{font-family:Unbounded,sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:8px}
 .roles{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:8px}
@@ -78,7 +78,7 @@ a{color:inherit;text-decoration:none}
 .page-loader.active{opacity:1;visibility:visible;pointer-events:auto}
 .loader-box{width:min(360px,calc(100% - 32px));padding:30px 26px;border-radius:22px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.3);transform:translateY(10px) scale(.96);transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .page-loader.active .loader-box{transform:translateY(0) scale(1)}
-.loader-spinner{width:36px;height:36px;margin:0 auto 14px;border:2px solid rgba(255,255,255,.16);border-top-color:#f5d98a;border-radius:50%;animation:teamLoaderSpin .8s linear infinite}
+.loader-spinner{width:36px;height:36px;margin:0 auto 14px;border:2px solid rgba(255,255,255,.16);border-top-color:#62f2d4;border-radius:50%;animation:teamLoaderSpin .8s linear infinite}
 @keyframes teamLoaderSpin{to{transform:rotate(360deg)}}
 .loader-title{font:700 14px Unbounded,sans-serif;color:#f5f0ff}
 .loader-sub{margin-top:7px;font-size:11px;letter-spacing:.08em;color:rgba(230,235,255,.65)}
@@ -114,7 +114,7 @@ a{color:inherit;text-decoration:none}
   if(btn&&links){btn.addEventListener('click',function(e){e.stopPropagation();links.classList.toggle('open');});document.addEventListener('click',function(e){if(!links.classList.contains('open'))return;if(links.contains(e.target)||btn.contains(e.target))return;links.classList.remove('open');});}
   var ROLE_ORDER=['Владелец','Операционный директор','WEB Developer','Учредительный совет','Команда разработки','PR менеджер'];
   var ICON_KEY={'Владелец':'owner','Операционный директор':'coo','WEB Developer':'dev','Учредительный совет':'board','Команда разработки':'dev','PR менеджер':'pr'};
-  var ROLE_STYLE={'Владелец':{color:'#f5d98a',bg:'rgba(245,217,138,0.14)',border:'rgba(245,217,138,0.35)'},'Операционный директор':{color:'#5eead4',bg:'rgba(94,234,212,0.14)',border:'rgba(94,234,212,0.35)'},'WEB Developer':{color:'#c4b5fd',bg:'rgba(196,181,253,0.14)',border:'rgba(196,181,253,0.35)'},'Учредительный совет':{color:'#93c5fd',bg:'rgba(147,197,253,0.14)',border:'rgba(147,197,253,0.35)'},'Команда разработки':{color:'#a78bfa',bg:'rgba(167,139,250,0.14)',border:'rgba(167,139,250,0.35)'},'PR менеджер':{color:'#fb7185',bg:'rgba(251,113,133,0.14)',border:'rgba(251,113,133,0.35)'}};
+  var ROLE_STYLE={'Владелец':{color:'#62f2d4',bg:'rgba(98,242,212,0.14)',border:'rgba(98,242,212,0.35)'},'Операционный директор':{color:'#5eead4',bg:'rgba(94,234,212,0.14)',border:'rgba(94,234,212,0.35)'},'WEB Developer':{color:'#c4b5fd',bg:'rgba(196,181,253,0.14)',border:'rgba(196,181,253,0.35)'},'Учредительный совет':{color:'#93c5fd',bg:'rgba(147,197,253,0.14)',border:'rgba(147,197,253,0.35)'},'Команда разработки':{color:'#a78bfa',bg:'rgba(167,139,250,0.14)',border:'rgba(167,139,250,0.35)'},'PR менеджер':{color:'#fb7185',bg:'rgba(251,113,133,0.14)',border:'rgba(251,113,133,0.35)'}};
   var ROLE_DESC={'Владелец':'Основатель проекта. Стратегия, развитие и финальные решения.','Операционный директор':'Операционное управление, координация команд, WEB.','WEB Developer':'Разработка и поддержка сайта и веб-сервисов.','Учредительный совет':'Стратегическое управление и ключевые решения.','Команда разработки':'Сайт, бот, инфраструктура и техническая часть.','PR менеджер':'Публичный образ, контент, коммуникации и медиа.'};
   var FALLBACK={members:[{display_name:'probablywornet',username:'probablywornet',avatar:'https://cdn.discordapp.com/avatars/1006866784202276874/2cae9d250efa6f7aaa60b1b4906f7a94.png?size=256',roles:['Владелец','Учредительный совет','Команда разработки']},{display_name:'PR/HR Media',username:'med1aprod',avatar:'https://cdn.discordapp.com/avatars/784821076316258354/070001cc8025ac6aad97c4b779032726.png?size=256',roles:['Операционный директор','WEB Developer','Команда разработки','PR менеджер']},{display_name:'coldcash',username:'coldcsh',avatar:'https://cdn.discordapp.com/embed/avatars/5.png?size=256',roles:['Учредительный совет','Команда разработки']},{display_name:'moxitopc',username:'moxitopc',avatar:'https://cdn.discordapp.com/avatars/964878692402729011/31603bf500e41c4cc0f3b8c3b2cf0f78.png?size=256',roles:['Учредительный совет','Команда разработки']}]};
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}

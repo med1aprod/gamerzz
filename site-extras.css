@@ -1,9 +1,9 @@
 /* Custom scrollbar */
-* { scrollbar-width: thin; scrollbar-color: rgba(232,200,122,0.45) transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(155,124,255,0.45) transparent; }
 *::-webkit-scrollbar { width: 8px; height: 8px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #f5d98a, #c9a227);
+  background: linear-gradient(180deg, #62f2d4, #6846df);
   border-radius: 8px;
 }
 
@@ -11,9 +11,9 @@
   position: sticky; top: 0; z-index: 200;
   display: flex; align-items: center; justify-content: center; gap: 10px;
   padding: 10px 16px; font-size: 13px; font-weight: 600;
-  background: linear-gradient(90deg, rgba(232,200,122,0.2), rgba(100,50,180,0.2));
-  border-bottom: 1px solid rgba(232,200,122,0.35);
-  color: #f5d98a; text-align: center;
+  background: linear-gradient(90deg, rgba(155,124,255,0.2), rgba(100,50,180,0.2));
+  border-bottom: 1px solid rgba(155,124,255,0.35);
+  color: #62f2d4; text-align: center;
 }
 
 .tilt-card { transform-style: preserve-3d; transition: transform 0.12s ease-out; will-change: transform; }
@@ -26,7 +26,7 @@
 
 .brand img {
   width: 32px !important; height: 32px !important; object-fit: contain !important;
-  filter: drop-shadow(0 0 8px rgba(232,200,122,0.55)) brightness(1.1) !important;
+  filter: drop-shadow(0 0 8px rgba(155,124,255,0.55)) brightness(1.1) !important;
 }
 
 /* safety: no accidental black strip under sticky header */
