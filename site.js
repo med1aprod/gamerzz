@@ -30,7 +30,7 @@
 
   function bindHeader() {
     var header = document.querySelector('header.top');
-    if (!header || isNai || isFaq) return;
+    if (!header || isNai) return;
     var state = 'full';
     function apply(next) {
       if (next === state) return;
@@ -45,16 +45,11 @@
     }
     function update() {
       var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-      if (isFaq) {
-        if (state === 'full' && y > 72) { state = 'compact'; header.classList.add('is-compact'); header.setAttribute('data-header-state','compact'); }
-        else if (state === 'compact' && y < 24) { state = 'full'; header.classList.remove('is-compact'); header.setAttribute('data-header-state','full'); }
-      } else {
-        if (state === 'full' && y > 72) apply('thin');
-        else if (state === 'thin' && y < 24) apply('full');
-      }
+      if (state === 'full' && y > 72) apply('thin');
+      else if (state === 'thin' && y < 24) apply('full');
     }
     header.addEventListener('click', function (e) {
-      if (state !== 'thin' || isFaq) return;
+      if (state !== 'thin') return;
       if (e.target.closest && e.target.closest('a, button')) return;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -68,7 +63,7 @@
   }
 
   function bindNavIndicator() {
-    if (isNai || isFaq) return;
+    if (isNai) return;
     if (window.matchMedia('(max-width:900px)').matches) return;
     var links = document.querySelector('.links');
     if (!links || links.querySelector('.nav-indicator')) return;
@@ -165,8 +160,31 @@
     });
   }
 
+  function injectNexusStyles() {
+    if (!document.querySelector('link[data-nexus-visual]')) {
+      var l=document.createElement('link');l.rel='stylesheet';l.href='/nexus-3d.css?v=20261212-legendary';l.setAttribute('data-nexus-visual','1');document.head.appendChild(l);
+    }
+    if(isFaq){document.body.classList.add('page-faq');var h=document.querySelector('.page-title');if(h&&!document.querySelector('.faq-kicker')){var k=document.createElement('div');k.className='faq-kicker';k.textContent='NEXUS RP · KNOWLEDGE BASE';h.parentNode.insertBefore(k,h);}}
+  }
+  function initLegendaryEasterEgg() {
+    var key='nexus-legendary-roll-20261212',state=null;
+    try{state=sessionStorage.getItem(key);if(!state){state=Math.random()<0.00001?'won':'miss';sessionStorage.setItem(key,state);}}
+    catch(e){state=Math.random()<0.00001?'won':'miss';}
+    if(state!=='won')return;
+    document.body.classList.add('nexus-legendary');
+    if(!document.querySelector('.nexus-legendary-badge')){var b=document.createElement('div');b.className='nexus-legendary-badge';b.textContent='✦ ЛЕГЕНДАРНЫЙ САЙТ';document.body.appendChild(b);}
+    try{if(sessionStorage.getItem(key+'-shown')==='1')return;sessionStorage.setItem(key+'-shown','1');}catch(e){}
+    var stamp=new Date().toLocaleString('ru-RU'),o=document.createElement('div');o.className='nexus-legendary-overlay';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    o.innerHTML='<div class="nexus-legendary-card"><div class="nexus-legendary-emblem">✦</div><div class="nexus-legendary-eyebrow">ОДИН ШАНС ИЗ 100 000</div><h2>ЛЕГЕНДАРНЫЙ САЙТ!</h2><p>Тебе выпала секретная цветовая тема Nexus RP. Это редкая пасхалка — сохрани момент!</p><div class="nexus-legendary-time"></div><p>Сделай скриншот этого экрана с датой и временем и отправь его в поддержку Nexus RP в Discord. После проверки тебе выдадут <b>1 день NEXUS ELITE</b>.</p><a href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Открыть поддержку Nexus RP</a><button class="nexus-legendary-close" type="button">Продолжить просмотр сайта</button></div>';
+    document.body.appendChild(o);o.querySelector('.nexus-legendary-time').textContent='Выпало: '+stamp;
+    o.querySelector('.nexus-legendary-close').addEventListener('click',function(){o.remove();});o.addEventListener('click',function(e){if(e.target===o)o.remove();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.isConnected)o.remove();});
+  }
+
   function init() {
     patchUI();
+    injectNexusStyles();
+    initLegendaryEasterEgg();
     if (path.indexOf('adminroleplay') !== -1) return;
     if (path.indexOf('not-approved') !== -1) return;
     bindTilt();

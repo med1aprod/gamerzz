@@ -13,7 +13,7 @@ if (window.location.hostname === 'nexusroleplay.ru' || window.location.hostname 
 <link rel="stylesheet" href="/aurora.css?v=20261212-shared-ui1">
 <link rel="stylesheet" href="site-extras.css?v=20261212-shared-ui1">
 <script src="config.js"></script>
-<script src="role-icons-embed.js"></script>
+
 <title>Команда — Nexus RP</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -85,7 +85,7 @@ a{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.page-loader,.loader-box{transition:none}.loader-spinner{animation:none}}
 
 </style>
-  <link rel="stylesheet" href="/nexus-3d.css?v=20261211-2">
+  <link rel="stylesheet" href="/nexus-3d.css?v=20261212-legendary">
 </head>
 <body>
 <div class="page-loader" id="pageLoader" aria-hidden="true"><div class="loader-box"><div class="loader-spinner"></div><div class="loader-title">NEXUS RP</div><div class="loader-sub">Открываем страницу</div></div></div>
@@ -113,12 +113,12 @@ a{color:inherit;text-decoration:none}
   var btn=document.querySelector('.menu'),links=document.querySelector('.links');
   if(btn&&links){btn.addEventListener('click',function(e){e.stopPropagation();links.classList.toggle('open');});document.addEventListener('click',function(e){if(!links.classList.contains('open'))return;if(links.contains(e.target)||btn.contains(e.target))return;links.classList.remove('open');});}
   var ROLE_ORDER=['Владелец','Операционный директор','WEB Developer','Учредительный совет','Команда разработки','PR менеджер'];
-  var ICON_KEY={'Владелец':'owner','Операционный директор':'coo','WEB Developer':'dev','Учредительный совет':'board','Команда разработки':'dev','PR менеджер':'pr'};
+  var ICON_PATH={'Владелец':'/role-icons/owner.png','Операционный директор':'/role-icons/oper%20director.png','WEB Developer':'/role-icons/dev.png','Разработчик':'/role-icons/dev.png','Учредительный совет':'/role-icons/sovet.png','Команда разработки':'/role-icons/dev.png'};
   var ROLE_STYLE={'Владелец':{color:'#62f2d4',bg:'rgba(98,242,212,0.14)',border:'rgba(98,242,212,0.35)'},'Операционный директор':{color:'#5eead4',bg:'rgba(94,234,212,0.14)',border:'rgba(94,234,212,0.35)'},'WEB Developer':{color:'#c4b5fd',bg:'rgba(196,181,253,0.14)',border:'rgba(196,181,253,0.35)'},'Учредительный совет':{color:'#93c5fd',bg:'rgba(147,197,253,0.14)',border:'rgba(147,197,253,0.35)'},'Команда разработки':{color:'#a78bfa',bg:'rgba(167,139,250,0.14)',border:'rgba(167,139,250,0.35)'},'PR менеджер':{color:'#fb7185',bg:'rgba(251,113,133,0.14)',border:'rgba(251,113,133,0.35)'}};
   var ROLE_DESC={'Владелец':'Основатель проекта. Стратегия, развитие и финальные решения.','Операционный директор':'Операционное управление, координация команд, WEB.','WEB Developer':'Разработка и поддержка сайта и веб-сервисов.','Учредительный совет':'Стратегическое управление и ключевые решения.','Команда разработки':'Сайт, бот, инфраструктура и техническая часть.','PR менеджер':'Публичный образ, контент, коммуникации и медиа.'};
-  var FALLBACK={members:[{display_name:'probablywornet',username:'probablywornet',avatar:'/avatar-wornet.jpg',roles:['Владелец','Учредительный совет','Команда разработки']},{display_name:'PR/HR Media',username:'med1aprod',avatar:'/avatar-med1aprod.jpg',roles:['Операционный директор','WEB Developer','Команда разработки','PR менеджер']},{display_name:'coldcash',username:'coldcsh',avatar:'/avatar-coldcash.jpg',roles:['Учредительный совет','Команда разработки']},{display_name:'moxitopc',username:'moxitopc',avatar:'/avatar-moxitopc.jpg',roles:['Учредительный совет','Команда разработки']}]};
+  var FALLBACK={members:[{display_name:'probablywornet',username:'probablywornet',avatar:'/avatar-wornet.jpg',roles:['Владелец','Учредительный совет','Команда разработки']},{display_name:'PR/HR ✦ Media',username:'med1aprod',avatar:'/avatar-med1aprod.jpg',roles:['Операционный директор','WEB Developer','Команда разработки','PR менеджер']},{display_name:'coldcash',username:'coldcsh',avatar:'/avatar-coldcash.jpg',roles:['Учредительный совет','Команда разработки']},{display_name:'moxitopc',username:'moxitopc',avatar:'/avatar-moxitopc.jpg',roles:['Учредительный совет','Команда разработки']}]};
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function iconSrc(role){var map=window.NEXUS_ROLE_ICONS||{};var key=ICON_KEY[role];return(key&&map[key])||'';}
+  function iconSrc(role){return ICON_PATH[role]||'';}
   function iconHtml(role,size){var src=iconSrc(role);if(!src)return'';var w=size||14;return'<img src="'+src+'" alt="" width="'+w+'" height="'+w+'" style="width:'+w+'px;height:'+w+'px;object-fit:contain">';}
   function styleOf(role){return ROLE_STYLE[role]||{color:'#c8c0d8',bg:'rgba(255,255,255,0.08)',border:'rgba(255,255,255,0.14)'};}
   function badge(role){var s=styleOf(role);return'<span class="role-badge" style="color:'+s.color+';background:'+s.bg+';border-color:'+s.border+'">'+iconHtml(role,14)+' '+esc(role)+'</span>';}
@@ -138,7 +138,7 @@ a{color:inherit;text-decoration:none}
       var section=document.createElement('section');section.className='role-section';
       section.innerHTML='<div class="role-section-title"><h2 style="color:'+s.color+'">'+iconHtml(role,28)+esc(role)+'</h2><div class="role-line"></div></div>';
       var grid=document.createElement('div');grid.className='team-grid';
-      list.forEach(function(m){var article=document.createElement('article');article.className='member glass';
+      list.forEach(function(m){var article=document.createElement('article');article.className='member glass';if((m.display_name||'').indexOf('PR/HR')===0)article.classList.add('media-highlight');
         article.innerHTML='<div class="avatar-wrap" style="background:linear-gradient(145deg,'+s.color+'99,'+s.border+')"><img class="avatar-img" src="'+esc(m.avatar)+'" alt="" loading="lazy"></div><h3>'+esc(m.display_name||m.username)+'</h3><div class="roles">'+(m.roles||[]).map(badge).join('')+'</div><p>'+esc(ROLE_DESC[primaryRole(m)]||'')+'</p>';
         article.addEventListener('click',function(){openProfile(m);});grid.appendChild(article);});
       section.appendChild(grid);root.appendChild(section);
