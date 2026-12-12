@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#080716">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="stylesheet" href="/aurora.css?v=20261211-liquidglass2">
-  <link rel="stylesheet" href="site-extras.css?v=20261211-liquidglass2">
+<link rel="stylesheet" href="/aurora.css?v=20261212-shared-ui1">
+  <link rel="stylesheet" href="site-extras.css?v=20261212-shared-ui1">
   <script src="config.js"></script>
 <title>Правила — Nexus RP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,12 +204,12 @@
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 11px; font-weight: 600; border: 1px solid transparent;
       white-space: nowrap; line-height: 1.2;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-      animation: sevPulse 2.8s ease-in-out infinite; animation-delay: 0s;
-    }
-    .sev:hover { transform: translateY(-2px) scale(1.05); filter: brightness(1.15); animation-play-state: paused; }
-    @keyframes sevPulse {
-      0%, 100% { box-shadow: 0 0 0 0 transparent; }
+      position:relative;isolation:isolate;overflow:hidden;transition:transform .22s ease,filter .22s ease;box-shadow:0 0 0 1px rgba(255,255,255,.025)}
+.sev::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 8%,rgba(155,124,255,.20) 34%,rgba(98,242,212,.24) 52%,rgba(255,111,174,.18) 70%,transparent 92%);transform:translateX(-105%);opacity:.85;animation:nexusSeveritySweep 6.8s cubic-bezier(.45,0,.55,1) infinite;mix-blend-mode:screen}
+@keyframes nexusSeveritySweep{0%,18%{transform:translateX(-105%)}82%,100%{transform:translateX(105%)}}
+.sev:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.rule-card .penalty{display:inline-block;background:linear-gradient(100deg,#ff9fba 0%,#b69cff 36%,#62f2d4 68%,#ff9fba 100%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:nexusPenaltyFlow 8s ease-in-out infinite}
+@keyframes nexusPenaltyFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
       50% { box-shadow: 0 0 14px 0 currentColor; }
     }
     .sev-warn { color: #62f2d4; background: rgba(155,124,255,0.14); border-color: rgba(155,124,255,0.45); }
@@ -235,7 +235,7 @@
       transform: scale(0.94) translateY(12px);
       transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
     }
-    .rule-modal.open .rule-modal-box { transform: scale(1) translateY(0); }
+    .rule-modal.open .rule-modal-box { transform: scale(1) translateY(0); }\n    .rule-modal-box{will-change:transform;backface-visibility:hidden}\n    @media(prefers-reduced-motion:reduce){.sev::after,.rule-card .penalty{animation:none!important}.rule-modal,.rule-modal-box{transition:none!important}}
     .rule-modal .rm-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
     .rule-modal h3 { font-family: 'Unbounded', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
     .rule-modal .rm-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; line-height: 1.55; }
@@ -265,7 +265,7 @@
     <nav class="nav">
       <a class="brand" href="index.html"><img src="logo.png?v=2" alt="Nexus"> NEXUS <b>RP</b></a>
       <button type="button" class="menu" aria-label="Меню" aria-expanded="false">☰</button>
-      <div class="links"><a href="index.html">Главная</a><a href="donate.html">Донат</a><a href="discord.html">Discord</a><a href="rules.html" class="active">Правила</a><a href="news.html">Новости</a><a href="team.html">Команда</a><a href="m/nexus/intelligence.html">Intelligence</a>
+      <div class="links"><a href="index.html">Главная</a><a href="donate.html">Донат</a><a href="discord.html">Discord</a><a href="rules.html" class="active">Правила</a><a href="news.html">Новости</a><a href="team.html">Команда</a><a href="m/nexus/intelligence.html" class="nav-ai"><span class="nav-ai-mark" aria-hidden="true">✦</span>n.ai</a>
         <a href="faq.html">FAQ</a></div>
     </nav>
   </header>
@@ -456,8 +456,8 @@
       <span>Твоя новая история.</span>
     </div>
   </footer>
-<script src="site.js?v=20261211-header7" defer></script>
-<script src="aurora.js?v=20261209-prism4" defer></script>
+<script src="/site.js?v=20261212-shared-ui1" defer></script>
+<script src="/aurora.js?v=20261212-shared-ui1" defer></script>
 <script>
 (function(){
   var btn=document.querySelector('.menu'),links=document.querySelector('.links');

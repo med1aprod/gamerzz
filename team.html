@@ -10,8 +10,8 @@ if (window.location.hostname === 'nexusroleplay.ru' || window.location.hostname 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080716">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="/aurora.css?v=20261211-liquidglass2">
-<link rel="stylesheet" href="site-extras.css?v=20261211-liquidglass2">
+<link rel="stylesheet" href="/aurora.css?v=20261212-shared-ui1">
+<link rel="stylesheet" href="site-extras.css?v=20261212-shared-ui1">
 <script src="config.js"></script>
 <script src="role-icons-embed.js"></script>
 <title>Команда — Nexus RP</title>
@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}
     <a class="brand" href="index.html"><img src="logo.png?v=2" alt="Nexus"> NEXUS <b>RP</b></a>
     <button type="button" class="menu" aria-label="Меню">☰</button>
     <div class="links">
-      <a href="index.html">Главная</a><a href="donate.html">Донат</a><a href="discord.html">Discord</a><a href="rules.html">Правила</a><a href="news.html">Новости</a><a href="team.html" class="active">Команда</a><a href="m/nexus/intelligence.html">n.ai</a><a href="faq.html">FAQ</a>
+      <a href="index.html">Главная</a><a href="donate.html">Донат</a><a href="discord.html">Discord</a><a href="rules.html">Правила</a><a href="news.html">Новости</a><a href="team.html" class="active">Команда</a><a href="m/nexus/intelligence.html" class="nav-ai"><span class="nav-ai-mark" aria-hidden="true">✦</span>n.ai</a><a href="faq.html">FAQ</a>
     </div>
   </nav>
 </header>
@@ -106,8 +106,8 @@ a{color:inherit;text-decoration:none}
 <div class="wrap" id="teamRoot" style="padding-bottom:72px"></div>
 <div class="modal-bg" id="profileModal"><div class="modal glass" id="profileCard"></div></div>
 <footer class="footer"><div class="wrap footer-row"><span>© 2026 NEXUS RP · Roblox RolePlay</span><span>Твоя новая история.</span></div></footer>
-<script src="site.js?v=20261211-header7" defer></script>
-<script src="aurora.js?v=20261209-prism4" defer></script>
+<script src="/site.js?v=20261212-shared-ui1" defer></script>
+<script src="/aurora.js?v=20261212-shared-ui1" defer></script>
 <script>
 (function(){
   var btn=document.querySelector('.menu'),links=document.querySelector('.links');
@@ -116,7 +116,7 @@ a{color:inherit;text-decoration:none}
   var ICON_KEY={'Владелец':'owner','Операционный директор':'coo','WEB Developer':'dev','Учредительный совет':'board','Команда разработки':'dev','PR менеджер':'pr'};
   var ROLE_STYLE={'Владелец':{color:'#62f2d4',bg:'rgba(98,242,212,0.14)',border:'rgba(98,242,212,0.35)'},'Операционный директор':{color:'#5eead4',bg:'rgba(94,234,212,0.14)',border:'rgba(94,234,212,0.35)'},'WEB Developer':{color:'#c4b5fd',bg:'rgba(196,181,253,0.14)',border:'rgba(196,181,253,0.35)'},'Учредительный совет':{color:'#93c5fd',bg:'rgba(147,197,253,0.14)',border:'rgba(147,197,253,0.35)'},'Команда разработки':{color:'#a78bfa',bg:'rgba(167,139,250,0.14)',border:'rgba(167,139,250,0.35)'},'PR менеджер':{color:'#fb7185',bg:'rgba(251,113,133,0.14)',border:'rgba(251,113,133,0.35)'}};
   var ROLE_DESC={'Владелец':'Основатель проекта. Стратегия, развитие и финальные решения.','Операционный директор':'Операционное управление, координация команд, WEB.','WEB Developer':'Разработка и поддержка сайта и веб-сервисов.','Учредительный совет':'Стратегическое управление и ключевые решения.','Команда разработки':'Сайт, бот, инфраструктура и техническая часть.','PR менеджер':'Публичный образ, контент, коммуникации и медиа.'};
-  var FALLBACK={members:[{display_name:'probablywornet',username:'probablywornet',avatar:'https://cdn.discordapp.com/avatars/1006866784202276874/2cae9d250efa6f7aaa60b1b4906f7a94.png?size=256',roles:['Владелец','Учредительный совет','Команда разработки']},{display_name:'PR/HR Media',username:'med1aprod',avatar:'https://cdn.discordapp.com/avatars/784821076316258354/070001cc8025ac6aad97c4b779032726.png?size=256',roles:['Операционный директор','WEB Developer','Команда разработки','PR менеджер']},{display_name:'coldcash',username:'coldcsh',avatar:'https://cdn.discordapp.com/embed/avatars/5.png?size=256',roles:['Учредительный совет','Команда разработки']},{display_name:'moxitopc',username:'moxitopc',avatar:'https://cdn.discordapp.com/avatars/964878692402729011/31603bf500e41c4cc0f3b8c3b2cf0f78.png?size=256',roles:['Учредительный совет','Команда разработки']}]};
+  var FALLBACK={members:[{display_name:'probablywornet',username:'probablywornet',avatar:'/avatar-wornet.jpg',roles:['Владелец','Учредительный совет','Команда разработки']},{display_name:'PR/HR Media',username:'med1aprod',avatar:'/avatar-med1aprod.jpg',roles:['Операционный директор','WEB Developer','Команда разработки','PR менеджер']},{display_name:'coldcash',username:'coldcsh',avatar:'/avatar-coldcash.jpg',roles:['Учредительный совет','Команда разработки']},{display_name:'moxitopc',username:'moxitopc',avatar:'/avatar-moxitopc.jpg',roles:['Учредительный совет','Команда разработки']}]};
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function iconSrc(role){var map=window.NEXUS_ROLE_ICONS||{};var key=ICON_KEY[role];return(key&&map[key])||'';}
   function iconHtml(role,size){var src=iconSrc(role);if(!src)return'';var w=size||14;return'<img src="'+src+'" alt="" width="'+w+'" height="'+w+'" style="width:'+w+'px;height:'+w+'px;object-fit:contain">';}
@@ -125,7 +125,7 @@ a{color:inherit;text-decoration:none}
   function primaryRole(m){for(var i=0;i<ROLE_ORDER.length;i++){if((m.roles||[]).indexOf(ROLE_ORDER[i])!==-1)return ROLE_ORDER[i];}return(m.roles&&m.roles[0])||'Команда';}
   var root=document.getElementById('teamRoot'),modalBg=document.getElementById('profileModal'),modalCard=document.getElementById('profileCard');
   function openProfile(m){if(!m)return;var pr=primaryRole(m),s=styleOf(pr);
-    modalCard.innerHTML='<div class="avatar-wrap" style="background:linear-gradient(145deg,'+s.color+'88,'+s.border+')"><img class="avatar-img" src="'+esc(m.avatar)+'" alt=""></div><h2>'+esc(m.display_name||m.username)+'</h2><div class="uname">@'+esc(m.username)+'</div><div class="roles">'+(m.roles||[]).map(badge).join('')+'</div><p class="bio">'+esc(ROLE_DESC[pr]||'')+'</p><ul class="role-list">'+(m.roles||[]).map(function(r){var st=styleOf(r);return'<li>'+iconHtml(r,18)+' <b style="color:'+st.color+'">'+esc(r)+'</b> — '+esc(ROLE_DESC[r]||'')+'</li>';}).join('')+'</ul><button type="button" class="close" id="closeProfile">Закрыть</button>';
+    modalCard.innerHTML='<div class="avatar-wrap" style="background:linear-gradient(145deg,'+s.color+'88,'+s.border+')"><img class="avatar-img" src="'+esc(m.avatar)+'" alt="" onerror="this.onerror=null;this.src=\'/favicon-144.png\'"></div><h2>'+esc(m.display_name||m.username)+'</h2><div class="uname">@'+esc(m.username)+'</div><div class="roles">'+(m.roles||[]).map(badge).join('')+'</div><p class="bio">'+esc(ROLE_DESC[pr]||'')+'</p><ul class="role-list">'+(m.roles||[]).map(function(r){var st=styleOf(r);return'<li>'+iconHtml(r,18)+' <b style="color:'+st.color+'">'+esc(r)+'</b> — '+esc(ROLE_DESC[r]||'')+'</li>';}).join('')+'</ul><button type="button" class="close" id="closeProfile">Закрыть</button>';
     modalBg.classList.add('open');var c=document.getElementById('closeProfile');if(c)c.onclick=function(){modalBg.classList.remove('open');};
   }
   modalBg.addEventListener('click',function(e){if(e.target===modalBg)modalBg.classList.remove('open');});

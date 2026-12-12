@@ -102,7 +102,10 @@
       bindHeader();
       bindNavIndicator();
       document.querySelectorAll('a[href*="intelligence"]').forEach(function (a) {
-        if (/intelligence/i.test(a.textContent) || a.textContent.trim() === 'Intelligence') a.textContent = 'n.ai';
+        if (!a.classList.contains('nav-ai')) {
+          a.classList.add('nav-ai');
+          a.innerHTML = '<span class="nav-ai-mark" aria-hidden="true">✦</span>n.ai';
+        }
       });
     } catch (e) {}
   }
