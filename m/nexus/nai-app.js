@@ -34,9 +34,11 @@
     var label = badge.querySelector("span");
     fetch("/api/nai", { method: "GET", credentials: "same-origin", cache: "no-store" })
       .then(function (res) {
-        var type = res.headers.get("content-type") || "";\n        var exists = res.status === 405 || (res.ok && /application\\/json/i.test(type)) || (res.status >= 400 && res.status !== 404 && res.status !== 501);
-        badge.setAttribute("data-state", exists ? "up" : "down");
-        if (label) label.textContent = exists ? "API-маршрут найден" : "API-маршрут не найден";
+        return res.json().catch(function () { return null; }).then(function (payload) {
+          var ready = !!(res.ok && payload && payload.ok && payload.configured);
+          badge.setAttribute("data-state", ready ? "up" : "down");
+          if (label) label.textContent = ready ? "Сервис подключён" : (res.ok && payload && payload.configured === false ? "Нужен ключ GROQ_API_KEY" : "API недоступно");
+        });
       })
       .catch(function () {
         badge.setAttribute("data-state", "down");
@@ -82,7 +84,7 @@
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
       cache: "no-store",
-      body: JSON.stringify({ messages: messages })
+      body: JSON.stringify({ messages: messages, mode: devMode ? "developer" : "standard" })
     }).then(function (res) {
       return res.text().then(function (raw) {
         var payload = null;
@@ -196,9 +198,11 @@
   }
   var chips = document.getElementById("chips");
   if (chips) chips.addEventListener("click", function (e) { var b = e.target.closest("button[data-q]"); if (b) send(b.getAttribute("data-q")); });
+  var rail = document.querySelector(".ai-rail");
+  if (rail) rail.addEventListener("click", function (e) { var b = e.target.closest("button[data-q]"); if (b) send(b.getAttribute("data-q")); });
   var menu = document.querySelector(".menu"), links = document.querySelector(".links");
   if (menu && links) {
-    menu.addEventListener("click", function (e) { e.stopPropagation(); links.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) { e.stopPropagation(); var opened = links.classList.toggle("open"); menu.setAttribute("aria-expanded", opened ? "true" : "false"); });
     document.addEventListener("click", function (e) { if (!links.classList.contains("open")) return; if (links.contains(e.target) || menu.contains(e.target)) return; links.classList.remove("open"); });
   }
 })();

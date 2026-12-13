@@ -30,40 +30,12 @@
 
   function bindHeader() {
     var header = document.querySelector('header.top');
-    if (!header || isNai) return;
-    var state = 'full';
-    function apply(next) {
-      if (next === state) return;
-      state = next;
-      header.classList.toggle('is-thin', next === 'thin');
-      header.classList.remove('is-compact', 'is-mini');
-      header.setAttribute('data-header-state', next);
-      if (next === 'thin') {
-        var links = document.querySelector('.links');
-        if (links) links.classList.remove('open');
-      }
-    }
-    function update() {
-      var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-      if (state === 'full' && y > 72) apply('thin');
-      else if (state === 'thin' && y < 24) apply('full');
-    }
-    header.addEventListener('click', function (e) {
-      if (state !== 'thin') return;
-      if (e.target.closest && e.target.closest('a, button')) return;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () { ticking = false; update(); });
-    }, { passive: true });
-    update();
+    if (!header) return;
+    header.classList.add('nexus-header');
+    header.setAttribute('data-header-state', 'full');
   }
 
   function bindNavIndicator() {
-    if (isNai) return;
     if (window.matchMedia('(max-width:900px)').matches) return;
     var links = document.querySelector('.links');
     if (!links || links.querySelector('.nav-indicator')) return;
@@ -162,7 +134,7 @@
 
   function injectNexusStyles() {
     if (!document.querySelector('link[data-nexus-visual]')) {
-      var l=document.createElement('link');l.rel='stylesheet';l.href='/nexus-3d.css?v=20261212-legendary';l.setAttribute('data-nexus-visual','1');document.head.appendChild(l);
+      var l=document.createElement('link');l.rel='stylesheet';l.href='/nexus-3d.css?v=20261213-unified1';l.setAttribute('data-nexus-visual','1');document.head.appendChild(l);
     }
     if(isFaq){document.body.classList.add('page-faq');var h=document.querySelector('.page-title');if(h&&!document.querySelector('.faq-kicker')){var k=document.createElement('div');k.className='faq-kicker';k.textContent='NEXUS RP · KNOWLEDGE BASE';h.parentNode.insertBefore(k,h);}}
   }
