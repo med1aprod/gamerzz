@@ -30,11 +30,9 @@
 
   function bindHeader() {
     var header = document.querySelector('header.top');
-    if (!header || header._nexusHeaderBound) return;
-    header._nexusHeaderBound = true;
+    if (!header) return;
     header.classList.add('nexus-header');
     header.classList.remove('is-thin');
-    header.setAttribute('data-header-state', 'full');
   }
 
   function bindNavIndicator() {
@@ -135,11 +133,17 @@
   }
 
   function injectNexusStyles() {
-    var l = document.querySelector('link[data-nexus-visual],link[href*="/nexus-3d.css"]');
-    if (!l) { l = document.createElement('link'); l.rel = 'stylesheet'; document.head.appendChild(l); }
-    l.href = '/nexus-3d.css?v=20261214-shell2';
-    l.setAttribute('data-nexus-visual', '1');
-    if(isFaq){document.body.classList.add('page-faq');var h=document.querySelector('.page-title');if(h&&!document.querySelector('.faq-kicker')){var k=document.createElement('div');k.className='faq-kicker';k.textContent='NEXUS RP · KNOWLEDGE BASE';h.parentNode.insertBefore(k,h);}}
+    /* Visual styles are linked synchronously in each page head to prevent a first-paint flash. */
+    if (isFaq) {
+      document.body.classList.add('page-faq');
+      var h = document.querySelector('.page-title');
+      if (h && !document.querySelector('.faq-kicker')) {
+        var k = document.createElement('div');
+        k.className = 'faq-kicker';
+        k.textContent = 'NEXUS RP · KNOWLEDGE BASE';
+        h.parentNode.insertBefore(k, h);
+      }
+    }
   }
   function bindPageTransitions() {
     var loader = document.getElementById('pageLoader');
