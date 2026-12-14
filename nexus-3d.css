@@ -109,7 +109,7 @@ html.nexus-page-scrolled body header.top.nexus-header > nav,
 html body header.top.nexus-header.is-thin > .nav,
 html body header.top.nexus-header.is-thin > .nav-wrap,
 html body header.top.nexus-header.is-thin > nav {
-  display: flex !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+  display: flex !important; opacity: 0 !important; visibility: visible !important; pointer-events: none !important;
   min-height: 0 !important; height: 0 !important; max-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important;
 }
 @media(max-width:480px) {
