@@ -310,3 +310,24 @@ header.top.is-thin{background:linear-gradient(90deg,transparent,#9b7cff,#62f2d4,
 .links a.nav-ai:hover,.links a.nav-ai.active{color:#fff!important;border-color:rgba(98,242,212,.42)!important;background:linear-gradient(112deg,rgba(155,124,255,.28),rgba(98,242,212,.16),rgba(255,111,174,.18))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 22px rgba(98,242,212,.13)!important}
 .nav-ai-mark{display:inline-grid;place-items:center;width:15px;height:15px;font-size:13px;line-height:1;color:#62f2d4;text-shadow:0 0 10px rgba(98,242,212,.7)}
 @media(max-width:900px){.links a.nav-ai{justify-content:flex-start!important}}
+
+/* Stable shared header: scrolling must never morph or collapse the navigation. */
+header.top,
+header.top.is-thin {
+  width: min(1140px, calc(100% - 24px)) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 8px 12px 8px 16px !important;
+  border: 1px solid var(--nexus-glass-edge, rgba(225,235,255,.19)) !important;
+  border-radius: 18px !important;
+  cursor: default !important;
+  transition: border-color .35s ease, box-shadow .35s ease, background .35s ease !important;
+}
+header.top.is-thin .nav {
+  height: auto !important;
+  min-height: 0 !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}

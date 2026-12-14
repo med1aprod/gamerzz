@@ -30,27 +30,9 @@
 
   function bindHeader() {
     var header = document.querySelector('header.top');
-    if (!header || header._nexusHeaderBound) return;
-    header._nexusHeaderBound = true;
+    if (!header) return;
     header.classList.add('nexus-header');
-    header.setAttribute('data-header-state', 'full');
-    header.setAttribute('tabindex', '0');
-    var threshold = 96;
-    function sync() {
-      var thin = window.scrollY > threshold;
-      header.classList.toggle('is-thin', thin && !header.matches(':hover') && !header.contains(document.activeElement));
-      header.setAttribute('data-header-state', header.classList.contains('is-thin') ? 'thin' : 'full');
-    }
-    header.addEventListener('mouseenter', function () { header.classList.remove('is-thin'); header.setAttribute('data-header-state', 'full'); });
-    header.addEventListener('mouseleave', sync);
-    header.addEventListener('focusin', function () { header.classList.remove('is-thin'); header.setAttribute('data-header-state', 'full'); });
-    header.addEventListener('focusout', function () { window.requestAnimationFrame(sync); });
-    header.addEventListener('click', function (e) {
-      if (header.classList.contains('is-thin') && e.target === header) { header.classList.remove('is-thin'); header.setAttribute('data-header-state', 'full'); }
-    });
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync, { passive: true });
-    sync();
+    header.classList.remove('is-thin');
   }
 
   function bindNavIndicator() {
@@ -151,11 +133,17 @@
   }
 
   function injectNexusStyles() {
-    var l = document.querySelector('link[data-nexus-visual],link[href*="/nexus-3d.css"]');
-    if (!l) { l = document.createElement('link'); l.rel = 'stylesheet'; document.head.appendChild(l); }
-    l.href = '/nexus-3d.css?v=20261214-shell2';
-    l.setAttribute('data-nexus-visual', '1');
-    if(isFaq){document.body.classList.add('page-faq');var h=document.querySelector('.page-title');if(h&&!document.querySelector('.faq-kicker')){var k=document.createElement('div');k.className='faq-kicker';k.textContent='NEXUS RP · KNOWLEDGE BASE';h.parentNode.insertBefore(k,h);}}
+    /* Visual styles are linked synchronously in each page head to prevent a first-paint flash. */
+    if (isFaq) {
+      document.body.classList.add('page-faq');
+      var h = document.querySelector('.page-title');
+      if (h && !document.querySelector('.faq-kicker')) {
+        var k = document.createElement('div');
+        k.className = 'faq-kicker';
+        k.textContent = 'NEXUS RP · KNOWLEDGE BASE';
+        h.parentNode.insertBefore(k, h);
+      }
+    }
   }
   function bindPageTransitions() {
     var loader = document.getElementById('pageLoader');
