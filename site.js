@@ -30,9 +30,27 @@
 
   function bindHeader() {
     var header = document.querySelector('header.top');
-    if (!header) return;
+    if (!header || header._nexusHeaderBound) return;
+    header._nexusHeaderBound = true;
     header.classList.add('nexus-header');
     header.setAttribute('data-header-state', 'full');
+    header.setAttribute('tabindex', '0');
+    var threshold = 96;
+    function sync() {
+      var thin = window.scrollY > threshold;
+      header.classList.toggle('is-thin', thin && !header.matches(':hover') && !header.contains(document.activeElement));
+      header.setAttribute('data-header-state', header.classList.contains('is-thin') ? 'thin' : 'full');
+    }
+    header.addEventListener('mouseenter', function () { header.classList.remove('is-thin'); header.setAttribute('data-header-state', 'full'); });
+    header.addEventListener('mouseleave', sync);
+    header.addEventListener('focusin', function () { header.classList.remove('is-thin'); header.setAttribute('data-header-state', 'full'); });
+    header.addEventListener('focusout', function () { window.requestAnimationFrame(sync); });
+    header.addEventListener('click', function (e) {
+      if (header.classList.contains('is-thin') && e.target === header) { header.classList.remove('is-thin'); header.setAttribute('data-header-state', 'full'); }
+    });
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
   }
 
   function bindNavIndicator() {
@@ -133,11 +151,36 @@
   }
 
   function injectNexusStyles() {
-    if (!document.querySelector('link[data-nexus-visual]')) {
-      var l=document.createElement('link');l.rel='stylesheet';l.href='/nexus-3d.css?v=20261213-unified1';l.setAttribute('data-nexus-visual','1');document.head.appendChild(l);
-    }
+    var l = document.querySelector('link[data-nexus-visual],link[href*="/nexus-3d.css"]');
+    if (!l) { l = document.createElement('link'); l.rel = 'stylesheet'; document.head.appendChild(l); }
+    l.href = '/nexus-3d.css?v=20261214-shell2';
+    l.setAttribute('data-nexus-visual', '1');
     if(isFaq){document.body.classList.add('page-faq');var h=document.querySelector('.page-title');if(h&&!document.querySelector('.faq-kicker')){var k=document.createElement('div');k.className='faq-kicker';k.textContent='NEXUS RP · KNOWLEDGE BASE';h.parentNode.insertBefore(k,h);}}
   }
+  function bindPageTransitions() {
+    var loader = document.getElementById('pageLoader');
+    if (loader) return;
+    loader = document.createElement('div');
+    loader.id = 'pageLoader';
+    loader.className = 'page-loader nexus-shared-loader';
+    loader.setAttribute('aria-hidden', 'true');
+    loader.innerHTML = '<div class="loader-box"><div class="loader-spinner"></div><div class="loader-title">NEXUS RP</div><div class="loader-sub">Открываем страницу</div></div>';
+    document.body.appendChild(loader);
+    var navigating = false;
+    document.addEventListener('click', function (e) {
+      if (navigating || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var link = e.target.closest && e.target.closest('a[href]');
+      if (!link || link.target === '_blank' || link.hasAttribute('download') || link.hasAttribute('data-no-transition')) return;
+      var href = link.getAttribute('href');
+      if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+      var url;
+      try { url = new URL(href, location.href); } catch (_) { return; }
+      if (url.origin !== location.origin || url.href === location.href) return;
+      e.preventDefault(); navigating = true; loader.classList.add('active'); loader.setAttribute('aria-hidden', 'false');
+      window.setTimeout(function () { location.assign(url.href); }, 320);
+    }, true);
+  }
+
   function initLegendaryEasterEgg() {
     var key='nexus-legendary-roll-20261212',state=null;
     try{state=sessionStorage.getItem(key);if(!state){state=Math.random()<0.00001?'won':'miss';sessionStorage.setItem(key,state);}}
@@ -156,6 +199,7 @@
   function init() {
     patchUI();
     injectNexusStyles();
+    bindPageTransitions();
     initLegendaryEasterEgg();
     if (path.indexOf('adminroleplay') !== -1) return;
     if (path.indexOf('not-approved') !== -1) return;

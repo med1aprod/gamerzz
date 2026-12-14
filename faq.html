@@ -52,28 +52,14 @@ a{color:inherit;text-decoration:none}
 @media(max-width:600px){.wrap{padding-top:92px}.faq-q{padding:15px 14px;font-size:14px}.faq-a{padding-left:14px;padding-right:14px}.faq-a-inner{padding-bottom:14px}}
 @media(prefers-reduced-motion:reduce){.faq-a,.faq-q span{transition:none}}
 
-.top{backdrop-filter:blur(28px) saturate(175%)!important;-webkit-backdrop-filter:blur(28px) saturate(175%)!important;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.045))!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 12px 40px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.16)!important}.top .nav-indicator,.top .links:before,.top .links:after{display:none!important;opacity:0!important;animation:none!important}.top.is-compact{width:min(1100px,calc(100% - 24px))!important}.top.is-compact .nav{padding:0!important;min-height:0!important}
-
-/* Stable FAQ header: no fixed+sticky coordinate conflict, no scroll morphing. */
-header.top[data-faq-header="true"]{
-  position:sticky!important;top:12px!important;left:auto!important;right:auto!important;
-  transform:none!important;margin:12px auto 0!important;
-  width:min(1100px,calc(100% - 24px))!important;
-}
-header.top[data-faq-header="true"].is-compact,
-header.top[data-faq-header="true"].is-mini{
-  width:min(1100px,calc(100% - 24px))!important;
-}
-header.top[data-faq-header="true"] .nav-indicator,
-header.top[data-faq-header="true"] .links::before,
-header.top[data-faq-header="true"] .links::after{display:none!important;content:none!important}
+/* Shared Nexus header styles are loaded from nexus-3d.css. */
 .wrap{padding-top:42px!important}
 @media(max-width:980px){.wrap{padding-top:30px!important}}
 
 </style>
 </head>
 <body>
-<header class="top glass" data-faq-header="true"><nav class="nav">
+<header class="top glass"><nav class="nav">
 <a class="brand" href="/index.html"><img src="logo.png?v=2" alt="">NEXUS <b>RP</b></a>
 <button type="button" class="menu" aria-label="Меню" aria-expanded="false">☰</button>
 <div class="links">
@@ -107,7 +93,7 @@ header.top[data-faq-header="true"] .links::after{display:none!important;content:
 </div>
 <div style="margin-top:8px;font-size:11px;opacity:.75">Оперативные тревоги · ракеты и БПЛА · alarm.nexusroleplay.ru</div>
 </footer>
-<script src="/site.js?v=20261213-unified1" defer></script>
+<script src="/site.js?v=20261214-shell2" defer></script>
 <script src="/aurora.js?v=20261213-unified1" defer></script>
 <script>
 (function(){
