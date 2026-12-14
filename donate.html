@@ -12,7 +12,18 @@
 <meta name="theme-color" content="#080716">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="stylesheet" href="/aurora.css?v=20261214-headerfix1">
+<script>
+(function () {
+  function syncHeaderState() {
+    document.documentElement.classList.toggle('nexus-page-scrolled', window.scrollY > 0);
+  }
+  syncHeaderState();
+  window.addEventListener('scroll', syncHeaderState, { passive: true });
+  window.addEventListener('pageshow', syncHeaderState);
+})();
+</script>
+<link rel="stylesheet" href="/aurora.css?v=20261214-binary-header1">
+<link rel="stylesheet" href="/nexus-3d.css?v=20261214-binary-header1">
   <link rel="stylesheet" href="site-extras.css?v=20261212-shared-ui1">
   <script src="config.js"></script>
 <title>Донат — Nexus RP</title>
@@ -207,7 +218,7 @@
       <div class="loader-sub" id="loaderSub">Подготовка перехода</div>
     </div>
   </div>
-  <header class="top glass">
+  <header class="top glass nexus-header">
     <nav class="nav">
       <a class="brand" href="index.html"><img src="logo.png?v=2" alt="Nexus"> NEXUS <b>RP</b></a>
       <button type="button" class="menu" aria-label="Меню" aria-expanded="false">☰</button>
@@ -244,7 +255,7 @@
       <span>Твоя новая история.</span>
     </div>
   </footer>
-<script src="/site.js?v=20261214-headerfix1" defer></script>
+<script src="/site.js?v=20261214-binary-header1" defer></script>
 <script src="/aurora.js?v=20261213-unified1" defer></script>
 <script>
 (function(){
