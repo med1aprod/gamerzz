@@ -1,0 +1,11 @@
+schema = "EDGE_RULE_SET_V1"
+
+[[rule]]
+id = "nai-api"
+when.path = { exact = "/api/nai" }
+action.pipeline = {
+  override = true,
+  steps = [
+    { handle = "nai" },
+  ],
+}
