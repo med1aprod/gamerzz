@@ -74,7 +74,7 @@
     var div = document.createElement("div");
     div.className = "msg " + (role === "user" ? "user" : "ai");
     if (role === "user") div.innerHTML = '<div class="bubble">' + esc(text) + "</div>";
-    else div.innerHTML = '<div class="bubble"><div class="who">n.ai</div><div class="md">' + renderMd(text) + '</div><div class="ai-disclaimer"><span class="ai-disclaimer-mark">i</span><span><b>n.ai provides</b> информационные ответы, которые могут отличаться от реальности или актуальной ситуации. <strong>Финальное решение по спорным вопросам принимает администрация Nexus RP.</strong></span></div></div>';
+    else div.innerHTML = '<div class="bubble"><div class="who">n.ai</div><div class="md">' + renderMd(text) + '</div><div class="ai-disclaimer"><span class="ai-disclaimer-mark">i</span><span><b>n.ai provides</b> informational responses that may differ from reality or the current situation. <strong>The final decision on disputed matters rests with the Nexus RP administration.</strong></span></div></div>';
     scroll.appendChild(div); scroll.scrollTop = scroll.scrollHeight;
   }
   function setBusy(on) { busy = on; if (sendBtn) sendBtn.disabled = on; if (typing) typing.classList.toggle("on", on); }
