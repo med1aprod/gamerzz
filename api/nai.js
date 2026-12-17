@@ -27,7 +27,7 @@ const DEVELOPER_SYSTEM = [
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  if (req.method === "GET") return res.status(200).json({ ok: true, configured: Boolean(process.env.GROQ_API_KEY), provider: "groq" });
+  if (req.method === "GET") return res.status(200).json({ ok: true, configured: String(process.env.GROQ_API_KEY || "").trim().length > 0, provider: "groq" });
   if (req.method !== "POST") {
     res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ error: "Method not allowed", code: "METHOD_NOT_ALLOWED" });
