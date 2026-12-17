@@ -26,7 +26,10 @@
       return;
     }
     api.dataset.state=d.authenticated&&d.modelAvailable!==false?"up":"down";
-    api.querySelector("span").textContent=(d.diagnostic||("Groq auth="+d.authenticated+", modelAvailable="+d.modelAvailable+", model="+(d.model||"не указан")))+(d.version?" · "+d.version:"");
+    const bindings=d.keyBindings||{};
+    const bindingInfo=["primary","reserveKey","reserve","reserveShort","keyReserve","key2"].filter(k=>typeof bindings[k]==="boolean").map(k=>k+"="+(bindings[k]?"on":"off")).join(", ");
+    const environment=d.runtime&&d.runtime.environment?d.runtime.environment:"unknown";
+    api.querySelector("span").textContent=(d.diagnostic||("Groq auth="+d.authenticated+", modelAvailable="+d.modelAvailable+", model="+(d.model||"не указан")))+(d.keySlot?" · активен: "+d.keySlot:"")+" · env: "+environment+(bindingInfo?" · bindings: "+bindingInfo:"")+(d.version?" · "+d.version:"");
   }).catch(e=>{api.dataset.state="down";api.querySelector("span").textContent="Диагностика API не удалась: "+e.message});
 
 })();
