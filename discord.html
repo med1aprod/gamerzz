@@ -40,7 +40,7 @@
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       background: var(--bg); color: var(--text);
-      font-family: 'Manrope', system-ui, sans-serif;
+      font-family: 'Druk Wide', system-ui, sans-serif;
       min-height: 100vh; overflow-x: hidden; line-height: 1.55;
     }
     .bg-3d { display: none !important; }
@@ -61,7 +61,7 @@
     .nav { display: flex; align-items: center; gap: 10px; position: relative; }
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-family: 'Unbounded', sans-serif; font-weight: 700; letter-spacing: 0.03em; font-size: 14px;
+      font-family: 'Druk Wide', sans-serif; font-weight: 700; letter-spacing: 0.03em; font-size: 14px;
     }
     .brand img {
       width: 32px; height: 32px; object-fit: contain;
@@ -108,7 +108,7 @@
       color: var(--gold); margin-bottom: 14px;
     }
     .cine-header h1 {
-      font-family: 'Unbounded', sans-serif;
+      font-family: 'Druk Wide', sans-serif;
       font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 800;
       letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 14px;
     }
@@ -141,7 +141,7 @@
       border-radius: 50%; animation: spin 0.75s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .loader-title { font-family: 'Unbounded', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; color: var(--gold-bright); }
+    .loader-title { font-family: 'Druk Wide', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; color: var(--gold-bright); }
     .loader-sub { font-size: 13px; color: var(--muted); }
     @media (max-width: 900px) {
       .nav-indicator { display: none !important; }
@@ -176,7 +176,7 @@
       display: flex; align-items: center; justify-content: center; font-size: 32px;
       box-shadow: 0 12px 32px rgba(88,101,242,0.4);
     }
-    .discord-card h2 { font-family: 'Unbounded', sans-serif; font-size: 1.35rem; font-weight: 700; margin-bottom: 10px; }
+    .discord-card h2 { font-family: 'Druk Wide', sans-serif; font-size: 1.35rem; font-weight: 700; margin-bottom: 10px; }
     .discord-card p { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
     .btn-discord {
       display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 14px;
@@ -187,7 +187,7 @@
     .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; max-width: 720px; margin: 0 auto 40px; }
     .feat { padding: 18px 16px; border-radius: 16px; text-align: center; }
     .feat .fi { font-size: 22px; margin-bottom: 8px; }
-    .feat h3 { font-family: 'Unbounded', sans-serif; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    .feat h3 { font-family: 'Druk Wide', sans-serif; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
     .feat p { color: var(--muted); font-size: 0.82rem; }
     .cine-header h1 span {
       background: linear-gradient(135deg, #fff 5%, #a5b4fc 40%, #5865F2 100%);
@@ -227,7 +227,7 @@
     <div class="discord-card glass tilt-card" style="padding:0;overflow:hidden;max-width:520px">
       <div class="dc-banner" style="position:relative;height:140px;background:radial-gradient(ellipse 70% 80% at 20% 50%,#6f4034 0%,#241b18 72%);display:flex;align-items:center;justify-content:flex-end;padding:24px 28px">
         <img src="logo.png?v=2" alt="" style="position:absolute;left:24px;width:64px;height:64px;filter:drop-shadow(0 0 20px rgba(224,122,95,0.42))">
-        <div style="text-align:right;font-family:Unbounded,sans-serif;font-weight:800;line-height:1.1">
+        <div style="text-align:right;font-family:Druk Wide,sans-serif;font-weight:800;line-height:1.1">
           <div style="font-size:1.6rem;color:#fff">Discord</div>
           
         </div>
@@ -290,24 +290,7 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
 (function(){
-  var internal=[{title:"Инициализация...",sub:"Подготовка перехода"},{title:"Синхронизация...",sub:"Загрузка данных Nexus"},{title:"Почти готово",sub:"Формирование маршрута"},{title:"Переход...",sub:"Открываем страницу"}];
-  var external=[{title:"Проверка безопасности...",sub:"Анализ внешнего ресурса"},{title:"Верификация ссылки...",sub:"Защита соединения"},{title:"Готово",sub:"Безопасный переход"}];
-  function run(href,ext){
-    var loader=document.getElementById('pageLoader'),titleEl=document.getElementById('loaderTitle'),subEl=document.getElementById('loaderSub');
-    if(!loader){if(ext)window.open(href,'_blank','noopener');else location.href=href;return;}
-    var phrases=ext?external:internal;loader.classList.add('active');var i=0;
-    if(titleEl)titleEl.textContent=phrases[0].title;if(subEl)subEl.textContent=phrases[0].sub;
-    var iv=setInterval(function(){i++;if(i<phrases.length){if(titleEl)titleEl.textContent=phrases[i].title;if(subEl)subEl.textContent=phrases[i].sub;}},ext?400:280);
-    setTimeout(function(){clearInterval(iv);if(ext){window.open(href,'_blank','noopener');loader.classList.remove('active');}else location.href=href;},ext?(1100+Math.random()*400):(650+Math.random()*350));
-  }
-  document.querySelectorAll('a[href]').forEach(function(link){
-    link.addEventListener('click',function(e){
-      var href=link.getAttribute('href');if(!href||href.charAt(0)==='#')return;
-      if(link.hasAttribute('data-external')||/^https?:\/\//i.test(href)){e.preventDefault();run(href,true);return;}
-      if(/\.html($|\?|#)/.test(href)){e.preventDefault();run(href,false);}
-    });
-  });
-})();
+
 </script>
 
 
