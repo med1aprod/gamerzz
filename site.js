@@ -22,7 +22,7 @@
         head.appendChild(m);
       }
       add('name', 'description', 'Nexus RP — Roblox RolePlay проект.');
-      add('name', 'theme-color', '#080716');
+      add('name', 'theme-color', '#181615');
       add('property', 'og:title', document.title || 'Nexus RP');
       add('property', 'og:image', origin + '/favicon-144.png');
     } catch (e) {}
