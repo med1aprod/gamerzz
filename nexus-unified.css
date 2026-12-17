@@ -499,3 +499,9 @@ html body #naiApi span{font:400 11px/1.55 var(--nx-font-body)!important}
 @media(prefers-reduced-motion:reduce){
  html body .glass,html body .nx-glass,html body .rule-card,html body .float-chip{transition:none!important}
 }
+
+/* Emergency status page keeps the shared header above its centred message. */
+html body:has(.stage){display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow-x:hidden!important;overflow-y:auto!important}
+html body:has(.stage) .stage{margin:auto!important;width:min(520px,calc(100% - 30px))!important}
+html body:has(.stage) .brand{font-family:var(--nx-font-display)!important;font-weight:700!important}
+html body:has(.stage) .btn{font-family:var(--nx-font-body)!important;font-weight:650!important}
