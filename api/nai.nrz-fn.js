@@ -24,7 +24,7 @@ function nvidiaBindingDiagnostics(env = {}) {
   };
 }
 
-async function callNvidia(env, messages, system, maxTokens = 900) {
+async function callNvidia(env, messages, system, maxTokens = 4096) {
   const key = nvidiaApiKey(env);
   if (!key) {
     return {
