@@ -505,3 +505,6 @@ html body:has(.stage){display:flex!important;flex-direction:column!important;ali
 html body:has(.stage) .stage{margin:auto!important;width:min(520px,calc(100% - 30px))!important}
 html body:has(.stage) .brand{font-family:var(--nx-font-display)!important;font-weight:700!important}
 html body:has(.stage) .btn{font-family:var(--nx-font-body)!important;font-weight:650!important}
+
+/* Compact metadata stays in the modern text family; Druk Wide is reserved for brand and display headings. */
+html body .section-title,html body .nx-kicker,html body .num,html body .penalty,html body .feature-number,html body .overline,html body .eyebrow,html body .kicker{font-family:var(--nx-font-body)!important;font-weight:700!important;letter-spacing:.12em}
