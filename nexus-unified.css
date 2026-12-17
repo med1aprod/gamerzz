@@ -152,3 +152,17 @@ html[data-holiday=on] .site-header .nav-discord,html[data-holiday=on] .button-pr
 html[data-holiday=on] .hero h1 span,html[data-holiday=on] .section-heading h2 span{color:#d5bd86}
 html[data-holiday=on] .nx-holiday-toggle{border-color:#d6c18b77;background:rgba(22,44,34,.84);color:#e7d9b5}
 @media(prefers-reduced-motion:reduce){#nxSnowCanvas{display:none!important}.nx-holiday-toggle{transition:none}}
+
+/* Spectral edge dispersion: a thin rainbow rim instead of a white frosted fill. */
+.glass:after,.nx-glass:after,.liquid-glass:after,.nai-composer:after,.feature-card:after,.community-panel:after,.link-tile:after,.nx-panel:after,.nx-card:after,.nx-member:after,.nx-news-item:after,.nx-faq-item:after,.discord-card:after,.feat:after{
+ border:1px solid transparent!important;
+ background:linear-gradient(125deg,rgba(255,255,255,.26),rgba(255,110,145,.24) 18%,rgba(255,218,142,.19) 34%,rgba(114,224,255,.19) 52%,rgba(188,142,255,.18) 69%,rgba(255,255,255,.10) 84%,rgba(255,178,140,.20)) border-box!important;
+ -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ box-shadow:0 0 12px rgba(144,205,255,.035),inset 0 0 12px rgba(255,255,255,.018)!important
+}
+@supports ((backdrop-filter:url(#nexus-liquid-prism)) or (-webkit-backdrop-filter:url(#nexus-liquid-prism))){
+ .glass,.nx-glass,.liquid-glass,.nai-composer,.feature-card,.community-panel,.link-tile,.nx-panel,.nx-card,.nx-member,.nx-news-item,.nx-faq-item,.discord-card,.feat{
+  backdrop-filter:url(#nexus-liquid-prism) saturate(1.38) contrast(1.035)!important;
+  -webkit-backdrop-filter:url(#nexus-liquid-prism) saturate(1.38) contrast(1.035)!important
+ }
+}
