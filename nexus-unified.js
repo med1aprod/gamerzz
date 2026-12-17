@@ -1,4 +1,5 @@
 (()=>{'use strict';
+/* r5: querySelectorAll is required before Array.filter. */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const header=$('.site-header');
 if(header){
@@ -40,7 +41,7 @@ if(!$('#nxLiquidDefs')){
 }
 /* Remove only the obsolete full-screen transition overlay, never page content. */
 $$('#pageLoader,.page-loader,.nexus-page-loader,.page-transition').forEach(el=>el.remove());
-$('body *').filter(el=>el.children.length===0&&/Открываем страницу/i.test(el.textContent||'')).forEach(el=>{const overlay=el.closest('[class*="loader"],[class*="transition"],[id*="loader"]');if(overlay)overlay.remove();else{let p=el;for(let i=0;i<5&&p&&p!==document.body;i++,p=p.parentElement){const s=getComputedStyle(p);if((s.position==='fixed'||s.position==='sticky')&&/NEXUS RP/i.test(p.textContent||'')){p.remove();break}}}});
+$$('body *').filter(el=>el.children.length===0&&/Открываем страницу/i.test(el.textContent||'')).forEach(el=>{const overlay=el.closest('[class*="loader"],[class*="transition"],[id*="loader"]');if(overlay)overlay.remove();else{let p=el;for(let i=0;i<5&&p&&p!==document.body;i++,p=p.parentElement){const s=getComputedStyle(p);if((s.position==='fixed'||s.position==='sticky')&&/NEXUS RP/i.test(p.textContent||'')){p.remove();break}}}});
 /* Shared New Year switch. State is deliberately shared by every page on this origin. */
 const KEY='nexus-new-year-theme';let holiday=false;try{holiday=localStorage.getItem(KEY)==='true'}catch(_){}
 const applyHoliday=on=>{holiday=!!on;document.documentElement.dataset.holiday=holiday?'on':'off';try{localStorage.setItem(KEY,String(holiday))}catch(_){}const b=$('.nx-holiday-toggle');if(b){b.setAttribute('aria-pressed',String(holiday));b.innerHTML=holiday?'✦ Новогодний стиль: включён':'✧ Новогодний стиль';}};
