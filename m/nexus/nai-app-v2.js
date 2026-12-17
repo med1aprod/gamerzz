@@ -14,6 +14,6 @@
   send.addEventListener("click",()=>request(input.value));input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();request(input.value)}});
   input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px"});
   document.getElementById("naiSuggestions").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(b)request(b.dataset.q)});
-  const api=document.getElementById("naiApi");fetch("/api/nai",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json()).then(d=>{api.dataset.state=d&&d.authenticated?"up":"down";api.querySelector("span").textContent=d&&d.authenticated?"Groq: ключ принят":(d&&d.diagnostic?d.diagnostic:"Groq: проверка не пройдена")}).catch(()=>{api.dataset.state="down";api.querySelector("span").textContent="Не удалось проверить api.groq.com"});
+  const api=document.getElementById("naiApi");fetch("/api/nai",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json()).then(d=>{api.dataset.state=d&&d.authenticated&&d.modelAvailable!==false?"up":"down";api.querySelector("span").textContent=d&&d.diagnostic?d.diagnostic:"Groq: проверка не пройдена"}).catch(()=>{api.dataset.state="down";api.querySelector("span").textContent="Не удалось проверить api.groq.com"});
 
 })();
