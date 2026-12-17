@@ -29,7 +29,7 @@ if (location.hostname === 'nexusroleplay.ru' || location.hostname === 'www.nexus
 
 <link rel="stylesheet" href="site-extras.css">
 <script src="config.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#05040a;--text:#f4f0ff;--muted:#9b93b3;--gold:#e8c87a;--line:rgba(255,255,255,.12);--cyan:#7dd3fc}
 *{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
@@ -62,21 +62,12 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 <link rel="stylesheet" href="/nexus-3d.css?v=20261214-smooth-shared1">
 
 <link rel="stylesheet" href="/nexus-new.css?v=20261217">
-</head>
+<link rel="stylesheet" href="/nexus-unified.css?v=20261219"></head>
 <body>
-<header class="top glass nexus-header"><nav class="nav">
-<a class="brand" href="/index.html"><img src="/logo.png?v=2" alt="">NEXUS <b>RP</b></a>
-<button type="button" class="menu" aria-label="Меню">☰</button>
-<div class="links">
-<a href="/index.html">Главная</a>
-<a href="/donate.html">Донат</a>
-<a href="/discord.html">Discord</a>
-<a href="/rules.html">Правила</a>
-<a href="/news.html">Новости</a>
-<a href="/team.html">Команда</a>
-<a href="/m/nexus/intelligence.html" class="nav-ai"><span class="nav-ai-mark" aria-hidden="true">✦</span>n.ai</a>
-<a href="/faq.html">FAQ</a>
-</div></nav></header>
+<header class="site-header glass">
+<a class="brand" href="/" aria-label="Nexus RP — главная"><img src="/logo.png" alt="" width="38" height="38"><span>NEXUS<span class="brand-accent">RP</span></span></a>
+<button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+<nav class="nav-links" aria-label="Основная навигация"><a href="/">Главная</a><a href="/news.html">Новости</a><a href="/team.html">Команда</a><a href="/rules.html">Правила</a><a href="/donate.html">Донат</a><a href="/faq.html">FAQ</a><a class="nav-ai" href="/my/nai"><span>✦</span> n.ai</a><a class="nav-discord" href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Discord ↗</a></nav></header>
 
 <main class="wrap">
   <h1 class="page-title"><span>Privacy Policy</span></h1>
@@ -160,5 +151,5 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
   });
 })();
 </script>
-</body>
+<script src="/nexus-unified.js?v=20261219" defer></script></body>
 </html>
