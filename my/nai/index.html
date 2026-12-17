@@ -22,6 +22,7 @@
 <nav class="nav-links" aria-label="Основная навигация">
 <a href="/">Главная</a><a href="/news.html">Новости</a><a href="/team.html">Команда</a><a href="/rules.html">Правила</a><a href="/donate.html">Донат</a><a href="/faq.html">FAQ</a><a class="active nav-ai" href="/my/nai"><span>✦</span> n.ai</a><a class="nav-discord" href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Discord ↗</a>
 </nav></header>
+<div class="nai-api" id="naiApi" data-state="checking"><i></i><span>Проверка API Groq…</span></div>
 <main class="nai-main">
  <section class="nai-intro" id="naiIntro">
   <div class="nai-mark">n</div><h1>С чего <span>начнём?</span></h1>
@@ -29,7 +30,7 @@
  </section>
  <section class="nai-conversation" id="naiConversation" aria-live="polite"></section>
  <section class="nai-thinking" id="naiThinking" aria-live="polite">
-  <div class="thinking-lens liquid-glass" id="naiLens"><span class="thinking-core"></span><span class="thinking-word">Thinking</span></div>
+  
   <div class="status-track" aria-label="Состояние ответа">
    <div class="status-step" data-stage="preparing"><span>Preparing</span></div>
    <div class="status-step" data-stage="thinking"><span>Thinking</span></div>
