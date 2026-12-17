@@ -145,36 +145,7 @@
       }
     }
   }
-  function bindPageTransitions() {
-    var loader = document.getElementById('pageLoader');
-    if (!loader) {
-      loader = document.createElement('div');
-      loader.id = 'pageLoader';
-      loader.className = 'page-loader nexus-shared-loader';
-      loader.setAttribute('aria-hidden', 'true');
-      loader.innerHTML = '<div class="loader-box"><div class="loader-spinner"></div><div class="loader-title">NEXUS RP</div><div class="loader-sub">Открываем страницу</div></div>';
-      document.body.appendChild(loader);
-    }
-    if (loader._nexusTransitionBound) return;
-    loader._nexusTransitionBound = true;
-    var navigating = false;
-    document.addEventListener('click', function (e) {
-      if (navigating || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var link = e.target.closest && e.target.closest('a[href]');
-      if (!link || link.target === '_blank' || link.hasAttribute('download') || link.hasAttribute('data-no-transition')) return;
-      var href = link.getAttribute('href');
-      if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return;
-      var url;
-      try { url = new URL(href, location.href); } catch (_) { return; }
-      if (url.origin !== location.origin || url.href === location.href) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      navigating = true;
-      loader.classList.add('active');
-      loader.setAttribute('aria-hidden', 'false');
-      window.setTimeout(function () { location.assign(url.href); }, 360);
-    }, true);
-  }
+  function bindPageTransitions() { var loader = document.getElementById('pageLoader'); if (loader) loader.remove(); }
 
   function initLegendaryEasterEgg() {
     var key='nexus-legendary-roll-20261212',state=null;
