@@ -51,7 +51,7 @@ button,textarea{font:inherit}
 .nai-message.user .nai-bubble{background:linear-gradient(145deg,rgba(224,122,95,.22),rgba(88,56,47,.42));border-color:rgba(241,161,132,.25)}
 .nai-who{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--n-accent-2);margin-bottom:8px}
 .nai-md p{margin:0 0 10px}.nai-md p:last-child{margin-bottom:0}
-.nai-md h1,.nai-md h2{font-family:Druk Wide,sans-serif;line-height:1.3;margin:15px 0 8px}
+.nai-md h1,.nai-md h2{font-family:"Druk Wide",sans-serif;line-height:1.3;margin:15px 0 8px}
 .nai-md h1{font-size:18px}.nai-md h2{font-size:15px;color:#f1a184}
 .nai-md ul{margin:7px 0 12px;padding-left:20px}.nai-md li{margin:4px 0}
 .nai-md a{color:#f1a184;text-decoration:underline;text-underline-offset:3px}
