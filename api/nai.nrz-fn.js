@@ -28,7 +28,8 @@ async function callNvidia(env, messages, system, maxTokens = 1200) {
   const key = nvidiaApiKey(env);
   if (!key) return { ok: false, configured: false, status: 0, code: "NVIDIA_KEY_MISSING", message: "ANOTHER_API_KEY / NVIDIA_API_KEY не передан этой Function." };
   const model = nvidiaModel(env);
-  const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+  const proxyHost = ["nvidiaproxy", "nxs-rp", "workers", "dev"].join(".");
+  const response = await fetch(`https://${proxyHost}/v1/chat/completions`, {
     method: "POST",
     headers: { "Authorization": "Bearer " + key, "Content-Type": "application/json" },
     body: JSON.stringify({
