@@ -186,8 +186,14 @@
     document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
     tab.classList.add('active');
     var id = tab.getAttribute('data-tab');
-    var panel = document.getElementById('panel-' + id);
-    if (panel) panel.classList.add('active');
+    var panel = document.getElementById('panel-' + id) || document.querySelector('.panel[data-panel="' + id + '"]');
+    if (panel) {
+      panel.classList.add('active');
+      panel.hidden = false;
+    }
+    document.querySelectorAll('.panel[data-panel]').forEach(function (item) {
+      if (item !== panel) { item.classList.remove('active'); item.hidden = true; }
+    });
     var indicator = document.getElementById('tabsIndicator');
     var tabs = document.querySelector('.tabs');
     if (indicator && tabs) {
