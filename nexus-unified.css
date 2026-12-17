@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @font-face{font-family:"Druk Wide";src:url("/fonts/drukwidecyr-bold.otf") format("opentype");font-weight:700;font-display:swap}
 :root{color-scheme:dark;--nx-bg:#171210;--nx-text:#f4eee8;--nx-muted:#b8aaa0;--nx-accent:#e88769;--nx-line:rgba(244,224,211,.18);--nx-max:1180px}
 *{box-sizing:border-box}html{min-height:100%;background:var(--nx-bg);scroll-behavior:smooth;scroll-padding-top:105px}
