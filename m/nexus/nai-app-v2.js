@@ -22,11 +22,11 @@
   }).then(d=>{
     if(!d||typeof d.authenticated!=="boolean"){
       api.dataset.state="down";
-      api.querySelector("span").textContent="API отвечает старой версией: получено только configured/provider. Нужен Production Deploy обновлённого api/nai.js и очистка кеша.";
+      api.querySelector("span").textContent="ONREZA всё ещё отдаёт старую сборку Function: получены только configured/provider. Проверьте, что синхронизация репозитория опубликовала именно api/nai.nrz-fn.js и что правило /api/nai ведёт на функцию nai. Ничего вручную в режиме Production Deploy нажимать не нужно, если у проекта включена автопубликация.";
       return;
     }
     api.dataset.state=d.authenticated&&d.modelAvailable!==false?"up":"down";
-    api.querySelector("span").textContent=d.diagnostic||("Groq auth="+d.authenticated+", modelAvailable="+d.modelAvailable+", model="+(d.model||"не указан"));
+    api.querySelector("span").textContent=(d.diagnostic||("Groq auth="+d.authenticated+", modelAvailable="+d.modelAvailable+", model="+(d.model||"не указан")))+(d.version?" · "+d.version:"");
   }).catch(e=>{api.dataset.state="down";api.querySelector("span").textContent="Диагностика API не удалась: "+e.message});
 
 })();
