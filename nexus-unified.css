@@ -166,3 +166,113 @@ html[data-holiday=on] .nx-holiday-toggle{border-color:#d6c18b77;background:rgba(
   -webkit-backdrop-filter:url(#nexus-liquid-prism) saturate(1.38) contrast(1.035)!important
  }
 }
+
+/* 2026-12-24 polish: calm glossy glass, no cursor-following flash or center hotspot. */
+.site-header:before{background:linear-gradient(112deg,rgba(255,239,226,.12),transparent 24%,transparent 72%,rgba(255,185,151,.07))!important}
+.glass:before,.nx-glass:before,.liquid-glass:before,.nai-composer:before,.nai-api:before,.feature-card:before,.community-panel:before,.link-tile:before,.nx-panel:before,.nx-card:before,.nx-member:before,.nx-news-item:before,.nx-faq-item:before,.discord-card:before,.feat:before{
+ background:linear-gradient(118deg,rgba(255,255,255,.12),transparent 18%,transparent 76%,rgba(255,177,145,.055))!important;
+ mix-blend-mode:screen!important;opacity:.72!important
+}
+.glass,.nx-glass,.liquid-glass,.nai-composer,.nai-api,.feature-card,.community-panel,.link-tile,.nx-panel,.nx-card,.nx-member,.nx-news-item,.nx-faq-item,.discord-card,.feat,.loader-box,.faq-item,.rule-card,.donate-card,.member-card,.panel,.rule-modal-box,.modal-content{
+ background:linear-gradient(145deg,rgba(255,255,255,.028),rgba(45,29,24,.12) 44%,rgba(232,135,105,.025))!important;
+ backdrop-filter:blur(1px) saturate(1.28)!important;-webkit-backdrop-filter:blur(1px) saturate(1.28)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.31),inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(255,218,197,.07)!important
+}
+@supports ((backdrop-filter:url(#nexus-liquid-prism)) or (-webkit-backdrop-filter:url(#nexus-liquid-prism))){
+ /* SVG displacement on the entire backdrop was creating a harsh center patch; keep spectral edge optics instead. */
+ .glass,.nx-glass,.liquid-glass,.nai-composer,.feature-card,.community-panel,.link-tile,.nx-panel,.nx-card,.nx-member,.nx-news-item,.nx-faq-item,.discord-card,.feat{backdrop-filter:blur(1px) saturate(1.28)!important;-webkit-backdrop-filter:blur(1px) saturate(1.28)!important}
+}
+.glass:after,.nx-glass:after,.liquid-glass:after,.nai-composer:after,.feature-card:after,.community-panel:after,.link-tile:after,.nx-panel:after,.nx-card:after,.nx-member:after,.nx-news-item:after,.nx-faq-item:after,.discord-card:after,.feat:after{
+ background:linear-gradient(125deg,rgba(255,255,255,.25),rgba(255,125,158,.14) 19%,rgba(255,215,145,.12) 36%,rgba(114,224,255,.13) 53%,rgba(187,145,255,.12) 69%,rgba(255,255,255,.08) 84%,rgba(255,178,140,.16)) border-box!important;
+ opacity:.66
+}
+/* Brand mark is the one deliberate Druk Wide use in the navigation. */
+.site-header .brand{font-family:"Druk Wide",Impact,sans-serif!important;font-size:15px!important;letter-spacing:-.025em!important}
+.site-header .brand>span{font-family:"Druk Wide",Impact,sans-serif!important}
+.site-header .nav-links>a{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:600!important}
+.hero h1,.section-heading h2,.community-content h2,.nx-hero h1{font-family:"Druk Wide",Impact,sans-serif!important}
+.hero h3,.feature-card h3,.float-chip b,.link-tile b,.team-preview b{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:650!important;letter-spacing:-.02em!important}
+.hero-lead,.section-description,.feature-card p,.float-chip small,.community-content>p:not(.eyebrow){font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:400!important}
+/* Rebuild the two hero chips as a deliberate aligned pair, never floating over the emblem. */
+.hero-art{min-height:560px!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:minmax(0,1fr) auto!important;align-items:center!important;justify-items:center!important;column-gap:12px!important;row-gap:16px!important;padding:10px 2px 6px!important}
+.hero-emblem{grid-column:1/-1!important;grid-row:1!important;width:min(78%,350px)!important;aspect-ratio:.91!important;max-height:400px!important;transform:rotate(1.5deg)!important}
+.float-chip{position:relative!important;inset:auto!important;z-index:4!important;width:100%!important;min-width:0!important;min-height:76px!important;padding:12px 13px!important;border-radius:15px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;transform:none!important;white-space:normal!important}
+.chip-icon{flex:0 0 34px!important;width:34px!important;height:34px!important}
+.float-chip b{font-size:12px!important;line-height:1.25!important;white-space:normal!important}
+.float-chip small{font-size:10px!important;line-height:1.35!important;white-space:normal!important}
+.chip-one{grid-column:1!important;grid-row:2!important}
+.chip-two{grid-column:2!important;grid-row:2!important}
+.hero-halo{opacity:.72!important}
+.orbit{opacity:.48!important}
+/* Rules tabs: site.js and the shared controller now both resolve [data-panel]. */
+body:has(#rulesSearch) .tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+body:has(#rulesSearch) .tabs .tab{min-width:0!important;flex:initial!important;white-space:normal!important;text-align:center!important}
+body:has(#rulesSearch) .panel{display:none!important}
+body:has(#rulesSearch) .panel.active{display:block!important}
+body:has(#rulesSearch) .panel[hidden]{display:none!important}
+body:has(#rulesSearch) .rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+body:has(#rulesSearch) .rule-card{cursor:pointer!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+body:has(#rulesSearch) .rule-card p{flex:1 1 auto!important}
+body:has(#rulesSearch) .rule-card .penalty{margin-top:14px!important}
+body:has(#rulesSearch) .rule-modal{display:none;position:fixed!important;inset:0!important;z-index:1800!important;align-items:center!important;justify-content:center!important;padding:18px!important;background:rgba(8,6,5,.72)!important;backdrop-filter:blur(8px)!important}
+body:has(#rulesSearch) .rule-modal.open,body:has(#rulesSearch) .rule-modal.active{display:flex!important}
+body:has(#rulesSearch) .rule-modal-box{width:min(100%,560px)!important;max-height:min(82svh,720px)!important;overflow:auto!important}
+body:has(#rulesSearch) .rule-modal-box h3{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:700!important}
+body:has(#rulesSearch) .rm-kicker{font:700 10px/1.4 Inter,sans-serif!important;color:#e99477!important;letter-spacing:.14em!important}
+body:has(#rulesSearch) .rm-pen{margin:18px 0;padding:12px 14px;border-radius:12px;background:rgba(232,135,105,.09);border:1px solid rgba(232,135,105,.2);color:#efb197;font:650 12px/1.5 Inter,sans-serif}
+body.modal-open{overflow:hidden!important}
+/* Responsive polish: stable single-column rhythm, no clipped navigation or hero badges. */
+@media(max-width:980px){
+ .site-header{width:calc(100% - 24px)!important;min-height:64px!important;padding:8px 10px 8px 14px!important}
+ .site-header .nav-links>a{padding:9px 8px!important;font-size:11px!important}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(300px,.82fr)!important;column-gap:24px!important}
+ .hero-art{min-height:490px!important}
+ .hero-emblem{width:min(84%,320px)!important}
+}
+@media(max-width:760px){
+ .site-header{top:8px!important;margin-top:8px!important;width:calc(100% - 20px)!important;min-height:58px!important;border-radius:16px!important}
+ .site-header .brand{font-size:13px!important}
+ .site-header .brand img{width:31px!important;height:31px!important}
+ .site-header .menu-toggle{display:flex!important;width:40px!important;height:40px!important}
+ .site-header .nav-links,.site-header .links{display:none!important;position:absolute!important;top:calc(100% + 9px)!important;left:0!important;right:0!important;margin:0!important;padding:10px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;border:1px solid rgba(255,224,205,.18)!important;border-radius:16px!important;background:rgba(28,19,16,.97)!important;box-shadow:0 18px 48px rgba(0,0,0,.48)!important;backdrop-filter:blur(12px) saturate(1.2)!important}
+ .site-header .nav-links.open,.site-header .links.open{display:grid!important}
+ .site-header .nav-links>a,.site-header .links>a{padding:12px 10px!important;font-size:12px!important}
+ .site-header .nav-links .nav-discord{margin:0!important}
+ .hero{grid-template-columns:1fr!important;min-height:0!important;padding-top:42px!important;padding-bottom:72px!important;row-gap:12px!important}
+ .hero-copy{max-width:100%!important}
+ .hero h1{font-size:clamp(38px,10.8vw,58px)!important;line-height:1.03!important;letter-spacing:-.065em!important}
+ .hero-lead{font-size:13px!important;line-height:1.72!important}
+ .hero-art{width:100%!important;min-height:0!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto!important;padding:20px 0 4px!important;row-gap:12px!important}
+ .hero-emblem{width:min(72vw,270px)!important;max-height:none!important;aspect-ratio:.94!important}
+ .emblem-mark{font-size:clamp(132px,38vw,190px)!important}
+ .float-chip{min-height:68px!important;padding:10px!important;gap:8px!important;border-radius:13px!important}
+ .float-chip b{font-size:11px!important}
+ .float-chip small{font-size:9px!important}
+ .chip-icon{width:30px!important;height:30px!important;flex-basis:30px!important}
+ .scroll-cue{bottom:16px!important}
+ .section-heading{grid-template-columns:1fr!important;gap:12px!important}
+ .section-heading h2{font-size:clamp(30px,8vw,42px)!important}
+ .feature-grid,.link-grid{grid-template-columns:1fr!important}
+ .feature-card{min-height:0!important;padding:22px!important}
+ .community-panel{min-height:0!important;padding:25px!important}
+ .community-content h2{font-size:clamp(30px,8vw,42px)!important}
+ .team-preview{grid-template-columns:1fr!important}
+ body:has(#rulesSearch) .nx-hero{padding:48px 0 24px!important}
+ body:has(#rulesSearch) .tabs{grid-template-columns:1fr!important}
+ body:has(#rulesSearch) .tabs .tab{min-height:42px!important}
+ body:has(#rulesSearch) .rules-grid{grid-template-columns:1fr!important}
+ body:has(#rulesSearch) .panel{padding:14px!important}
+ .nx-holiday-toggle{right:10px!important;bottom:10px!important;padding:9px 11px!important;font-size:10px!important}
+}
+@media(max-width:380px){
+ .hero-actions{display:grid!important;grid-template-columns:1fr!important}
+ .hero-actions .button{width:100%!important;justify-content:center!important}
+ .hero-art{grid-template-columns:1fr!important}
+ .float-chip{width:100%!important}
+ .chip-one,.chip-two{grid-column:1!important}
+ .site-header .brand{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-halo,.orbit{animation:none!important}
+ .glass,.nx-glass,.rule-card,.float-chip{transition:none!important}
+}
