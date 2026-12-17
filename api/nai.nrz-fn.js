@@ -255,8 +255,10 @@ export default {
         if (upstream.ok || (upstream.status !== 401 && upstream.status !== 403)) break;
       }
 
+      let nvidiaFallback = null;
       if (!upstream || !upstream.ok) {
         const nvidia = await callNvidia(env, messages, system, 1200);
+        nvidiaFallback = nvidia;
         if (nvidia.ok) return json({
           provider: "nvidia", model: nvidia.model, keySlot: "nvidia",
           fallbackFrom: upstream ? "groq" : "groq_not_configured",
@@ -280,7 +282,7 @@ export default {
           upstream.status === 400 ? "Groq отклонил параметры запроса. Проверьте GROQ_MODEL." :
           upstream.status === 429 ? "Проверьте лимиты и квоту Groq; попробуйте позже." : "Проверьте состояние Groq и повторите запрос.";
         const message = "Groq HTTP " + upstream.status + " [" + code + "]: " + providerMessage + " Действие: " + hint;
-        return json({ error: message + " Проверены ключи: " + [...new Set(keys.map(k => k.slot))].join(", ") + ". Последняя попытка: " + usedSlot + ".", code, providerStatus: upstream.status, providerMessage, hint, model, keySlot: usedSlot, checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings }, status);
+        return json({ error: message + " Проверены ключи: " + [...new Set(keys.map(k => k.slot))].join(", ") + ". Последняя попытка: " + usedSlot + ".", code, providerStatus: upstream.status, providerMessage, hint, model, keySlot: usedSlot, checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings, nvidiaStatus: nvidiaFallback?.status || null, nvidiaMessage: nvidiaFallback?.message || null, nvidiaModel: nvidiaFallback?.model || nvidiaModel(env) }, status);
       }
 
       if (!result?.choices?.[0]?.message) {
