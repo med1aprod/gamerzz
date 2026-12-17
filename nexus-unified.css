@@ -277,3 +277,225 @@ body.modal-open{overflow:hidden!important}
  .hero-halo,.orbit{animation:none!important}
  .glass,.nx-glass,.rule-card,.float-chip{transition:none!important}
 }
+
+
+/* NEXUS DESIGN SYSTEM — audited typography and clean optical glass. */
+:root{
+ --nx-font-body:"Inter","Segoe UI",Arial,sans-serif;
+ --nx-font-display:"Druk Wide",Impact,sans-serif;
+ --nx-glass-stroke:rgba(255,231,215,.22);
+ --nx-glass-tint:rgba(103,67,52,.095);
+}
+@font-face{font-family:"Druk Wide";src:url("/fonts/drukwidecyr-bold.otf") format("opentype");font-style:normal;font-weight:700;font-display:swap}
+html body,html body *{font-family:var(--nx-font-body)!important}
+html body h1,html body h1 *,html body h2,html body h2 *,
+html body .hero-title,html body .page-title,html body .page-title *,
+html body .section-title,html body .nx-title,html body .nx-hero h1,
+html body .cine-header h1,html body .nai-intro h1,html body .nai-md h1,
+html body .nai-md h2,html body .hero h1,html body .section-heading h2,
+html body .community-content h2{
+ font-family:var(--nx-font-display)!important;font-weight:700!important;
+ letter-spacing:-.035em;
+}
+html body .brand,html body .brand *{font-family:var(--nx-font-display)!important;font-weight:700!important}
+html body h3,html body h4,html body .card h2,html body .discord-card h2,
+html body .feature-card h3,html body .rule-modal-box h3{
+ font-family:var(--nx-font-body)!important;font-weight:650!important;letter-spacing:-.02em
+}
+html body p,html body li,html body small,html body label,
+html body .lead,html body .hero-lead,html body .section-description,
+html body .nx-lead,html body .nai-intro p,html body .nai-bubble,
+html body .nai-md p,html body .nai-md li{
+ font-family:var(--nx-font-body)!important;font-weight:400!important;letter-spacing:normal
+}
+html body button,html body input,html body textarea,html body select,
+html body .nav-links a,html body .links a{
+ font-family:var(--nx-font-body)!important;font-weight:600
+}
+html body .site-header .brand,html body .site-header .brand *{font-size:15px;letter-spacing:-.025em}
+html body .site-header .nav-links>a,html body .site-header .links>a{font-size:12px;font-weight:600!important}
+html body .site-header .nav-discord{font-weight:700!important}
+html body .overline,html body .eyebrow,html body .nx-kicker,html body .num,
+html body .penalty,html body .feature-number,html body .emblem-top{
+ font-family:var(--nx-font-body)!important;font-weight:700!important;letter-spacing:.11em
+}
+/* Use the same optical material on all cards. The centre stays clear: no cursor lens or radial hotspot. */
+html body .site-header,
+html body .glass,html body .nx-glass,html body .liquid-glass,
+html body .feature-card,html body .community-panel,html body .link-tile,
+html body .nx-panel,html body .nx-card,html body .nx-member,
+html body .nx-news-item,html body .nx-faq-item,html body .discord-card,
+html body .feat,html body .rule-card,html body .donate-card,
+html body .member-card,html body .panel,html body .faq-item,
+html body .card,html body .nai-composer,html body .nai-bubble,
+html body .float-chip{
+ position:relative;isolation:isolate;
+ border:1px solid var(--nx-glass-stroke)!important;
+ background:
+  linear-gradient(138deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.018) 21%,rgba(42,28,23,.055) 62%,rgba(239,152,116,.035) 100%)!important;
+ -webkit-backdrop-filter:blur(.75px) saturate(1.58) contrast(1.055)!important;
+ backdrop-filter:blur(.75px) saturate(1.58) contrast(1.055)!important;
+ box-shadow:
+  0 20px 52px rgba(0,0,0,.34),
+  inset 0 1.25px 0 rgba(255,255,255,.30),
+  inset 0 -1px 0 rgba(255,219,197,.12),
+  inset 1px 0 0 rgba(255,255,255,.08),
+  inset -1px 0 0 rgba(255,175,144,.045)!important;
+}
+html body .site-header{
+ background:linear-gradient(115deg,rgba(111,77,63,.28),rgba(30,22,19,.19) 46%,rgba(138,83,63,.19))!important;
+ border-color:rgba(255,232,217,.30)!important;
+ -webkit-backdrop-filter:blur(1px) saturate(1.65) contrast(1.06)!important;
+ backdrop-filter:blur(1px) saturate(1.65) contrast(1.06)!important;
+}
+html body .glass:before,html body .nx-glass:before,html body .liquid-glass:before,
+html body .feature-card:before,html body .community-panel:before,
+html body .link-tile:before,html body .nx-panel:before,html body .nx-card:before,
+html body .nx-member:before,html body .nx-news-item:before,
+html body .nx-faq-item:before,html body .discord-card:before,
+html body .feat:before,html body .nai-composer:before,html body .nai-bubble:before,
+html body .float-chip:before{
+ content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+ background:
+  linear-gradient(112deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.045) 9%,transparent 22%,transparent 70%,rgba(255,177,145,.065) 100%),
+  linear-gradient(180deg,rgba(255,255,255,.09),transparent 12%,transparent 90%,rgba(255,218,198,.025));
+ opacity:.86;mix-blend-mode:screen;
+}
+html body .glass:after,html body .nx-glass:after,html body .liquid-glass:after,
+html body .feature-card:after,html body .community-panel:after,
+html body .link-tile:after,html body .nx-panel:after,html body .nx-card:after,
+html body .nx-member:after,html body .nx-news-item:after,
+html body .nx-faq-item:after,html body .discord-card:after,
+html body .feat:after,html body .nai-composer:after,html body .nai-bubble:after,
+html body .float-chip:after{
+ content:"";position:absolute;inset:0;z-index:2;padding:1px;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(118deg,
+  rgba(255,255,255,.52) 0%,
+  rgba(255,116,157,.27) 17%,
+  rgba(255,218,150,.25) 33%,
+  rgba(116,224,255,.26) 50%,
+  rgba(187,148,255,.23) 68%,
+  rgba(255,255,255,.15) 83%,
+  rgba(255,181,143,.28) 100%);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ filter:drop-shadow(.7px 0 rgba(255,105,153,.12)) drop-shadow(-.7px 0 rgba(105,211,255,.12));
+ opacity:.62;
+}
+html body .glass>*,html body .nx-glass>*,html body .liquid-glass>*,
+html body .feature-card>*,html body .community-panel>*,html body .link-tile>*,
+html body .nx-panel>*,html body .nx-card>*,html body .nx-member>*,
+html body .nx-news-item>*,html body .nx-faq-item>*,html body .discord-card>*,
+html body .feat>*,html body .nai-composer>*,html body .nai-bubble>*,
+html body .float-chip>*{position:relative;z-index:3}
+@supports (backdrop-filter:url(#nexus-liquid-prism)){
+ html body .site-header,html body .glass,html body .nx-glass,html body .liquid-glass,
+ html body .feature-card,html body .community-panel,html body .link-tile,
+ html body .nx-panel,html body .nx-card,html body .nx-member,
+ html body .nx-news-item,html body .nx-faq-item,html body .discord-card,
+ html body .feat,html body .nai-composer,html body .nai-bubble,html body .float-chip{
+  -webkit-backdrop-filter:url(#nexus-liquid-prism) saturate(1.52) contrast(1.06)!important;
+  backdrop-filter:url(#nexus-liquid-prism) saturate(1.52) contrast(1.06)!important
+ }
+}
+/* Brand emblem and its two feature chips form one clean, aligned composition. */
+html body .hero-art{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:minmax(300px,auto) auto!important;align-items:center!important;
+ justify-items:stretch!important;gap:13px!important;min-height:540px!important;padding:8px 2px!important
+}
+html body .hero-emblem{grid-column:1/-1!important;grid-row:1!important;justify-self:center!important;
+ width:min(80%,360px)!important;max-height:390px!important;aspect-ratio:.92!important;
+ transform:rotate(1.2deg)!important;border-radius:30px!important}
+html body .float-chip{
+ position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;
+ min-height:76px!important;padding:12px 13px!important;border-radius:15px!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+ transform:none!important;white-space:normal!important
+}
+html body .chip-one{grid-column:1!important;grid-row:2!important}
+html body .chip-two{grid-column:2!important;grid-row:2!important}
+html body .float-chip b{display:block!important;font:650 12px/1.3 var(--nx-font-body)!important;white-space:normal!important}
+html body .float-chip small{display:block!important;margin-top:4px;font:400 10px/1.35 var(--nx-font-body)!important}
+html body .emblem-mark{font-family:var(--nx-font-display)!important;font-weight:700!important}
+html body .emblem-mark span{font-family:var(--nx-font-body)!important;font-weight:400!important}
+/* Rules: deterministic single tab controller, responsive register, readable modal. */
+html body:has(#rulesSearch) .tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+html body:has(#rulesSearch) .tabs .tab{min-width:0!important;flex:initial!important;white-space:normal!important;text-align:center!important;font:600 12px/1.35 var(--nx-font-body)!important}
+html body:has(#rulesSearch) .tabs-indicator{display:none!important}
+html body:has(#rulesSearch) .panel{display:none!important}
+html body:has(#rulesSearch) .panel.active{display:block!important}
+html body:has(#rulesSearch) .panel[hidden]{display:none!important}
+html body:has(#rulesSearch) .rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+html body:has(#rulesSearch) .rule-card{cursor:pointer!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+html body:has(#rulesSearch) .rule-card p{flex:1 1 auto!important}
+html body:has(#rulesSearch) .rule-card .penalty{margin-top:14px!important}
+html body:has(#rulesSearch) .rule-modal{display:none;position:fixed!important;inset:0!important;z-index:1800!important;align-items:center!important;justify-content:center!important;padding:18px!important;background:rgba(8,6,5,.76)!important;backdrop-filter:blur(8px)!important}
+html body:has(#rulesSearch) .rule-modal.open,html body:has(#rulesSearch) .rule-modal.active{display:flex!important}
+html body:has(#rulesSearch) .rule-modal-box{width:min(100%,560px)!important;max-height:min(82svh,720px)!important;overflow:auto!important}
+html body.modal-open{overflow:hidden!important}
+/* Remove obsolete transition screens before first meaningful paint. */
+html body .page-loader,html body #pageLoader,html body .nexus-page-loader{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* n.ai API diagnostics never expose secret values. */
+html body #naiApi{font:400 11px/1.55 var(--nx-font-body)!important;white-space:normal;overflow-wrap:anywhere}
+html body #naiApi span{font:400 11px/1.55 var(--nx-font-body)!important}
+/* Mobile layout is intentionally quiet and single-column where space is tight. */
+@media(max-width:980px){
+ html body .site-header{width:calc(100% - 24px)!important;min-height:64px!important;padding:8px 10px 8px 14px!important}
+ html body .site-header .nav-links>a{padding:9px 8px!important;font-size:11px!important}
+ html body .hero{grid-template-columns:minmax(0,1fr) minmax(300px,.82fr)!important;column-gap:24px!important}
+ html body .hero-art{min-height:490px!important}
+}
+@media(max-width:760px){
+ html body .site-header{top:8px!important;margin-top:8px!important;width:calc(100% - 20px)!important;min-height:58px!important;border-radius:16px!important}
+ html body .site-header .brand,html body .site-header .brand *{font-size:13px!important}
+ html body .site-header .brand img{width:31px!important;height:31px!important}
+ html body .site-header .menu-toggle{display:flex!important;width:40px!important;height:40px!important}
+ html body .site-header .nav-links,html body .site-header .links{
+  display:none!important;position:absolute!important;top:calc(100% + 9px)!important;left:0!important;right:0!important;
+  margin:0!important;padding:10px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;
+  border:1px solid rgba(255,224,205,.18)!important;border-radius:16px!important;
+  background:rgba(28,19,16,.97)!important;box-shadow:0 18px 48px rgba(0,0,0,.48)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.2)!important;backdrop-filter:blur(12px) saturate(1.2)!important
+ }
+ html body .site-header .nav-links.open,html body .site-header .links.open{display:grid!important}
+ html body .site-header .nav-links>a,html body .site-header .links>a{padding:12px 10px!important;font-size:12px!important}
+ html body .site-header .nav-links .nav-discord{margin:0!important}
+ html body .hero{grid-template-columns:1fr!important;min-height:0!important;padding-top:42px!important;padding-bottom:72px!important;row-gap:12px!important}
+ html body .hero-copy{max-width:100%!important}
+ html body .hero h1{font-size:clamp(38px,10.8vw,58px)!important;line-height:1.03!important;letter-spacing:-.065em!important}
+ html body .hero-lead{font-size:13px!important;line-height:1.72!important}
+ html body .hero-art{width:100%!important;min-height:0!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto!important;padding:20px 0 4px!important;gap:12px!important}
+ html body .hero-emblem{width:min(72vw,270px)!important;max-height:none!important;aspect-ratio:.94!important}
+ html body .emblem-mark{font-size:clamp(132px,38vw,190px)!important}
+ html body .float-chip{min-height:68px!important;padding:10px!important;gap:8px!important;border-radius:13px!important}
+ html body .float-chip b{font-size:11px!important}
+ html body .float-chip small{font-size:9px!important}
+ html body .chip-icon{width:30px!important;height:30px!important;flex-basis:30px!important}
+ html body .section-heading{grid-template-columns:1fr!important;gap:12px!important}
+ html body .section-heading h2{font-size:clamp(30px,8vw,42px)!important}
+ html body .feature-grid,html body .link-grid{grid-template-columns:1fr!important}
+ html body .feature-card{min-height:0!important;padding:22px!important}
+ html body .community-panel{min-height:0!important;padding:25px!important}
+ html body .community-content h2{font-size:clamp(30px,8vw,42px)!important}
+ html body .team-preview{grid-template-columns:1fr!important}
+ html body:has(#rulesSearch) .nx-hero{padding:48px 0 24px!important}
+ html body:has(#rulesSearch) .tabs{grid-template-columns:1fr!important}
+ html body:has(#rulesSearch) .rules-grid{grid-template-columns:1fr!important}
+ html body:has(#rulesSearch) .panel{padding:14px!important}
+ html body #naiApi{top:74px;left:10px;transform:none;width:calc(100vw - 20px);max-height:96px;padding:8px 10px}
+ html body:has(.nai-main) .nai-main{width:calc(100% - 22px)!important;height:calc(100dvh - 82px)!important;padding:14px 0 8px!important}
+ html body:has(.nai-main) .nai-intro{min-height:112px!important;padding:6px 0 10px!important}
+ html body:has(.nai-main) .nai-intro h1{font-size:29px!important}
+ html body:has(.nai-main) .nai-intro p{font-size:12px!important}
+ html body:has(.nai-main) .nai-composer-wrap{padding:6px 2px max(8px,env(safe-area-inset-bottom))!important}
+}
+@media(max-width:390px){
+ html body .hero-actions{display:grid!important;grid-template-columns:1fr!important}
+ html body .hero-actions .button{width:100%!important;justify-content:center!important}
+ html body .hero-art{grid-template-columns:1fr!important}
+ html body .float-chip,html body .chip-one,html body .chip-two{grid-column:1!important;width:100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .glass,html body .nx-glass,html body .rule-card,html body .float-chip{transition:none!important}
+}
