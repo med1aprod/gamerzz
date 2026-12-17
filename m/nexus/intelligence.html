@@ -1,443 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<script>
-if (location.hostname === 'nexusroleplay.ru' || location.hostname === 'www.nexusroleplay.ru') {
-  location.replace('https://play.nexusroleplay.ru' + location.pathname + location.search + location.hash);
-}
-</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#080716">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181615">
+<meta name="description" content="n.ai — официальный интеллект Nexus RP. Ответы по правилам и проекту.">
 <title>n.ai — Nexus Intelligence</title>
 <link rel="icon" href="/favicon.png" type="image/png">
-<script>
-(function () {
-  function syncHeaderState() {
-    document.documentElement.classList.toggle('nexus-page-scrolled', window.scrollY > 0);
-  }
-  syncHeaderState();
-  window.addEventListener('scroll', syncHeaderState, { passive: true });
-  window.addEventListener('pageshow', syncHeaderState);
-})();
-</script>
-<link rel="stylesheet" href="/aurora.css?v=20261214-binary-header1">
-
-<script src="/config.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#080716;--text:#f5f2ff;--muted:#958dad;--gold:#9b7cff;--cyan:#62f2d4}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
-body{min-height:100dvh;overflow:hidden}
-a{color:inherit;text-decoration:none}
-/* ========== INTRO SEQUENCE ==========
-   1) logo on dark
-   2) color flood from bottom-left corner
-   3) flood fades → dark UI
-===================================== */
-.intro{
-  position:fixed;inset:0;z-index:200;display:grid;place-items:center;
-  background:#080716;overflow:hidden;
-}
-.intro.done{pointer-events:none}
-
-/* expanding wash from one corner */
-.intro-wash{
-  position:absolute;left:0;bottom:0;width:0;height:0;
-  border-radius:50%;
-  background:
-    radial-gradient(circle at center,
-      rgba(98,242,212,.95) 0%,
-      rgba(98,242,212,.7) 18%,
-      rgba(155,124,255,.65) 42%,
-      rgba(155,124,255,.45) 62%,
-      rgba(5,4,12,.2) 100%);
-  transform:translate(-40%,40%);
-  filter:blur(8px);
-  opacity:0;
-  pointer-events:none;
-}
-.intro.flood .intro-wash{
-  animation:cornerFlood 1.1s cubic-bezier(.2,.8,.2,1) forwards;
-}
-.intro.fade .intro-wash{
-  animation:washOut .85s ease forwards;
-}
-@keyframes cornerFlood{
-  0%{width:0;height:0;opacity:0}
-  15%{opacity:1}
-  100%{width:280vmax;height:280vmax;opacity:1}
-}
-@keyframes washOut{
-  0%{opacity:1;filter:blur(8px)}
-  100%{opacity:0;filter:blur(40px)}
-}
-
-.intro-inner{
-  position:relative;z-index:2;text-align:center;padding:24px;
-  transition:opacity .55s ease, transform .55s ease;
-}
-.intro.fade .intro-inner{
-  opacity:0;transform:scale(1.04);
-}
-.intro.done{
-  opacity:0;visibility:hidden;transition:opacity .5s ease, visibility .5s;
-}
-
-.intro-mark{
-  width:76px;height:76px;margin:0 auto 22px;border-radius:22px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
-  display:grid;place-items:center;
-  box-shadow:0 0 50px rgba(98,242,212,.25);
-  animation:introPop .85s cubic-bezier(.22,1,.36,1) both;
-}
-.intro-mark span{
-  font-family:Unbounded,sans-serif;font-weight:800;font-size:1.45rem;
-  background:linear-gradient(120deg,#fff,#62f2d4,#9b7cff,#62f2d4);
-  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;animation:gshift 4s ease infinite;
-}
-.intro-title{
-  font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);
-  letter-spacing:-.03em;margin-bottom:8px;
-  opacity:0;animation:fadeUp .65s .2s cubic-bezier(.22,1,.36,1) both;
-}
-.intro-title em{
-  font-style:normal;
-  background:linear-gradient(110deg,#fff,#62f2d4,#9b7cff,#62f2d4);
-  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;animation:gshift 5s ease infinite;
-}
-.intro-sub{
-  color:var(--muted);font-size:14px;font-weight:500;
-  opacity:0;animation:fadeUp .65s .35s cubic-bezier(.22,1,.36,1) both;
-}
-@keyframes introPop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes gshift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-
-.app{position:relative;z-index:2;display:flex;flex-direction:column;height:100dvh;opacity:0;transform:translateY(8px);transition:opacity .65s cubic-bezier(.4,0,.2,1),transform .65s cubic-bezier(.4,0,.2,1)}
-.app.show{opacity:1;transform:none}
-.fx{position:fixed;inset:0;z-index:0;pointer-events:none}
-.fx{isolation:isolate}
-.fx:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 42%,#000 0%,transparent 78%)}
-.fx:after{content:"";position:absolute;inset:-15%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 110%,rgba(98,242,212,.09),transparent 48%),radial-gradient(ellipse at 4% 92%,rgba(155,124,255,.11),transparent 42%);filter:blur(24px)}
-.fx-blur{z-index:1;opacity:.48;mix-blend-mode:screen}
-.fx-blur.a{background:radial-gradient(circle,rgba(98,242,212,.52),transparent 68%)}
-.fx-blur.b{background:radial-gradient(circle,rgba(155,124,255,.43),transparent 68%)}
-.fx-blur.c{background:radial-gradient(circle,rgba(155,124,255,.3),transparent 68%)}
-
-.fx-blur{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4}
-.fx-blur.a{width:min(640px,85vw);height:min(640px,85vw);left:-18%;top:-20%;background:radial-gradient(circle,rgba(98,242,212,.45),transparent 68%);animation:dA 22s ease-in-out infinite}
-.fx-blur.b{width:min(560px,75vw);height:min(560px,75vw);right:-15%;top:25%;background:radial-gradient(circle,rgba(155,124,255,.35),transparent 68%);animation:dB 26s ease-in-out infinite}
-.fx-blur.c{width:min(480px,70vw);height:min(480px,70vw);left:25%;bottom:-22%;background:radial-gradient(circle,rgba(155,124,255,.25),transparent 68%);animation:dC 24s ease-in-out infinite}
-@keyframes dA{0%,100%{transform:translate(0,0)}50%{transform:translate(8%,10%)}}
-@keyframes dB{0%,100%{transform:translate(0,0)}50%{transform:translate(-10%,-6%)}}
-@keyframes dC{0%,100%{transform:translate(0,0)}50%{transform:translate(6%,-8%)}}
-.top{padding:12px 16px 0}
-.nav-wrap{width:min(1080px,100%);margin:0 auto;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(28px);display:flex;align-items:center;gap:10px}
-.brand{display:flex;align-items:center;gap:8px;font-family:Unbounded,sans-serif;font-weight:700;font-size:13px}
-.brand img{width:26px;height:26px;object-fit:contain}
-.brand b{color:var(--gold)}
-.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-.links a{font-size:12px;font-weight:600;color:var(--muted);padding:7px 10px;border-radius:10px}
-.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
-.links a.active{color:#fff;background:rgba(98,242,212,.1);box-shadow:inset 0 0 0 1px rgba(98,242,212,.25)}
-.menu{display:none;margin-left:auto;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;cursor:pointer}
-@media(max-width:960px){.menu{display:flex;align-items:center;justify-content:center}.links{display:none;position:fixed;top:70px;left:12px;right:12px;flex-direction:column;padding:12px;border-radius:16px;background:rgba(8,6,16,.97);border:1px solid rgba(255,255,255,.1);z-index:50}.links.open{display:flex!important}.links a{padding:12px 14px}}
-.main{flex:1;min-height:0;display:flex;flex-direction:column;width:min(860px,100%);margin:0 auto;padding:16px 14px 0}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 16px}
-.hero-left{display:flex;align-items:center;gap:14px}
-.av{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,rgba(98,242,212,.35),rgba(155,124,255,.25));display:grid;place-items:center}
-.av span{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;background:linear-gradient(120deg,#fff,#62f2d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero h1{font-family:Unbounded,sans-serif;font-size:1.15rem;font-weight:800}
-.hero h1 span{background:linear-gradient(110deg,#fff,#62f2d4,#9b7cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:12px;color:var(--muted);margin-top:2px}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#62f2d4}
-.status i{width:8px;height:8px;border-radius:50%;background:#62f2d4;box-shadow:0 0 8px #62f2d4;animation:pulseDot 2s ease infinite}
-@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.45}}
-.hero-right a{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
-.panel{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);position:relative;backdrop-filter:blur(20px)}
-.scroll{flex:1;min-height:0;overflow-y:auto;padding:20px 18px 12px;display:flex;flex-direction:column;gap:18px}
-.msg{max-width:min(100%,680px);animation:msgIn .4s ease}
-@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.msg.user{align-self:flex-end}
-.msg.ai{align-self:flex-start;width:min(100%,680px)}
-.bubble{padding:14px 16px;border-radius:18px;font-size:14.5px;line-height:1.65}
-.msg.user .bubble{background:linear-gradient(145deg,rgba(155,124,255,.18),rgba(110,80,200,.14));border:1px solid rgba(155,124,255,.28);border-bottom-right-radius:5px}
-.msg.ai .bubble{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:5px}
-.who{margin-bottom:8px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#62f2d4}
-.md h1{font-family:Unbounded,sans-serif;font-size:1.1rem;margin:8px 0;background:linear-gradient(110deg,#fff,#62f2d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.md h2{font-family:Unbounded,sans-serif;font-size:1rem;margin:8px 0 6px;color:#e4dcff}
-.md p{margin:0 0 10px}
-.md ul{margin:6px 0 12px;padding-left:1.2rem;color:#bdb5d4}
-.md a{color:#62f2d4}
-.md .hl{display:inline;padding:.12em .45em;border-radius:7px;font-weight:700;background:linear-gradient(135deg,rgba(98,242,212,.22),rgba(155,124,255,.2))}
-.md .table-wrap{margin:12px 0;border-radius:12px;overflow:auto;border:1px solid rgba(255,255,255,.1)}
-.md table{width:100%;border-collapse:collapse;font-size:13px}
-.md th{padding:10px 12px;text-align:left;color:var(--gold);background:rgba(155,124,255,.08)}
-.md td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:#c8bfd8}
-/* thinking — stronger pulse + soft glow */
-.thinking{
-  display:none;align-self:flex-start;z-index:2;
-  padding:14px 16px;border-radius:18px;border-bottom-left-radius:5px;
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
-  min-width:210px;box-shadow:0 12px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);position:relative;overflow:hidden;
-}
-.thinking.on{display:block;animation:msgIn .4s cubic-bezier(.22,1,.36,1)}
-.thinking:after{content:"";position:absolute;inset:0 auto 0 -45%;width:38%;background:linear-gradient(90deg,transparent,rgba(98,242,212,.08),transparent);transform:skewX(-18deg);animation:thinkingSweep 3.4s ease-in-out infinite;pointer-events:none}
-@keyframes thinkingSweep{0%,35%{left:-45%}75%,100%{left:125%}}
-.thinking-hint{margin-top:3px;font-size:9px;font-weight:800;letter-spacing:.16em;color:rgba(190,181,220,.55)}
-.thinking-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.thinking-orb{
-  width:30px;height:30px;border-radius:11px;position:relative;
-  background:rgba(98,242,212,.1);border:1px solid rgba(98,242,212,.28);
-  display:grid;place-items:center;
-}
-.thinking-orb::before{
-  content:"";position:absolute;inset:-4px;border-radius:14px;
-  background:rgba(98,242,212,.2);filter:blur(8px);
-  animation:glowPulse 1.8s ease-in-out infinite;
-}
-.thinking-orb i{
-  position:relative;z-index:1;width:11px;height:11px;border-radius:50%;
-  background:radial-gradient(circle at 30% 30%,#fff,#62f2d4 45%,#9b7cff);
-  box-shadow:0 0 14px rgba(98,242,212,.9);
-  animation:corePulse 1.6s ease-in-out infinite;
-}
-@keyframes corePulse{
-  0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.35);opacity:.85}
-}
-@keyframes glowPulse{
-  0%,100%{opacity:.35;transform:scale(.9)}
-  50%{opacity:.8;transform:scale(1.15)}
-}
-.thinking-label{
-  font-size:12px;font-weight:650;
-  background:linear-gradient(90deg,#62f2d4,#9b7cff,#62f2d4,#62f2d4);
-  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;animation:gshift 3s linear infinite;
-}
-.thinking-wave{display:flex;align-items:flex-end;gap:3px;height:20px;padding-left:2px}
-.thinking-wave span{
-  width:3px;border-radius:2px;background:linear-gradient(180deg,#62f2d4,#9b7cff);
-  animation:wave 1s ease-in-out infinite;transform-origin:bottom;
-}
-.thinking-wave span:nth-child(1){height:7px;animation-delay:0s}
-.thinking-wave span:nth-child(2){height:13px;animation-delay:.07s}
-.thinking-wave span:nth-child(3){height:18px;animation-delay:.14s}
-.thinking-wave span:nth-child(4){height:11px;animation-delay:.21s}
-.thinking-wave span:nth-child(5){height:16px;animation-delay:.28s}
-.thinking-wave span:nth-child(6){height:9px;animation-delay:.35s}
-.thinking-wave span:nth-child(7){height:14px;animation-delay:.42s}
-@keyframes wave{
-  0%,100%{transform:scaleY(.4);opacity:.45}
-  50%{transform:scaleY(1);opacity:1}
-}
-
-.foot{padding:12px 14px 16px;border-top:1px solid rgba(255,255,255,.06)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-.chips button{flex-shrink:0;padding:8px 13px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--muted);font:600 12px Manrope,sans-serif}
-.composer{display:flex;gap:10px;align-items:flex-end;padding:6px;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1)}
-.composer textarea{flex:1;min-height:46px;max-height:140px;resize:none;padding:12px;border:none;background:transparent;color:#fff;font:500 15px Manrope,sans-serif;outline:none}
-.send{width:46px;height:46px;border:none;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,#62f2d4,#8b7cf7 55%,#9b7cff);color:#0a0814;font-size:18px;font-weight:800}
-.send:disabled{opacity:.4}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(12px);padding:12px 16px;border-radius:12px;z-index:100;background:rgba(30,8,14,.95);border:1px solid rgba(255,100,120,.4);color:#ffc4cc;font-size:13px;opacity:0;transition:.3s;max-width:90vw}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* Premium threaded thinking bubble */
-.scroll{gap:16px;overflow-x:hidden;padding:20px 18px 22px;scroll-padding-bottom:24px}
-.thinking{display:none;position:relative;align-self:flex-start;width:min(100%,680px);max-width:100%;min-width:0;box-sizing:border-box;z-index:1;overflow:visible;padding:17px 18px 15px;border-radius:19px;border-bottom-left-radius:6px;background:linear-gradient(135deg,rgba(18,24,42,.94),rgba(28,19,48,.88));border:1px solid rgba(125,153,255,.34);box-shadow:0 12px 36px rgba(0,0,0,.28),0 0 34px rgba(92,104,255,.16),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
-.thinking.on{display:block;animation:thinkingEnter .48s cubic-bezier(.2,.8,.2,1) both}
-@keyframes thinkingEnter{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
-.thinking:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(115deg,rgba(95,218,255,.65),rgba(153,112,255,.22),rgba(255,184,104,.48),rgba(95,218,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.thinking:after{content:"";position:absolute;left:-15%;top:0;width:32%;height:100%;border-radius:50%;background:rgba(111,142,255,.16);filter:blur(30px);animation:thinkAura 3.8s ease-in-out infinite alternate;pointer-events:none}
-@keyframes thinkAura{to{left:78%;background:rgba(94,222,224,.18)}}
-.thinking-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin:0 0 12px}
-.thinking-orb{width:36px;height:36px;flex:0 0 36px;border-radius:13px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,rgba(94,213,255,.18),rgba(166,111,255,.17));border:1px solid rgba(140,188,255,.34);box-shadow:0 0 24px rgba(103,147,255,.16)}
-.thinking-orb:before{content:"";position:absolute;inset:-5px;border-radius:16px;background:conic-gradient(from 0deg,transparent,rgba(98,242,212,.65),rgba(186,133,255,.55),transparent);filter:blur(7px);animation:thinkSpin 4s linear infinite}
-@keyframes thinkSpin{to{transform:rotate(360deg)}}
-.thinking-orb i{position:relative;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#70e7ff 48%,#987aff);box-shadow:0 0 18px rgba(98,242,212,.9)}
-.thinking-label{font-family:Unbounded,Manrope,sans-serif;font-size:12px;font-weight:700;background:linear-gradient(90deg,#fff,#80eaff,#c6a5ff,#f4d08b);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gshift 4s linear infinite}
-.thinking-hint{margin-top:5px;font-size:9px;font-weight:800;letter-spacing:.18em;color:rgba(202,211,240,.6)}
-.thinking-wave{position:relative;z-index:1;display:flex;align-items:center;gap:5px;height:18px;padding-left:2px}
-.thinking-wave span{width:4px;height:6px;border-radius:9px;background:linear-gradient(180deg,#83edff,#a98cff);box-shadow:0 0 10px rgba(115,204,255,.35);animation:thinkBars .95s ease-in-out infinite}
-.thinking-wave span:nth-child(2){animation-delay:.1s}.thinking-wave span:nth-child(3){animation-delay:.2s}.thinking-wave span:nth-child(4){animation-delay:.3s}.thinking-wave span:nth-child(5){animation-delay:.4s}.thinking-wave span:nth-child(6){animation-delay:.5s}.thinking-wave span:nth-child(7){animation-delay:.6s}
-@keyframes thinkBars{0%,100%{height:5px;opacity:.55}50%{height:17px;opacity:1}}
-.ai-disclaimer{display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:12px;background:linear-gradient(110deg,rgba(98,242,212,.055),rgba(155,124,255,.055));border:1px solid rgba(150,164,220,.13);color:rgba(205,207,226,.67);font-size:10px;line-height:1.55}
-.ai-disclaimer b{color:#91eaff;font-weight:800}.ai-disclaimer strong{color:#e8d6a8;font-weight:700}
-.ai-disclaimer-mark{width:16px;height:16px;flex:0 0 16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#9deaff;background:rgba(98,242,212,.12);border:1px solid rgba(98,242,212,.24)}
-@media(max-width:600px){.scroll{padding:14px 11px 20px;gap:13px}.thinking{padding:14px}.ai-disclaimer{font-size:9px}}
-
-
-/* NEXUS n.ai polish: clearer glass depth, active focus and honest API state. */
-.panel{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(12,15,32,.48) 55%,rgba(75,46,112,.12));border-color:rgba(151,174,255,.18);box-shadow:0 24px 80px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}
-.msg.ai .bubble{background:linear-gradient(145deg,rgba(29,39,66,.54),rgba(28,19,48,.38));border-color:rgba(128,176,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
-.composer{background:linear-gradient(120deg,rgba(10,13,28,.82),rgba(30,20,48,.7));border-color:rgba(127,164,255,.2);box-shadow:0 12px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s}
-.composer:focus-within{border-color:rgba(98,242,212,.48);box-shadow:0 0 0 3px rgba(98,242,212,.07),0 12px 34px rgba(0,0,0,.2)}
-.send{box-shadow:0 6px 20px rgba(110,180,255,.2);transition:transform .2s,filter .2s,box-shadow .2s}
-.send:hover:not(:disabled){transform:translateY(-2px);filter:saturate(1.2);box-shadow:0 9px 24px rgba(150,120,255,.28)}
-.status[data-state="checking"]{color:#62f2d4}
-.status[data-state="down"]{color:#ff9cae}
-.status[data-state="up"]{color:#6ee7b7}
-.status[data-state="down"] i{background:#ff718c;box-shadow:0 0 8px #ff718c}
-.status[data-state="up"] i{background:#6ee7b7;box-shadow:0 0 8px #6ee7b7}
-@media(prefers-reduced-motion:reduce){.send,.composer{transition:none}}
-
-
-/* NEXUS n.ai — darker glass + visible animated ambient field */
-body.page-nai{background:#020309!important;color:#f3f2fb}
-body.page-nai .fx{z-index:0!important;isolation:isolate;opacity:1;overflow:hidden}
-body.page-nai .fx:before{opacity:.12;background-size:68px 68px}
-body.page-nai .fx:after{
-  inset:-28%;opacity:.95;filter:blur(34px);
-  background:
-    radial-gradient(ellipse 42% 38% at 18% 22%,rgba(63,72,190,.22),transparent 72%),
-    radial-gradient(ellipse 38% 44% at 84% 32%,rgba(28,132,154,.18),transparent 72%),
-    radial-gradient(ellipse 46% 40% at 52% 88%,rgba(125,58,145,.17),transparent 74%),
-    linear-gradient(118deg,transparent 24%,rgba(66,119,190,.08) 38%,rgba(139,82,190,.13) 48%,rgba(43,154,158,.09) 58%,transparent 72%);
-  background-size:170% 170%,180% 180%,160% 160%,230% 230%;
-  background-position:0 0,100% 10%,50% 100%,0 50%;
-  animation:naiAmbientDrift 24s ease-in-out infinite alternate;
-}
-@keyframes naiAmbientDrift{
-  0%{background-position:0 0,100% 10%,50% 100%,0 50%;transform:translate3d(-1.5%,-1%,0) scale(1)}
-  50%{background-position:42% 28%,48% 62%,15% 38%,55% 45%;transform:translate3d(1%,1.2%,0) scale(1.06)}
-  100%{background-position:100% 100%,0 90%,100% 0,100% 55%;transform:translate3d(1.5%,-.5%,0) scale(1.03)}
-}
-body.page-nai .fx-blur{opacity:.62;filter:blur(104px);mix-blend-mode:screen}
-body.page-nai .fx-blur.a{background:radial-gradient(circle,rgba(73,120,210,.36),transparent 69%);animation:dA 19s ease-in-out infinite}
-body.page-nai .fx-blur.b{background:radial-gradient(circle,rgba(119,77,180,.32),transparent 69%);animation:dB 23s ease-in-out infinite}
-body.page-nai .fx-blur.c{background:radial-gradient(circle,rgba(38,142,145,.25),transparent 69%);animation:dC 21s ease-in-out infinite}
-body.page-nai .nav-wrap{background:rgba(4,5,12,.82);border-color:rgba(147,157,196,.1);box-shadow:0 14px 42px rgba(0,0,0,.36)}
-body.page-nai .panel{
-  background:linear-gradient(150deg,rgba(5,7,16,.94),rgba(7,8,19,.91) 58%,rgba(13,8,23,.9))!important;
-  border-color:rgba(122,143,190,.14)!important;
-  box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.035)!important;
-  backdrop-filter:blur(30px) saturate(125%)!important;
-}
-body.page-nai .msg.ai .bubble{
-  background:linear-gradient(145deg,rgba(10,14,27,.94),rgba(12,9,23,.94))!important;
-  border-color:rgba(119,145,195,.13)!important;
-  box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.025)!important;
-}
-body.page-nai .msg.user .bubble{
-  background:linear-gradient(145deg,rgba(31,27,43,.96),rgba(16,16,31,.96))!important;
-  border-color:rgba(155,137,194,.19)!important;
-}
-body.page-nai .composer{
-  background:linear-gradient(120deg,rgba(4,6,14,.98),rgba(10,8,19,.96))!important;
-  border-color:rgba(116,137,184,.16)!important;
-  box-shadow:0 16px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.025)!important;
-}
-body.page-nai .chips button{background:rgba(5,7,16,.86);border-color:rgba(125,143,183,.14);color:#9d9bb2}
-body.page-nai .hero p,body.page-nai .hero-right a{color:#77768e}
-@media(prefers-reduced-motion:reduce){
-  body.page-nai .fx:after,body.page-nai .fx-blur{animation:none!important}
-}
-
-:root{--bg:#080716;--text:#f5f2ff;--muted:#aaa6c8;--gold:#9b7cff;--cyan:#62f2d4}
-.intro{background:#080716}
-.intro-wash{background:radial-gradient(circle at center,rgba(98,242,212,.94) 0%,rgba(98,242,212,.68) 18%,rgba(155,124,255,.66) 44%,rgba(255,111,174,.42) 68%,rgba(8,7,22,.18) 100%)}
-.intro-mark{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035));border-color:rgba(255,255,255,.2);backdrop-filter:blur(24px);box-shadow:0 0 50px rgba(155,124,255,.22),inset 0 1px 0 rgba(255,255,255,.2)}
-.intro-mark span,.intro-title em{background-image:linear-gradient(110deg,#fff,#62f2d4,#9b7cff,#ff6fae);background-size:220% auto}
-.fx:after{background:radial-gradient(ellipse at 50% 110%,rgba(98,242,212,.10),transparent 48%),radial-gradient(ellipse at 4% 92%,rgba(155,124,255,.15),transparent 42%),radial-gradient(ellipse at 95% 18%,rgba(255,111,174,.09),transparent 38%);filter:blur(24px)}
-.fx-blur.a{background:radial-gradient(circle,rgba(98,242,212,.42),transparent 68%)}
-.fx-blur.b{background:radial-gradient(circle,rgba(155,124,255,.42),transparent 68%)}
-.fx-blur.c{background:radial-gradient(circle,rgba(255,111,174,.26),transparent 68%)}
-.nav-wrap{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035));border:1px solid rgba(225,220,255,.18);box-shadow:0 14px 44px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22)}
-.links a.active{background:linear-gradient(110deg,rgba(155,124,255,.22),rgba(98,242,212,.12));box-shadow:inset 0 0 0 1px rgba(98,242,212,.22)}
-.av{background:linear-gradient(145deg,rgba(155,124,255,.35),rgba(98,242,212,.24));box-shadow:0 10px 30px rgba(155,124,255,.16),inset 0 1px 0 rgba(255,255,255,.2)}
-.av span,.hero h1 span{background-image:linear-gradient(110deg,#fff,#62f2d4,#9b7cff,#ff6fae)}
-.status{color:#62f2d4}.status i{background:#62f2d4;box-shadow:0 0 10px #62f2d4}
-.panel{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-color:rgba(225,220,255,.18);box-shadow:0 22px 70px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(30px) saturate(165%)}
-.msg.user .bubble{background:linear-gradient(125deg,rgba(155,124,255,.25),rgba(98,242,212,.13),rgba(255,111,174,.12));border-color:rgba(155,124,255,.28)}
-.msg.ai .bubble{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-color:rgba(225,220,255,.14);backdrop-filter:blur(18px)}
-.hl{color:#62f2d4}
-.composer{background:linear-gradient(120deg,rgba(13,10,29,.97),rgba(8,16,27,.96))!important;border-color:rgba(155,124,255,.26)!important;box-shadow:0 16px 42px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08)!important}
-#send{background:linear-gradient(115deg,#9b7cff,#7655eb 52%,#62f2d4)!important;color:#fff!important;box-shadow:0 8px 24px rgba(155,124,255,.28)!important}
-.chips button{background:rgba(155,124,255,.10)!important;border-color:rgba(155,124,255,.22)!important;color:#d9d3f4!important}
-.chips button:hover{background:rgba(98,242,212,.13)!important;border-color:rgba(98,242,212,.3)!important;color:#fff!important}
-.thinking-orb{background:linear-gradient(135deg,#9b7cff,#62f2d4,#ff6fae)!important}
-@media(prefers-reduced-motion:reduce){.intro-wash,.intro-mark span,.intro-title em,.fx:after,.fx-blur,.msg,.thinking-wave span{animation:none!important}}
-</style>
-<link rel="stylesheet" href="/nexus-3d.css?v=20261214-smooth-shared1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nexus-v2.css?v=20261217">
+<link rel="stylesheet" href="/m/nexus/nai-v2.css?v=20261217">
 </head>
-<body class="page-nai">
-<div class="intro" id="intro">
-  <div class="intro-wash" id="wash" aria-hidden="true"></div>
-  <div class="intro-inner">
-    <div class="intro-mark"><span>n</span></div>
-    <div class="intro-title"><em>n.ai</em></div>
-    <div class="intro-sub">Nexus Intelligence</div>
+<body>
+<svg id="liquidFilter" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <filter id="liquid-refraction" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="8" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+</svg>
+<div class="nai-bg" aria-hidden="true"><i class="nai-orb one"></i><i class="nai-orb two"></i></div>
+<header class="nai-header">
+ <a class="nai-brand" href="/index.html"><img src="/logo.png" alt=""><span>NEXUS <b>RP</b></span></a>
+ <nav class="nai-nav liquid-glass" aria-label="Навигация">
+  <a href="/index.html">Главная</a><a href="/donate.html">Донат</a><a href="/news.html">Новости</a><a href="/rules.html">Правила</a><a href="/team.html">Команда</a><a href="/faq.html">FAQ</a><a class="active" href="/nexusintelligence/">n.ai</a>
+ </nav>
+ <div class="nai-header-actions"><div class="nai-api liquid-glass" id="naiApi" data-state="checking"><i></i><span>Проверка сервиса</span></div></div>
+</header>
+<main class="nai-main">
+ <section class="nai-intro" id="naiIntro">
+  <div class="nai-mark">n</div><h1>С чего <span>начнём?</span></h1>
+  <p>Я — n.ai, интеллект Nexus RP. Задай вопрос о проекте, правилах или RP-механиках.</p>
+ </section>
+ <section class="nai-conversation" id="naiConversation" aria-live="polite"></section>
+ <section class="nai-thinking" id="naiThinking" aria-live="polite">
+  <div class="thinking-lens liquid-glass" id="naiLens"><span class="thinking-core"></span><span class="thinking-word">Thinking</span></div>
+  <div class="status-track" aria-label="Состояние ответа">
+   <div class="status-step" data-stage="preparing"><span>Preparing</span></div>
+   <div class="status-step" data-stage="thinking"><span>Thinking</span></div>
+   <div class="status-step" data-stage="done"><span>Done</span></div>
+  </div><div class="nai-status-caption" id="statusCaption"></div>
+ </section>
+ <section class="nai-composer-wrap">
+  <div class="nai-suggestions" id="naiSuggestions">
+   <button type="button" data-q="Что такое Nexus RP?">Что такое Nexus RP?</button>
+   <button type="button" data-q="Объясни правила ПГО">Правила ПГО</button>
+   <button type="button" data-q="Какие есть RP-правила?">RP-правила</button>
+   <button type="button" data-q="Как связаться с администрацией?">Поддержка</button>
   </div>
-</div>
-<div class="fx" aria-hidden="true"><div class="fx-blur a"></div><div class="fx-blur b"></div><div class="fx-blur c"></div></div>
-<div class="app" id="app">
-  <header class="top glass nexus-header">
-    <nav class="nav">
-      <a class="brand" href="/index.html"><img src="/logo.png?v=2" alt="">NEXUS <b>RP</b></a>
-      <button type="button" class="menu" aria-label="Меню" aria-expanded="false">☰</button>
-      <div class="links">
-        <a href="/index.html">Главная</a><a href="/donate.html">Донат</a><a href="/discord.html">Discord</a><a href="/rules.html">Правила</a><a href="/news.html">Новости</a><a href="/team.html">Команда</a><a href="/m/nexus/intelligence.html" class="active nav-ai"><span class="nav-ai-mark" aria-hidden="true">✦</span>n.ai</a><a href="/faq.html">FAQ</a>
-      </div>
-    </nav>
-  </header>
-  <main class="main">
-    <div class="hero">
-      <div class="hero-left"><div class="av"><span>n</span></div><div><div class="ai-kicker"><i></i> NEXUS INTELLIGENCE · OFFICIAL</div><h1><span>n.ai</span></h1><p>RP · ПГО · наказания · проект</p></div></div>
-      <div class="hero-right"><div class="status" id="apiStatus" data-state="checking"><i></i><span>Проверка API</span></div><a href="https://alarm.nexusroleplay.ru" target="_blank" rel="noopener">Север Оператив</a></div>
-    </div>
-    <div class="ai-workspace">
-      <div class="panel">
-      <div class="scroll" id="scroll">
-        <div class="msg ai"><div class="bubble"><div class="who">n.ai</div><div class="md"><p>Привет — я <span class="hl">n.ai</span>, интеллект от создателей Nexus RP.</p><p>Знаю <span class="hl">ПГО</span>, RP-правила и наказания. Спроси что угодно.</p></div></div></div>
-      <div class="thinking" id="typing">
-  <div class="thinking-top">
-    <div class="thinking-orb"><i></i></div>
-    <div>
-      <div class="thinking-label">n.ai думает</div>
-      <div class="thinking-hint">АНАЛИЗИРУЮ ЗАПРОС</div>
-    </div>
-  </div>
-  <div class="thinking-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-</div>
-      </div>
-      <div class="foot">
-        <div class="chips" id="chips">
-          <button type="button" data-q="Что такое ПГО?">ПГО</button>
-          <button type="button" data-q="Какие наказания за DM?">DM</button>
-          <button type="button" data-q="Правила NonRP">NonRP</button>
-          <button type="button" data-q="Как открыть тикет?">Тикет</button>
-        </div>
-        <div class="composer">
-          <textarea id="input" rows="1" placeholder="Спроси n.ai…" maxlength="4000"></textarea>
-          <button type="button" class="send" id="send" aria-label="Отправить">↑</button>
-        </div>
-      </div>
-    </div>
-    </div>
-  </main>
-</div>
-<div class="toast" id="toast"></div>
-<script>
-(function(){
-  var intro=document.getElementById('intro');
-  var app=document.getElementById('app');
-  if(!intro||!app)return;
-  // Original sequence: logo on dark → color flood from bottom-left → reveal app.
-  requestAnimationFrame(function(){requestAnimationFrame(function(){intro.classList.add('show');});});
-  window.setTimeout(function(){intro.classList.add('flood');},900);
-  window.setTimeout(function(){intro.classList.add('fade');app.classList.add('show');},1950);
-  window.setTimeout(function(){intro.classList.add('done');},2800);
-})();
-</script>
-<script src="/config.js"></script>
-<script src="/aurora.js?v=20261212-shared-ui1" defer></script>
-<script src="/site.js?v=20261214-smooth-shared1" defer></script>
-<script src="/m/nexus/nai-knowledge.js"></script>
-<script src="/m/nexus/nai-app.js?v=20261212-palette1"></script>
-</body>
-</html>
+  <div class="nai-composer"><textarea id="naiInput" rows="1" maxlength="4000" placeholder="Спроси что-нибудь у n.ai…" aria-label="Сообщение для n.ai"></textarea><button class="nai-send" id="naiSend" type="button" aria-label="Отправить сообщение">↑</button></div>
+  <div class="nai-footnote">n.ai может ошибаться. В спорных ситуациях окончательное решение остаётся за администрацией Nexus RP.</div>
+ </section>
+</main>
+<div class="nai-toast" id="naiToast" role="status"></div>
+<script src="/config.js"></script><script src="/m/nexus/nai-knowledge.js"></script><script src="/m/nexus/nai-app-v2.js?v=20261217" defer></script>
+</body></html>
