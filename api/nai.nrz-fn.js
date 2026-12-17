@@ -38,13 +38,31 @@ function json(data, status = 200) {
 export default {
   async fetch(request, ctx) {
     if (request.method === "GET") {
-      return json({ ok: true, configured: Boolean(ctx.env?.GROQ_API_KEY), provider: "groq" });
+      const apiKey = String(ctx.env?.GROQ_API_KEY || "").trim();
+      const model = String(ctx.env?.GROQ_MODEL || MODEL_DEFAULT).trim();
+      if (!apiKey) return json({ ok: true, configured: false, authenticated: false, modelAvailable: false, provider: "groq", code: "MISSING_API_KEY", diagnostic: "ONREZA Function не получила GROQ_API_KEY. Добавьте переменную в окружение Production именно этого проекта и опубликуйте Function." });
+      try {
+        const check = await fetch("https://api.groq.com/openai/v1/models", { headers: { "Authorization": "Bearer " + apiKey } });
+        const raw = await check.text();
+        let data = null; try { data = raw ? JSON.parse(raw) : null; } catch {}
+        if (!check.ok) {
+          const detail = data?.error?.message || raw.slice(0, 220) || "Groq не прислал описание ошибки.";
+          const code = check.status === 401 ? "INVALID_API_KEY" : check.status === 403 ? "API_ACCESS_DENIED" : check.status === 429 ? "GROQ_RATE_LIMIT" : "GROQ_AUTH_CHECK_FAILED";
+          const action = check.status === 401 ? "Groq отклонил ключ: создайте новый ключ и обновите GROQ_API_KEY в ONREZA Production." : check.status === 403 ? "Ключ распознан, но доступ запрещён: проверьте ограничения аккаунта/организации Groq." : check.status === 429 ? "Сработал лимит Groq; проверьте квоту и повторите позже." : "Проверьте доступность Groq и повторите проверку.";
+          return json({ ok: true, configured: true, authenticated: false, modelAvailable: false, provider: "groq", model, code, providerStatus: check.status, providerMessage: String(detail).slice(0, 260), diagnostic: "GROQ_API_KEY задан, но авторизация не прошла (HTTP " + check.status + "): " + String(detail).slice(0, 220) + " Действие: " + action });
+        }
+        const available = Array.isArray(data?.data) ? data.data.some(item => item?.id === model) : null;
+        if (available === false) return json({ ok: true, configured: true, authenticated: true, modelAvailable: false, provider: "groq", model, code: "MODEL_NOT_AVAILABLE", diagnostic: "Ключ действителен, но модель " + model + " недоступна этому аккаунту. Удалите GROQ_MODEL из переменных ONREZA или укажите доступный ID модели." });
+        return json({ ok: true, configured: true, authenticated: true, modelAvailable: available, provider: "groq", model, code: "OK", diagnostic: "Groq подтвердил ключ. Авторизация успешна; модель: " + model + "." });
+      } catch (error) {
+        return json({ ok: true, configured: true, authenticated: false, modelAvailable: false, provider: "groq", model, code: "GROQ_NETWORK_ERROR", diagnostic: "ONREZA Function не смогла связаться с api.groq.com: " + String(error?.message || error).slice(0, 200) });
+      }
     }
     if (request.method !== "POST") {
       return json({ error: "Method not allowed", code: "METHOD_NOT_ALLOWED" }, 405);
     }
 
-    const apiKey = ctx.env?.GROQ_API_KEY;
+    const apiKey = String(ctx.env?.GROQ_API_KEY || "").trim();
     if (!apiKey) {
       return json({ error: "Сервис n.ai ещё не настроен: добавьте GROQ_API_KEY в переменные окружения ONREZA.", code: "MISSING_API_KEY" }, 503);
     }
@@ -110,12 +128,15 @@ export default {
 
       if (!upstream.ok) {
         const status = upstream.status === 429 ? 429 : 502;
-        const message = upstream.status === 429
-          ? "Сервис n.ai временно перегружен. Попробуйте немного позже."
-          : (upstream.status === 401 || upstream.status === 403
-            ? "Серверный ключ n.ai не принят. Администратору нужно проверить GROQ_API_KEY."
-            : "Провайдер n.ai временно не ответил. Попробуйте позже.");
-        return json({ error: message, code: upstream.status === 429 ? "RATE_LIMITED" : "UPSTREAM_ERROR" }, status);
+        const providerMessage = String(result?.error?.message || raw || "Groq не прислал описание ошибки.").slice(0, 260);
+        const code = upstream.status === 401 ? "INVALID_API_KEY" : upstream.status === 403 ? "API_ACCESS_DENIED" : upstream.status === 404 ? "MODEL_NOT_FOUND" : upstream.status === 400 ? "BAD_GROQ_REQUEST" : upstream.status === 429 ? "GROQ_RATE_LIMIT_OR_QUOTA" : upstream.status >= 500 ? "GROQ_SERVER_ERROR" : "GROQ_REQUEST_REJECTED";
+        const hint = upstream.status === 401 ? "Groq не принимает GROQ_API_KEY. Обновите значение в ONREZA Production." :
+          upstream.status === 403 ? "Ключ распознан, но доступ запрещён. Проверьте разрешения и ограничения аккаунта Groq." :
+          upstream.status === 404 ? "Модель не найдена. Удалите GROQ_MODEL или укажите существующий ID модели." :
+          upstream.status === 400 ? "Groq отклонил параметры запроса. Проверьте GROQ_MODEL." :
+          upstream.status === 429 ? "Проверьте лимиты и квоту Groq; попробуйте позже." : "Проверьте состояние Groq и повторите запрос.";
+        const message = "Groq HTTP " + upstream.status + " [" + code + "]: " + providerMessage + " Действие: " + hint;
+        return json({ error: message, code, providerStatus: upstream.status, providerMessage, hint, model }, status);
       }
 
       if (!result?.choices?.[0]?.message) {
