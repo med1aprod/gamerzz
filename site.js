@@ -135,26 +135,10 @@
   }
   function bindPageTransitions() { var loader = document.getElementById('pageLoader'); if (loader) loader.remove(); }
 
-  function initLegendaryEasterEgg() {
-    var key='nexus-legendary-roll-20261212',state=null;
-    try{state=sessionStorage.getItem(key);if(!state){state=Math.random()<0.00001?'won':'miss';sessionStorage.setItem(key,state);}}
-    catch(e){state=Math.random()<0.00001?'won':'miss';}
-    if(state!=='won')return;
-    document.body.classList.add('nexus-legendary');
-    if(!document.querySelector('.nexus-legendary-badge')){var b=document.createElement('div');b.className='nexus-legendary-badge';b.textContent='✦ ЛЕГЕНДАРНЫЙ САЙТ';document.body.appendChild(b);}
-    try{if(sessionStorage.getItem(key+'-shown')==='1')return;sessionStorage.setItem(key+'-shown','1');}catch(e){}
-    var stamp=new Date().toLocaleString('ru-RU'),o=document.createElement('div');o.className='nexus-legendary-overlay';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-    o.innerHTML='<div class="nexus-legendary-card"><div class="nexus-legendary-emblem">✦</div><div class="nexus-legendary-eyebrow">ОДИН ШАНС ИЗ 100 000</div><h2>ЛЕГЕНДАРНЫЙ САЙТ!</h2><p>Тебе выпала секретная цветовая тема Nexus RP. Это редкая пасхалка — сохрани момент!</p><div class="nexus-legendary-time"></div><p>Сделай скриншот этого экрана с датой и временем и отправь его в поддержку Nexus RP в Discord. После проверки тебе выдадут <b>1 день NEXUS ELITE</b>.</p><a href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Открыть поддержку Nexus RP</a><button class="nexus-legendary-close" type="button">Продолжить просмотр сайта</button></div>';
-    document.body.appendChild(o);o.querySelector('.nexus-legendary-time').textContent='Выпало: '+stamp;
-    o.querySelector('.nexus-legendary-close').addEventListener('click',function(){o.remove();});o.addEventListener('click',function(e){if(e.target===o)o.remove();});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.isConnected)o.remove();});
-  }
-
   function init() {
     patchUI();
     injectNexusStyles();
     bindPageTransitions();
-    initLegendaryEasterEgg();
     if (path.indexOf('adminroleplay') !== -1) return;
     if (path.indexOf('not-approved') !== -1) return;
     bindTilt();
