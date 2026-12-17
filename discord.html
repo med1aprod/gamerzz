@@ -28,7 +28,7 @@
   <script src="config.js"></script>
 <title>Discord — Nexus RP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
 <style>
 
 
@@ -202,7 +202,7 @@
 <link rel="stylesheet" href="/nexus-new.css?v=20261217">
   <link rel="stylesheet" href="/nexus-v2.css?v=20261217-2">
 <link rel="stylesheet" href="/drukwide.css?v=20261218">
-</head>
+<link rel="stylesheet" href="/nexus-unified.css?v=20261219"></head>
 <body>
   <div class="page-loader" id="pageLoader">
     <div class="loader-box glass">
@@ -211,14 +211,12 @@
       <div class="loader-sub" id="loaderSub">Подготовка перехода</div>
     </div>
   </div>
-  <header class="top glass nexus-header">
-    <nav class="nav">
-      <a class="brand" href="index.html"><img src="logo.png?v=2" alt="Nexus"> NEXUS <b>RP</b></a>
-      <button type="button" class="menu" aria-label="Меню" aria-expanded="false">☰</button>
-      <div class="links"><a href="index.html">Главная</a><a href="donate.html">Донат</a><a href="discord.html" class="active">Discord</a><a href="rules.html">Правила</a><a href="news.html">Новости</a><a href="team.html">Команда</a><a href="nexusintelligence/" class="nav-ai"><span class="nav-ai-mark" aria-hidden="true">✦</span>n.ai</a>
-        <a href="faq.html">FAQ</a></div>
-    </nav>
-  </header>
+  <header class="site-header glass">
+<a class="brand" href="/" aria-label="Nexus RP — главная"><img src="/logo.png" alt="" width="38" height="38"><span>NEXUS<span class="brand-accent">RP</span></span></a>
+<button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+<nav class="nav-links" aria-label="Основная навигация">
+<a  href="/">Главная</a><a  href="/news.html">Новости</a><a  href="/team.html">Команда</a><a  href="/rules.html">Правила</a><a  href="/donate.html">Донат</a><a  href="/faq.html">FAQ</a><a  href="/my/nai"><span>✦</span> n.ai</a><a class="nav-discord" href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Discord ↗</a>
+</nav></header>
 
   <section class="cine-header"><div class="inner">
     <div class="kicker">СООБЩЕСТВО</div>
@@ -333,6 +331,6 @@
   }
 })();
 </script>
-</body>
+<script src="/nexus-unified.js?v=20261219" defer></script></body>
 
 </html>
