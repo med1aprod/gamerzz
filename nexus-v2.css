@@ -31,7 +31,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 }
 .status-pill,.status,.eyebrow,.hero-team .kicker,.cine-header .kicker{color:var(--nx-accent-2)!important}
 .status-dot,.status i{background:var(--nx-accent)!important;box-shadow:0 0 12px rgba(224,122,95,.75)!important}
-.hero-emblem,.emblem-mark,.community-stamp{display:none!important}
+.community-stamp{display:none!important}
 .art-caption,.emblem-bottom{display:none!important}
 .hero-art{min-height:410px!important}
 .feature-icon,.chip-icon,.link-symbol,.av{background:linear-gradient(145deg,rgba(224,122,95,.22),rgba(255,255,255,.055))!important;color:var(--nx-accent-2)!important;border-color:rgba(224,122,95,.25)!important}
