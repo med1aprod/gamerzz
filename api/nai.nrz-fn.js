@@ -22,7 +22,7 @@ function nvidiaApiKey(env = {}) {
   return String(env.ANOTHER_API_KEY || env.NVIDIA_API_KEY || "").trim();
 }
 function nvidiaModel(env = {}) {
-  return String(env.NVIDIA_MODEL || "meta/llama-3.3-70b-instruct").trim();
+  return String(env.NVIDIA_MODEL || "moonshotai/kimi-k3.1-pro").trim();
 }
 async function callNvidia(env, messages, system, maxTokens = 1200) {
   const key = nvidiaApiKey(env);
