@@ -3,6 +3,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/my/nai",
+      "destination": "/my/nai/index.html"
+    },
+    {
+      "source": "/my/nai/",
+      "destination": "/my/nai/index.html"
+    },
+    {
       "source": "/not-approved",
       "destination": "/not-approved.html"
     },
@@ -17,6 +25,18 @@
     {
       "source": "/m/nexus/intelligence",
       "destination": "/m/nexus/intelligence.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/nexusintelligence",
+      "destination": "/my/nai",
+      "permanent": true
+    },
+    {
+      "source": "/nexusintelligence/",
+      "destination": "/my/nai",
+      "permanent": true
     }
   ]
 }
