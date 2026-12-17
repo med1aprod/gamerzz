@@ -38,7 +38,7 @@ body:not(.index)::before,
   z-index: -1;
   background:
     linear-gradient(#07122b88, #070d1dec 85%),
-    url(/city.webp) 70% center/cover;
+    url(/city.webp?v=8) 70% center/cover;
 }
 button,
 input,
@@ -113,13 +113,15 @@ h1 span,
 .rule-modal,
 .nai-composer {
   background:
-    linear-gradient(120deg, #c0dcff18, transparent 45%, #b2bfff0b), #0a15347d;
+    linear-gradient(120deg, #ddecff0f, transparent 45%, #b2bfff0b), #030c204d;
   border: 1px solid var(--line);
   border-radius: 24px;
-  -webkit-backdrop-filter: blur(19px) saturate(150%);
-  backdrop-filter: blur(19px) saturate(150%);
+  -webkit-backdrop-filter: blur(3px) saturate(115%);
+  backdrop-filter: blur(3px) saturate(115%);
   box-shadow:
-    inset 0 1px 1px #effaff40,
+    inset 0 1px 1px #effaff66,
+    inset -2px -3px 5px #e4f5ff1a,
+    inset 3px 4px 9px #c0dfff13,
     inset 1px 0 2px #d5edff18,
     inset 0 -2px 5px #afcdff14,
     0 12px 38px #01061933;
@@ -130,12 +132,12 @@ h1 span,
   background:
     radial-gradient(
       ellipse 240px 100px at var(--x, -200px) var(--y, 0px),
-      #e4faff27,
+      #e4faff21,
       transparent
     ),
-    linear-gradient(145deg, #ceddff26, #869dcd0a 45%, #e4edff13), #0d193752;
+    linear-gradient(145deg, #ceddff16, #869dcd03 45%, #e4edff09), #040b211f;
   border-color: #e3efff50;
-  backdrop-filter: var(--lens, blur(13px) saturate(155%));
+  backdrop-filter: var(--lens, blur(2px) saturate(118%));
 }
 .site-header {
   position: fixed;
@@ -170,9 +172,9 @@ footer,
   letter-spacing: -0.025em;
   gap: 10px;
 }
-.brand svg {
-  width: 34px;
-  transform: skew(-6deg);
+.brand img {
+  object-fit: contain;
+  margin: -4px -7px -4px -8px;
 }
 .nav-links {
   gap: clamp(2px, 0.6vw, 12px);
@@ -212,9 +214,9 @@ footer,
 .hero::before {
   position: absolute;
   background:
-    linear-gradient(0deg, #070d1d 0%, transparent 29%),
+    linear-gradient(0deg, #070d1d 0%, transparent 18%),
     linear-gradient(90deg, #02071985, transparent 68%),
-    url(/city.webp) 78% center/cover;
+    url(/city.webp?v=8) 80% center/cover;
 }
 .hero .shell {
   min-height: clamp(680px, 100svh, 1050px);
@@ -656,7 +658,7 @@ footer a:hover,
         #070d1df5 57%,
         #070d1d 90%
       ),
-      url(/city.webp) 90% 0 / auto 540px no-repeat;
+      url(/city.webp?v=8) 96% 0 / auto 540px no-repeat;
   }
   .hero .shell {
     padding: 310px 0 0;
@@ -756,15 +758,21 @@ footer a:hover,
   padding: 1.5px;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(
-    125deg,
-    #fff9,
-    transparent 14%,
-    #c9e9ff26 43%,
-    #fff9 62%,
-    transparent 72%,
-    #bddeff91
-  );
+  background:
+    radial-gradient(
+      ellipse 165px 80px at var(--x, -200px) var(--y, 0px),
+      white,
+      transparent
+    ),
+    linear-gradient(
+      125deg,
+      #fffe,
+      transparent 14%,
+      #c9e9ff26 43%,
+      #fff9 62%,
+      transparent 72%,
+      #bddeff91
+    );
   mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -793,7 +801,7 @@ footer a:hover,
   .hero::before {
     background-position:
       center,
-      calc(50% - 362px) 0;
+      calc(50% - 382px) 0;
   }
 }
 @supports not (backdrop-filter: blur(1px)) {
@@ -803,5 +811,241 @@ footer a:hover,
   .card,
   .nai-composer {
     background-color: #101c35ef;
+  }
+}
+
+.site-header,
+.lens,
+.nai-composer,
+.elite {
+  -webkit-backdrop-filter: blur(2px) saturate(118%);
+  backdrop-filter: var(--lens, blur(2px) saturate(118%));
+  text-shadow: 0 1px 5px #010713;
+}
+.site-header {
+  background-color: #020a2144;
+}
+.site-header.scrolled {
+  background-color: #040b20be;
+}
+.site-header,
+.nai-composer {
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.dock {
+  background-color: #09152e35;
+}
+.nav-links .nav-discord,
+.nav-links a[aria-current] {
+  box-shadow:
+    inset 0 1px 2px #fff6,
+    inset 0 -1px 2px #ffffff21;
+}
+.scene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.scene > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 36px;
+}
+.roster-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--accent);
+}
+.roster section + section {
+  margin-top: 44px;
+}
+.roster .nx-team-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.role-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    600 21px/1.3 Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.nx-member .role-label {
+  font-size: 14px;
+  justify-content: center;
+  margin-top: 10px;
+}
+.nx-member .role-label img {
+  width: 21px;
+  height: 21px;
+}
+.roster .nx-member {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  text-align: left;
+  padding: 20px;
+  align-items: center;
+}
+.roster .nx-avatar {
+  grid-row: span 2;
+  width: 58px;
+  height: 58px;
+  margin: 0;
+}
+.roster h3 {
+  margin: 0;
+  font-size: 19px;
+  align-self: end;
+}
+.roster .nx-role {
+  align-self: start;
+}
+.elite {
+  padding: clamp(16px, 3vw, 36px);
+  background-color: #07112eb0;
+  text-shadow: none;
+}
+.elite h2 {
+  font:
+    700 clamp(20px, 2vw, 25px)/1.2 Arial,
+    sans-serif;
+}
+.elite li {
+  margin: 10px 0;
+}
+.elite ol {
+  padding-left: 22px;
+  margin-bottom: 30px;
+}
+.elite code {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #fff;
+}
+.warning {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 32px;
+  padding: clamp(16px, 2vw, 26px);
+  color: #ffdc99;
+  border: 1px solid #ffc4699c;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #a15a163d, #462b1ae6);
+  box-shadow:
+    inset 0 1px 1px #ffe1a947,
+    0 6px 36px #ff9b1414;
+}
+.warning svg {
+  flex: none;
+}
+.warning p {
+  color: #fff1de;
+  margin: 10px 0;
+}
+.nx-faq-a a {
+  color: #9cddff;
+  text-decoration: underline;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy,
+  .nx-hero,
+  .page-title,
+  .stage,
+  .nai-intro,
+  .nai-message,
+  .elite,
+  .nx-member,
+  .nav-links.open {
+    animation: rise 0.46s cubic-bezier(0.22, 0.75, 0.2, 1) backwards;
+  }
+  .dock {
+    animation: rise 0.52s 0.12s backwards;
+  }
+  .nx-member:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .nx-member:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .nx-member:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  .rule-card,
+  .nx-member,
+  .tab,
+  .nx-faq-item,
+  .card,
+  .feat,
+  .nai-suggestions button,
+  .nai-send,
+  .nx-input,
+  tbody tr {
+    transition:
+      transform 0.25s,
+      border-color 0.25s,
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .rule-card:active,
+  .nai-send:active,
+  .tab:active,
+  .button:active {
+    transform: scale(0.98);
+  }
+}
+@media (hover: hover) {
+  .rule-card:hover,
+  .nx-member:hover,
+  .card:hover,
+  .feat:hover {
+    border-color: #d1ebff8a;
+    background-color: #23396470;
+    transform: translateY(-3px);
+  }
+  .nx-faq-item:hover,
+  tbody tr:hover {
+    background-color: #b2d6ff18;
+  }
+}
+@media (max-width: 760px) {
+  .scene {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .scene > div + div {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .warning {
+    display: block;
+  }
+  .elite .nx-btn {
+    font-size: 14px;
+    padding: 10px 14px;
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rule-card:hover,
+  .nx-member:hover,
+  .card:hover,
+  .feat:hover {
+    transform: none;
   }
 }

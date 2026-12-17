@@ -160,3 +160,143 @@ body.chat {
     display: none;
   }
 }
+
+.nai-composer textarea:focus {
+  outline: none;
+}
+.nai-main .nai-composer:focus-within {
+  border-color: #c8e6ffbf;
+  box-shadow:
+    0 0 0 2px #9fcfff3b,
+    0 0 25px #508fff2e,
+    inset 0 1px 2px #ecfaff66;
+}
+.nai-md {
+  color: #edf3ff;
+  line-height: 1.65;
+}
+.nai-md :is(p, li) {
+  color: inherit;
+}
+.nai-md :is(h1, h2, h3) {
+  font:
+    700 1.19em/1.3 Arial,
+    sans-serif;
+  margin: 1.25em 0 0.6em;
+}
+.nai-md h1 {
+  font-size: 1.35em;
+}
+.nai-md h3 {
+  font-size: 1.06em;
+}
+.nai-md > *:first-child {
+  margin-top: 10px;
+}
+.nai-md > *:last-child {
+  margin-bottom: 0;
+}
+.nai-md :is(ol, ul) {
+  padding-left: 1.45em;
+}
+.nai-md li + li {
+  margin-top: 0.45em;
+}
+.nai-md li::marker,
+.nai-md a {
+  color: #acd1ff;
+  font-weight: bold;
+}
+.nai-md blockquote {
+  --tone: #a8cbff;
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: #ffffff09;
+  border-radius: 4px 14px 14px 4px;
+  border-left: 3px solid var(--tone);
+}
+.nai-md :is(.WARNING, .CAUTION) {
+  --tone: #ffc484;
+  background: #ffad3d12;
+}
+.nai-md .TIP {
+  --tone: #78edd5;
+  background: #40f5c111;
+}
+.nai-md .IMPORTANT {
+  --tone: #e1aeff;
+}
+.nai-md blockquote > strong {
+  color: var(--tone);
+}
+.nai-md blockquote p {
+  margin: 3px 0;
+}
+.nai-md :not(pre) > code {
+  font-size: 0.92em;
+  color: #caf1ff;
+  background: #7796c827;
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.nai-md figure,
+.answer-table {
+  margin: 16px 0;
+  border: 1px solid #b0d3ff38;
+  border-radius: 14px;
+  overflow: auto;
+  background: #050f22;
+}
+.nai-md figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 14px;
+  background: #1d3150;
+  color: #cbdeff;
+  font:
+    14px Arial,
+    sans-serif;
+}
+.nai-md pre {
+  margin: 0;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.nai-md .answer-table table {
+  min-width: 100%;
+  width: max-content;
+  font-size: 0.94em;
+}
+.answer-table :is(th, td) {
+  padding: 10px 14px;
+  min-width: 98px;
+  max-width: clamp(180px, 30vw, 340px);
+}
+.answer-table th {
+  background: #203656;
+  color: #dbebff;
+}
+.answer-table tr:nth-child(even) {
+  background: #ffffff07;
+}
+.nai-md hr {
+  border: 0;
+  border-top: 1px solid #ffffff30;
+  margin: 20px 0;
+}
+@media (max-width: 600px) {
+  .nai-message.assistant {
+    max-width: 100%;
+  }
+  .nai-bubble {
+    padding: 12px 14px;
+  }
+}
+@media (forced-colors: active) {
+  .nai-composer:focus-within {
+    outline: 2px solid Highlight;
+  }
+}

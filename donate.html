@@ -7,25 +7,23 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#070d1d" />
-    <meta name="description" content="Поддержать развитие проекта Nexus RP." />
+    <meta
+      name="description"
+      content="Подписка Nexus ELITE на 1 месяц за 218 ₽."
+    />
     <title>Донат — Nexus RP</title>
     <link rel="icon" href="/favicon.png" />
 
-    <link rel="stylesheet" href="/nexus.css" />
+    <link rel="stylesheet" href="/nexus.css?v=8" />
     <script src="/config.js" defer></script>
-    <script src="/site.js" defer></script>
+    <script src="/site.js?v=8" defer></script>
   </head>
   <body class="donate">
     <header class="site-header glass">
       <a class="brand" href="/" aria-label="Nexus RP — главная"
-        ><svg
-          viewBox="0 0 42 32"
-          width="40"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M0 31 7 1h9l11 16 4-16h10l-7 30h-9L14 15l-4 16Z" /></svg
-        ><span>NEXUS<span class="brand-accent">RP</span></span></a
+        ><img src="/logo.png" alt="" width="46" height="46" /><span
+          >NEXUS<span class="brand-accent">RP</span></span
+        ></a
       >
       <button
         class="menu-toggle"
@@ -55,49 +53,50 @@
         >
       </nav>
     </header>
-    <main>
-      <section class="nx-hero nx-wrap">
-        <h1>Поддержи <span>проект</span></h1>
-        <p class="nx-lead">
-          Твоя поддержка помогает развивать сервер, инфраструктуру и возможности
-          сообщества.
-        </p>
+    <main class="nx-wrap">
+      <section class="nx-hero">
+        <h1>Nexus <span>ELITE</span></h1>
+        <p>Подписка на 1 месяц · <strong>218 ₽</strong></p>
       </section>
-      <section class="nx-section nx-wrap">
-        <article
-          class="nx-panel nx-glass nx-beam"
-          style="max-width: 760px; text-align: center"
-        >
-          <div class="nx-kicker">NEXUS ELITE</div>
-          <h2>Поддержать Nexus RP</h2>
-          <p>
-            Все средства идут на развитие проекта, хостинг и новые возможности.
-          </p>
-          <div class="nx-actions">
-            <a
-              class="nx-btn"
-              href="https://pay.cloudtips.ru/p/3eaaca3d"
-              target="_blank"
-              rel="noopener"
-              >Перейти к оплате ↗</a
-            >
+      <section class="elite nx-glass">
+        <aside class="warning" aria-labelledby="check-price">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M10 4Q12 1 14 4L23 19Q24 22 21 22H3Q0 22 1 19Z" />
+            <path d="M12 9v6m0 2v2" />
+          </svg>
+          <div>
+            <h2 id="check-price">Проверь сумму перед оплатой</h2>
+            <p>
+              В CloudTips выключи «Возместить комиссию сервиса 20,9 ₽». Иначе к
+              стоимости подписки добавится комиссия.
+            </p>
+            <strong>К оплате без комиссии · 218 ₽</strong>
           </div>
-        </article>
-        <article class="nx-panel nx-glass" style="max-width: 760px">
-          <h2>Перед оплатой</h2>
-          <p>
-            Выключите тумблер «Возместить комиссию сервиса 20,9 ₽», чтобы сумма
-            была ровно <strong>218 ₽</strong>.
-          </p>
-          <ul>
-            <li>В поле «Комментарий» оставьте вашу почту.</li>
-            <li>В поле «Имя» укажите любое имя.</li>
-            <li>
-              В поле «Обратная связь» укажите ники:
-              <code>@roblox_username | @discord_username</code>.
-            </li>
-          </ul>
-        </article>
+        </aside>
+        <h2>Как заполнить форму CloudTips</h2>
+        <ol>
+          <li>В «Комментарий» впиши свою электронную почту.</li>
+          <li>В поле «Имя» можно указать любое имя.</li>
+          <li>
+            В «Обратной связи» оставь оба ника в таком порядке
+            <code>@roblox_username | @discord_username</code>.
+          </li>
+        </ol>
+        <a
+          class="nx-btn"
+          href="https://pay.cloudtips.ru/p/3eaaca3d"
+          target="_blank"
+          rel="noopener"
+          >Оформить на месяц за 218 ₽ ↗</a
+        >
       </section>
     </main>
     <footer class="shell">

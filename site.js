@@ -25,6 +25,11 @@
     (el) => (el.textContent = new Date().getFullYear()),
   );
 
+  const header = $(".site-header");
+  const contrast = () => header.classList.toggle("scrolled", scrollY > 48);
+  contrast();
+  addEventListener("scroll", contrast, { passive: true });
+
   // Encode the normal of a rounded rectangle in red and green. Only its bevel bends light.
   function lens(element, index) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -48,7 +53,7 @@
     svg.innerHTML =
       '<defs><filter id="' +
       id +
-      '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" scale="38"/></filter></defs>';
+      '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" scale="52"/></filter></defs>';
     document.body.append(svg);
     new ResizeObserver(() => {
       const canvas = document.createElement("canvas");
@@ -66,8 +71,8 @@
           const dx = x - Math.max(r, Math.min(x, w - r));
           const dy = y - Math.max(r, Math.min(y, h - r));
           const length = Math.sqrt(dx * dx + dy * dy);
-          const t = Math.max(0, 1 - (r - length) / 15);
-          const k = (118 * t * t) / (length || 1),
+          const t = Math.min(1, Math.max(0, 1 - (r - length) / 13));
+          const k = (112 * t * Math.sqrt(t)) / (length || 1),
             i = (y * w + x) * 4;
           map.data[i] = 127.5 - dx * k;
           map.data[i + 1] = 127.5 - dy * k;
@@ -77,11 +82,41 @@
       svg.querySelector("feImage").setAttribute("href", canvas.toDataURL());
       element.style.setProperty(
         "--lens",
-        "blur(9px) saturate(155%) url(#" + id + ")",
+        "blur(1.15px) saturate(118%) url(#" + id + ")",
       );
     }).observe(element);
   }
-  all(".site-header,.lens,.nai-composer").forEach(lens);
+  all(".site-header,.lens,.nai-composer,.elite").forEach(lens);
+
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  function reveal(node, delay = 0) {
+    if (motion.matches || !node.animate) return;
+    node.animate(
+      [
+        { opacity: 0, translate: "0 13px" },
+        { opacity: 1, translate: "0 0" },
+      ],
+      {
+        duration: 380,
+        delay,
+        easing: "cubic-bezier(.2,.7,.2,1)",
+        fill: "backwards",
+      },
+    );
+  }
+  if (window.IntersectionObserver) {
+    const observer = new IntersectionObserver((entries) => {
+      let i = 0;
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          reveal(entry.target, Math.min(i++, 5) * 40);
+          observer.unobserve(entry.target);
+        }
+    });
+    all(
+      ".rule-card,.card,.nx-panel,.feat,.nx-news-item,.faq-item,.nx-faq-item",
+    ).forEach((node) => observer.observe(node));
+  }
 
   all(".faq-q,.nx-faq-q").forEach((button) => {
     const answer = button.nextElementSibling;
@@ -89,6 +124,7 @@
       button.setAttribute("aria-expanded", open);
       answer.setAttribute("aria-hidden", !open);
       answer.hidden = !open;
+      if (open) reveal(answer);
     }
     expand(false);
     button.onclick = () => expand(answer.hidden);
@@ -122,6 +158,7 @@
           all("[data-panel]").forEach((panel) => {
             panel.hidden = panel.dataset.panel !== tab.dataset.tab;
             panel.classList.toggle("active", !panel.hidden);
+            if (!panel.hidden) reveal(panel);
           });
           rules.oninput();
         }),
@@ -153,48 +190,89 @@
             card.querySelector(selector)?.textContent || "";
         }
         dialog.showModal();
+        reveal(dialog);
       };
     });
   }
 
   const team = $("#teamRoot");
+  const icons = new Map([
+    ["1505647979154112737", "owner.png"],
+    ["1519412454269124761", "sovet.png"],
+    ["1506012367803384021", "dev.png"],
+    ["1507118964504002771", "oper director.png"],
+    ["1519715767984062467", "pr.svg"],
+  ]);
+  function roleLabel(role, tag) {
+    const label = document.createElement(tag);
+    label.className = "role-label";
+    if (icons.has(role.id)) {
+      const icon = new Image(30, 30);
+      icon.alt = "";
+      icon.src = "/role-icons/" + icons.get(role.id);
+      label.append(icon);
+    }
+    label.append(role.name);
+    return label;
+  }
+  function profile(member, roles = []) {
+    const card = document.createElement("article");
+    card.className = "nx-member nx-glass";
+    const avatar = new Image(88, 88);
+    avatar.className = "nx-avatar";
+    avatar.alt = "";
+    avatar.onerror = () => {
+      avatar.onerror = null;
+      avatar.src = "/favicon-144.png";
+    };
+    avatar.src = member.avatar || "/favicon-144.png";
+    const title = document.createElement("h3");
+    title.textContent = member.display_name || member.username;
+    const handle = document.createElement("span");
+    handle.className = "nx-role";
+    handle.textContent = "@" + member.username;
+    card.append(
+      avatar,
+      title,
+      handle,
+      ...roles.map((role) => roleLabel(role, "span")),
+    );
+    return card;
+  }
+  function roster({ members }) {
+    const groups = new Map(),
+      preview = document.body.classList.contains("index");
+    team.replaceChildren();
+    for (const member of members) {
+      const roles = (member.roles || []).map((name, i) => ({
+        name,
+        id: String(member.role_ids?.[i] ?? name),
+      }));
+      if (preview) {
+        team.append(profile(member, roles));
+        continue;
+      }
+      if (!roles.length) roles.push({ name: "Без роли", id: "none" });
+      for (const role of roles) {
+        if (!groups.has(role.id)) groups.set(role.id, { role, people: [] });
+        groups.get(role.id).people.push(member);
+      }
+    }
+    if (!preview) team.className = "roster";
+    for (const { role, people } of groups.values()) {
+      const section = document.createElement("section"),
+        grid = document.createElement("div");
+      grid.className = "nx-team-grid";
+      grid.append(...people.map((member) => profile(member)));
+      section.append(roleLabel(role, "h2"), grid);
+      team.append(section);
+    }
+    if (!members.length) team.textContent = "Команда пока не опубликована.";
+  }
   if (team)
-    fetch("/team.json")
+    fetch("/team.json", { cache: "no-store" })
       .then((r) => r.json())
-      .then(({ members }) => {
-        const avatars = {
-          probablywornet: "wornet",
-          coldcsh: "coldcash",
-          moxitopc: "moxitopc",
-          med1aprod: "med1aprod",
-        };
-        team.replaceChildren(
-          ...members.map((member) => {
-            const card = document.createElement("article");
-            card.className = "nx-member nx-glass";
-            const image = new Image();
-            image.className = "nx-avatar";
-            image.alt = "";
-            image.onerror = () => {
-              image.onerror = null;
-              image.src = "/favicon-144.png";
-            };
-            const local = avatars[member.username];
-            image.src = local ? "/avatar-" + local + ".jpg" : member.avatar;
-            const name = document.createElement("h3");
-            name.textContent = member.display_name || member.username;
-            card.append(image, name);
-            for (const role of ["@" + member.username, ...member.roles]) {
-              const label = document.createElement("span");
-              label.className = "nx-role";
-              label.textContent = role;
-              card.append(label);
-            }
-            return card;
-          }),
-        );
-        if (!members.length) team.textContent = "Команда пока не опубликована.";
-      })
+      .then(roster)
       .catch(() => (team.textContent = "Не удалось загрузить список команды."));
 
   const snow = $("#snow"),

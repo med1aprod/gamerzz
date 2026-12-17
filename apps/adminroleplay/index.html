@@ -22,7 +22,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh; background: linear-gradient(#07122b88,#070d1de0),url(/city.webp) 68% center/cover fixed;
+      min-height: 100vh; background: linear-gradient(#07122b88,#070d1de0),url(/city.webp?v=8) 68% center/cover fixed;
       color: var(--text); font-family: Manrope, system-ui, sans-serif; line-height: 1.5;
     }
     .wrap { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 60px; }
@@ -32,7 +32,7 @@
     .card {
       background: linear-gradient(165deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
       border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; margin-bottom: 16px;
-      background-color:#0a153490;backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px 1px #effaff55,0 20px 60px #01061955;
+      background-color:#0a153490;backdrop-filter:blur(3px) saturate(120%);box-shadow:inset 0 1px 1px #effaff55,0 20px 60px #01061955;
     }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
     input, textarea, select {
@@ -87,7 +87,12 @@
     }
     .toast.show { opacity: 1; transform: none; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
-  </style>
+  @media(prefers-reduced-motion:no-preference){
+ @keyframes enter{from{opacity:0;transform:translateY(10px)}}
+ .card{animation:enter .4s ease-out}
+ input,textarea,select{transition:border-color .2s}
+}
+</style>
 </head>
 <body>
   <div id="loginView" class="login-wrap">

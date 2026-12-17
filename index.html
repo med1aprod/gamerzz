@@ -24,21 +24,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Nexus RP — твоя история начинается здесь</title>
 
-    <link rel="stylesheet" href="/nexus.css" />
+    <link rel="stylesheet" href="/nexus.css?v=8" />
     <script src="/config.js" defer></script>
-    <script src="/site.js" defer></script>
+    <script src="/site.js?v=8" defer></script>
   </head>
   <body class="index">
     <header class="site-header glass">
       <a class="brand" href="/" aria-label="Nexus RP — главная"
-        ><svg
-          viewBox="0 0 42 32"
-          width="40"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M0 31 7 1h9l11 16 4-16h10l-7 30h-9L14 15l-4 16Z" /></svg
-        ><span>NEXUS<span class="brand-accent">RP</span></span></a
+        ><img src="/logo.png" alt="" width="46" height="46" /><span
+          >NEXUS<span class="brand-accent">RP</span></span
+        ></a
       >
       <button
         class="menu-toggle"
@@ -233,9 +228,32 @@
             <a href="/my/nai">Спросить n.ai ↗</a>
           </article>
         </div>
+        <h2>Твоя первая RP-сцена</h2>
+        <section class="scene card">
+          <div>
+            <h3>Ты только приехал в город</h3>
+            <p>
+              Знакомый прислал адрес в Discord. Можешь ли ты сразу поехать к
+              нему? Игрок уже знает адрес, а персонаж ещё нет. Попроси знакомого
+              назвать улицу в игре или договорись о встрече у знакомого
+              ориентира.
+            </p>
+            <a href="/rules.html">Правило 1.8 · MetaGaming ↗</a>
+          </div>
+          <div>
+            <h3>Как оставить другому игроку выбор</h3>
+            <p>
+              Вместо «забрал у водителя ключи» опиши попытку. Например,
+              «протянул руку и попросил ключи». Теперь водитель может
+              согласиться, отказать или спросить, зачем они тебе.
+            </p>
+            <a href="/faq.html">Словарь и вопросы новичков ↗</a>
+          </div>
+        </section>
         <h2>Команда Nexus RP</h2>
 
         <div class="nx-team-grid" id="teamRoot"></div>
+        <a class="roster-link" href="/team.html">Участники по ролям →</a>
       </section>
     </main>
     <footer class="shell">

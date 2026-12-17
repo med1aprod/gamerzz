@@ -1,12 +1,6 @@
 (() => {
-  const system =
-    "Ты — n.ai, официальный интеллект проекта Nexus RP. Отвечай по-русски и используй базу правил.";
-  const history = [
-    {
-      role: "system",
-      content: system + "\n" + (window.NEXUS_NAI_KNOWLEDGE || ""),
-    },
-  ];
+  // Both API handlers supply the system prompt and rules.
+  const history = [];
   const input = document.getElementById("naiInput"),
     send = document.getElementById("naiSend");
   const conversation = document.getElementById("naiConversation"),
@@ -45,15 +39,43 @@
           : "Ответ готов";
     typing.classList.add("active");
   }
-  function normalizeMarkdown(value) {
-    return String(value ?? "")
-      .replace(/\\([^\w\s])/g, "$1")
-      .replace(/\\[ \t]*\r?\n/g, "\n")
-      .replace(/\r\n?/g, "\n")
-      .trim();
+  function cells(row) {
+    return row
+      .trim()
+      .replace(/^\||\|$/g, "")
+      .split(/(?<!\\)\|/)
+      .map((s) => s.trim().replace(/\\\|/g, "|"));
   }
+  function tableRow(row, tag) {
+    return (
+      "<tr>" +
+      row
+        .map(
+          (cell) => "<" + tag + ">" + inlineMarkdown(cell) + "</" + tag + ">",
+        )
+        .join("") +
+      "</tr>"
+    );
+  }
+  conversation.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy-code");
+    if (!button) return;
+    const code = button.closest("figure").querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "Скопировано";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Код выделен";
+    }
+    setTimeout(() => (button.textContent = "Копировать"), 1800);
+  });
   function inlineMarkdown(value) {
-    let out = esc(value);
+    let out = esc(value.replaceAll("\u0000", ""));
     const stash = [];
     const hold = (html) => {
       const key = "\u0000" + stash.length + "\u0000";
@@ -85,7 +107,7 @@
     return out;
   }
   function renderMarkdown(value) {
-    const lines = normalizeMarkdown(value).split("\n"),
+    const lines = String(value).replace(/\r\n?/g, "\n").split("\n"),
       html = [];
     let paragraph = [],
       list = null,
@@ -104,16 +126,82 @@
     };
     const flushQuote = () => {
       if (quote.length) {
+        const type = quote[0]
+          .match(/^\[!(NOTE|TIP|WARNING|IMPORTANT|CAUTION)\]\s*/i)?.[1]
+          .toUpperCase();
+        const labels = {
+          NOTE: "Примечание",
+          TIP: "Совет",
+          WARNING: "Внимание",
+          IMPORTANT: "Важно",
+          CAUTION: "Осторожно",
+        };
+        if (type) quote[0] = quote[0].replace(/^\[!\w+\]\s*/, "");
         html.push(
-          "<blockquote>" +
-            quote.map((x) => "<p>" + inlineMarkdown(x) + "</p>").join("") +
+          (type
+            ? '<blockquote class="' +
+              type +
+              '"><strong>' +
+              labels[type] +
+              "</strong>"
+            : "<blockquote>") +
+            quote
+              .filter(Boolean)
+              .map((x) => "<p>" + inlineMarkdown(x) + "</p>")
+              .join("") +
             "</blockquote>",
         );
         quote = [];
       }
     };
-    for (const raw of lines) {
-      const line = raw.trim();
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      const fence = line.match(/^\x60{3}([^\x60]*)$/);
+      if (fence) {
+        flushP();
+        flushList();
+        flushQuote();
+        const code = [];
+        while (++i < lines.length && !/^\s*\x60{3}\s*$/.test(lines[i]))
+          code.push(lines[i]);
+        html.push(
+          "<figure><figcaption>" +
+            esc(fence[1].trim() || "Код") +
+            '<button class="copy-code" type="button">Копировать</button></figcaption><pre tabindex="0"><code>' +
+            esc(code.join("\n")) +
+            "</code></pre></figure>",
+        );
+        continue;
+      }
+      if (line.includes("|") && lines[i + 1]?.includes("|")) {
+        const header = cells(line),
+          divider = cells(lines[i + 1]);
+        if (
+          header.length === divider.length &&
+          divider.every((d) => /^:?-{3,}:?$/.test(d))
+        ) {
+          flushP();
+          flushList();
+          flushQuote();
+          html.push(
+            '<div class="answer-table" tabindex="0"><table><thead>' +
+              tableRow(header, "th") +
+              "</thead><tbody>",
+          );
+          i++;
+          while (lines[i + 1]?.includes("|")) {
+            const row = cells(lines[++i]);
+            html.push(
+              tableRow(
+                header.map((_, index) => row[index] ?? ""),
+                "td",
+              ),
+            );
+          }
+          html.push("</tbody></table></div>");
+          continue;
+        }
+      }
       if (!line) {
         flushP();
         flushList();
@@ -188,7 +276,13 @@
     }
     el.appendChild(bubble);
     conversation.appendChild(el);
-    conversation.scrollTop = conversation.scrollHeight;
+    conversation.scrollTop =
+      role === "user"
+        ? conversation.scrollHeight
+        : conversation.scrollTop +
+          el.getBoundingClientRect().top -
+          conversation.getBoundingClientRect().top -
+          12;
   }
   function finish() {
     typing.classList.remove("active");
@@ -196,7 +290,7 @@
     caption.textContent = "";
     busy = false;
     send.disabled = false;
-    input.focus();
+    input.focus({ preventScroll: true });
   }
   function request(q) {
     if (busy || !q.trim()) return;
@@ -216,7 +310,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
-      body: JSON.stringify({ messages: history, mode: "standard" }),
+      body: JSON.stringify({ messages: history.slice(-16), mode: "standard" }),
     })
       .then((r) =>
         r.json().then((d) => {
