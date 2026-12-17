@@ -18,9 +18,20 @@ n.ai — ONREZA Functions + Groq
 совместимый Vercel-style handler и сам по себе не меняет функцию ONREZA.
 Все исправления ответа GET и ошибок POST должны попадать в api/nai.nrz-fn.js.
 
-Переменные окружения задаются в ONREZA для проекта и Production-окружения:
-  GROQ_API_KEY  — обязательный секретный ключ Groq
-  GROQ_MODEL    — необязательно; по умолчанию openai/gpt-oss-120b
+Переменные окружения задаются для сервиса application в ONREZA:
+  GROQ_API_KEY          — основной секретный ключ Groq
+  GROQ_API_RESERVE_KEY  — резервный секретный ключ Groq (необязательно)
+  GROQ_MODEL            — необязательно; по умолчанию openai/gpt-oss-120b
+
+Функция дополнительно понимает GROQ_API_RESERV (старое сокращённое имя),
+GROQ_API_RESERVE, GROQ_API_KEY_RESERVE и GROQ_API_KEY_2, но предпочтительное
+имя резервной переменной — GROQ_API_RESERVE_KEY.
+
+ONREZA Functions читают переменные через ctx.env текущего окружения.
+Общие значения сервиса наследуются окружениями, если для конкретного
+окружения не задано переопределение. Новые/изменённые переменные попадают
+в runtime на следующем деплое сервиса. Если Git-синхронизация включена,
+изменение файла api/nai.nrz-fn.js в репозитории запускает публикацию функции.
 
 Ключ должен быть доступен именно сервису и окружению, в котором опубликован
 сайт. Не добавляйте ключ в config.js, HTML, JavaScript, GitHub или сообщения.
@@ -64,12 +75,23 @@ GET https://play.nexusroleplay.ru/api/nai
 model, code и diagnostic. Это позволяет отличить наличие переменной от
 успешной авторизации в Groq.
 
-Если GET всё ещё возвращает только ok/configured/provider, значит ONREZA
-продолжает направлять запрос на старую опубликованную версию функции либо
-старый релиз. Проверьте, что опубликован именно api/nai.nrz-fn.js, а Edge Rule
-/api/nai указывает на функцию nai. Если маршрут отвечает 404 — проверьте Edge
-Rule. Если configured=false — проверьте GROQ_API_KEY в Production. Никогда
-не публикуйте значение ключа.
+GET новой версии возвращает version, authenticated, modelAvailable, keyBindings
+и runtime. keyBindings содержит только true/false и показывает, какие имена
+секретов реально видит Function; сами значения ключей не возвращаются.
+
+Если checkedSlots содержит только primary, Function не получила резервную
+переменную в текущем окружении. Сверьте keyBindings.reserveKey и
+keyBindings.reserveShort. Проверьте конфигурацию того же сервиса application,
+сохранение переменных и автодеплой после изменения env.
+
+Если GET /models даёт 403, функция дополнительно выполняет минимальную
+проверку chat/completions на один токен. Это различает запрет списка моделей
+и фактический запрет генерации. Groq 403 означает permission denied; при
+отказе генерации смотрите providerType и providerCode из ответа, а также
+Model Permissions проекта и организации в консоли Groq.
+
+Если configured=false — проверьте GROQ_API_KEY и GROQ_API_RESERVE_KEY в
+конфигурации сервиса. Никогда не публикуйте значения ключей.
 
 История n.ai
 ------------
