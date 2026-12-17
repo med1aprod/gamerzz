@@ -16,7 +16,6 @@ const ruleSearch=$('#rulesSearch');
 function filterRules(){const q=(ruleSearch?.value||'').trim().toLocaleLowerCase('ru');const panel=$('.panel.active');if(!panel)return;let count=0;$$('.rule-card,tbody tr',panel).forEach(el=>{const show=!q||el.textContent.toLocaleLowerCase('ru').includes(q);el.hidden=!show;if(show)count++});const empty=$('#rulesEmpty');if(empty)empty.hidden=count>0}
 if(ruleSearch){ruleSearch.addEventListener('input',filterRules);tabs.forEach(t=>t.addEventListener('click',()=>setTimeout(filterRules,0)));}
 /* FAQ accordion and filtering */
-$$('.nx-faq-q').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.nx-faq-item'),panel=$('.nx-faq-a',item),open=!item.classList.contains('open');item.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));if(panel)panel.style.maxHeight=open?panel.scrollHeight+'px':'0px'}));
 const faqSearch=$('#faqSearch');if(faqSearch)faqSearch.addEventListener('input',()=>{const q=faqSearch.value.toLocaleLowerCase('ru');let n=0;$$('.nx-faq-item').forEach(item=>{const ok=item.textContent.toLocaleLowerCase('ru').includes(q);item.hidden=!ok;if(ok)n++});const empty=$('#faqEmpty');if(empty)empty.classList.toggle('show',!n)});
 /* Shared SVG displacement filter: progressive enhancement for browsers supporting SVG backdrop filters. */
 if(!$('#nxLiquidDefs')){
