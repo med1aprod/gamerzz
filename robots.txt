@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://play.nexusroleplay.ru/sitemap.xml

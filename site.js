@@ -50,10 +50,20 @@
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("style", "position:absolute;width:0;height:0");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML =
-      '<defs><filter id="' +
-      id +
-      '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" scale="52"/></filter></defs>';
+    // Separate refraction paths keep chromatic dispersion confined to the bevel.
+    const channels = [46, 52, 59].map((scale, i) => {
+      const matrix = [0, 1, 2].map((c) =>
+        c === i ? ["1 0 0 0 0", "0 1 0 0 0", "0 0 1 0 0"][c] : "0 0 0 0 0",
+      );
+      return `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>
+        <feColorMatrix values="${matrix.join(" ")} 0 0 0 1 0" result="channel${i}"/>`;
+    });
+    svg.innerHTML = `<defs><filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+      ${channels.join("")}
+      <feBlend in="channel0" in2="channel1" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="channel2" mode="screen"/>
+    </filter></defs>`;
     document.body.append(svg);
     new ResizeObserver(() => {
       const canvas = document.createElement("canvas");
@@ -454,11 +464,38 @@
   layer.className = "snow";
   layer.setAttribute("aria-hidden", "true");
   const key = "nexus-new-year-theme";
+  const switcher = document.createElement("button");
+  switcher.className = "winter-switch";
+  switcher.type = "button";
+  switcher.title = "Новогодний стиль";
+  switcher.setAttribute("aria-label", switcher.title);
+  switcher.innerHTML =
+    '<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"><path id="ice" d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3"/><use href="#ice" transform="rotate(60 12 12)"/><use href="#ice" transform="rotate(120 12 12)"/></svg>';
+  toggle.before(switcher);
+  const forest = document.createElement("div");
+  forest.className = "forest";
+  forest.setAttribute("aria-hidden", "true");
+  const lights = document.createElement("div");
+  lights.className = "festoon";
+  lights.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 32; i++) {
+    const bulb = document.createElement("span");
+    bulb.style.setProperty(
+      "--drop",
+      6 + 14 * Math.sin((i * Math.PI) / 8) ** 2 + "px",
+    );
+    bulb.style.animationDelay = -(i % 7) * 0.4 + "s";
+    lights.append(bulb);
+  }
   function winter(on) {
+    switcher.setAttribute("aria-pressed", on);
+    forest.remove();
+    lights.remove();
     snow?.setAttribute("aria-pressed", on);
     layer.remove();
     document.documentElement.classList.toggle("winter", on);
     if (!on) return;
+    document.body.append(forest, lights);
     layer.replaceChildren();
     for (let i = 0; i < 55; i++) {
       const flake = document.createElement("i");
@@ -470,17 +507,23 @@
     }
     document.body.append(layer);
   }
+  let active = false;
   try {
-    winter(localStorage.getItem(key) === "true");
+    active = localStorage.getItem(key) === "true";
   } catch {}
-  if (snow)
-    snow.onclick = () => {
-      const on = snow.getAttribute("aria-pressed") !== "true";
-      winter(on);
-      try {
-        localStorage.setItem(key, String(on));
-      } catch {}
-    };
+  winter(active);
+  function toggleWinter() {
+    const on = switcher.getAttribute("aria-pressed") !== "true";
+    winter(on);
+    try {
+      localStorage.setItem(key, String(on));
+    } catch {}
+  }
+  if (snow) snow.onclick = toggleWinter;
+  switcher.onclick = toggleWinter;
+  addEventListener("storage", (event) => {
+    if (event.key === key) winter(event.newValue === "true");
+  });
 
   function fetchPublic() {
     if (!API) return Promise.resolve(null);
