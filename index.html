@@ -1,366 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<script>
-  if (window.location.hostname === 'nexusroleplay.ru' || window.location.hostname === 'www.nexusroleplay.ru') {
-    window.location.replace('https://play.nexusroleplay.ru' + window.location.pathname + window.location.search + window.location.hash);
-  }
-</script>
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080716">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="Nexus RP — Roblox RolePlay проект. Сообщество, события и твоя собственная история.">
+  <meta property="og:title" content="Nexus RP — твоя история начинается здесь">
+  <meta property="og:description" content="Roblox RolePlay проект с живым сообществом, событиями и собственной атмосферой.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-<script>
-(function () {
-  function syncHeaderState() {
-    document.documentElement.classList.toggle('nexus-page-scrolled', window.scrollY > 0);
-  }
-  syncHeaderState();
-  window.addEventListener('scroll', syncHeaderState, { passive: true });
-  window.addEventListener('pageshow', syncHeaderState);
-})();
-</script>
-    <link rel="stylesheet" href="/aurora.css?v=20261214-binary-header1">
-  
-  <link rel="stylesheet" href="site-extras.css?v=20261212-shared-ui1">
-  <script src="config.js"></script>
-  <title>Главная — Nexus RP</title>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <style>
-
-    :root {
-      --bg: #080716; --text: #f4f0ff; --muted: #a39bb8;
-      --gold: #9b7cff; --gold-bright: #62f2d4;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body {
-      background: var(--bg); color: var(--text);
-      font-family: 'Manrope', system-ui, sans-serif;
-      min-height: 100vh; overflow-x: hidden; line-height: 1.55;
-    }
-    .bg-3d { display: none !important; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1140px, calc(100% - 32px)); margin: 0 auto; }
-    .glass {
-      background: linear-gradient(165deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.035) 100%);
-      backdrop-filter: blur(50px) saturate(200%) brightness(1.12);
-      -webkit-backdrop-filter: blur(50px) saturate(200%) brightness(1.12);
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.28);
-    }
-    .top {
-      position: sticky; top: 12px; z-index: 100;
-      margin: 12px auto 0; width: min(1140px, calc(100% - 24px));
-      padding: 8px 12px 8px 16px; border-radius: 18px;
-    }
-    .nav { display: flex; align-items: center; gap: 10px; position: relative; }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-family: 'Unbounded', sans-serif; font-weight: 700; letter-spacing: 0.03em; font-size: 14px;
-    }
-    .brand img {
-      width: 32px; height: 32px; object-fit: contain;
-      filter: drop-shadow(0 0 6px rgba(155,124,255,0.5)) brightness(1.08);
-    }
-    .brand b { color: var(--gold-bright); }
-    .links { display: flex; gap: 2px; margin-left: auto; align-items: center; position: relative; }
-    .links a {
-      font-size: 13px; font-weight: 600; color: var(--muted);
-      padding: 8px 12px; border-radius: 11px; transition: 0.2s; white-space: nowrap;
-    }
-    .links a:hover { color: #fff; background: rgba(255,255,255,0.07); }
-    .links a.active {
-      color: #fff; background: rgba(255,255,255,0.1);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);
-    }
-    .menu {
-      display: none; margin-left: auto; width: 44px; height: 44px;
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.08);
-      color: white; border-radius: 12px; cursor: pointer; font-size: 18px;
-      align-items: center; justify-content: center;
-      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-    }
-    .nav-indicator {
-      position: absolute; bottom: 0; height: 2px; border-radius: 2px;
-      background: linear-gradient(90deg, #62f2d4, #6846df);
-      box-shadow: 0 0 10px rgba(155,124,255,0.55);
-      transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .cine-header {
-      position: relative; min-height: 34vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      padding: 88px 20px 36px; text-align: center;
-    }
-    .cine-header::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 85%;
-      background: linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.12) 30%, rgba(5,4,10,0.5) 65%, rgba(5,4,10,0.88) 100%);
-      pointer-events: none;
-    }
-    .cine-header .inner { position: relative; z-index: 2; max-width: 640px; }
-    .cine-header .kicker {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 14px;
-    }
-    .cine-header h1 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 800;
-      letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 14px;
-    }
-    .cine-header h1 span {
-      background: linear-gradient(135deg, #fff 10%, var(--gold-bright) 55%, #e8b060 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .cine-header .lead { color: var(--muted); font-size: 1.02rem; max-width: 480px; margin: 0 auto; }
-    .footer { padding: 24px 0 36px; border-top: 1px solid rgba(255,255,255,0.05); }
-    .footer-row {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      font-size: 13px; color: var(--muted);
-    }
-    .footer-row span:last-child { color: var(--gold); }
-    .page-loader {
-      position: fixed; inset: 0; z-index: 9999;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(2,2,8,0.8); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s;
-    }
-    .page-loader.active { opacity: 1; visibility: visible; }
-    .loader-box {
-      width: min(360px, calc(100% - 32px)); padding: 32px 28px; border-radius: 22px; text-align: center;
-      transform: scale(0.92) translateY(12px); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .page-loader.active .loader-box { transform: scale(1) translateY(0); }
-    .loader-spinner {
-      width: 40px; height: 40px; margin: 0 auto 16px;
-      border: 2px solid rgba(155,124,255,0.15); border-top-color: var(--gold-bright);
-      border-radius: 50%; animation: spin 0.75s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .loader-title { font-family: 'Unbounded', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; color: var(--gold-bright); }
-    .loader-sub { font-size: 13px; color: var(--muted); }
-    @media (max-width: 900px) {
-      .nav-indicator { display: none !important; }
-      .menu { display: flex; }
-      .links {
-        display: none; position: fixed; top: 72px; left: 12px; right: 12px;
-        flex-direction: column; gap: 6px; padding: 14px; border-radius: 18px; z-index: 999;
-        background: rgba(6, 5, 14, 0.97) !important; backdrop-filter: blur(40px);
-        border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 28px 64px rgba(0,0,0,0.75);
-      }
-      .links.open { display: flex !important; }
-      .links a { display: flex; width: 100%; padding: 15px 16px; font-size: 15px; border-radius: 14px; }
-      .links a.active {
-        background: linear-gradient(135deg, rgba(155,124,255,0.16), rgba(100,50,180,0.12));
-        color: #62f2d4;
-      }
-      .cine-header { min-height: 30vh; padding: 72px 16px 28px; }
-    }
-
-
-    .hero { position: relative; padding: 88px 0 64px; min-height: 500px; display: flex; align-items: center; }
-    .hero-content { max-width: 640px; width: 100%; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 16px; padding: 6px 12px; border-radius: 999px;
-      background: rgba(155,124,255,0.08); border: 1px solid rgba(155,124,255,0.2);
-    }
-    .eyebrow .dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--gold-bright);
-      box-shadow: 0 0 10px var(--gold); animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-    h1.hero-title {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(2.4rem, 6.5vw, 3.7rem); font-weight: 800; line-height: 1.06;
-      letter-spacing: -0.03em; margin-bottom: 12px;
-    }
-    h1.hero-title span {
-      background: linear-gradient(135deg, #fff 0%, var(--gold-bright) 50%, #e0b0ff 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .rotate-line {
-      display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
-      font-family: 'Unbounded', sans-serif; font-size: clamp(1.15rem, 2.8vw, 1.5rem); font-weight: 600;
-    }
-    .rotate-static { color: var(--muted); }
-    .rotate-mask { display: inline-grid; position: relative; overflow: hidden; height: 1.35em; min-width: 9em; }
-    .rotate-mask > span {
-      grid-area: 1 / 1;
-      background: linear-gradient(90deg, var(--gold-bright), #f0d080);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      font-weight: 700; white-space: nowrap; opacity: 0; transform: translateY(100%);
-    }
-    .rotate-mask > span.is-in { opacity: 1; transform: translateY(0); transition: transform 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease; }
-    .rotate-mask > span.is-out { opacity: 0; transform: translateY(-100%); transition: transform 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.35s ease; }
-    .lead { font-size: 1.05rem; color: var(--muted); max-width: 480px; margin-bottom: 26px; font-weight: 500; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 13px;
-      font-weight: 700; font-size: 14px; transition: 0.28s cubic-bezier(0.22,1,0.36,1);
-    }
-    .btn.primary{background:linear-gradient(115deg,#9b7cff 0%,#7858ed 48%,#62f2d4 100%);color:#fff;text-shadow:0 1px 8px rgba(20,12,48,.42);box-shadow:0 6px 22px rgba(155,124,255,.3),inset 0 1px 0 rgba(255,255,255,.35)}
-    .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(155,124,255,.42),0 0 22px rgba(98,242,212,.18)}
-    .btn.secondary { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; }
-    .btn.secondary:hover { background: rgba(255,255,255,0.1); border-color: rgba(155,124,255,0.3); transform: translateY(-2px); }
-    .notice {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px;
-      font-size: 13px; font-weight: 500; background: rgba(100,50,180,0.12);
-      border: 1px solid rgba(140,80,220,0.2); color: #d4c8f0;
-    }
-    .notice b { color: var(--gold-bright); }
-    .section { padding: 48px 0 70px; }
-    .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-    h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 700; margin-bottom: 10px; }
-    .sub { color: var(--muted); max-width: 500px; margin-bottom: 28px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .card { padding: 22px 20px; border-radius: 18px; transition: 0.3s cubic-bezier(0.22,1,0.36,1); }
-    .card:hover { transform: translateY(-5px); border-color: rgba(155,124,255,0.28); }
-    .card .icon {
-      width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
-      border-radius: 12px; margin-bottom: 12px;
-      background: linear-gradient(145deg, rgba(155,124,255,0.15), rgba(100,50,180,0.12));
-      border: 1px solid rgba(155,124,255,0.22); color: var(--gold-bright); font-size: 17px;
-    }
-    .card h3 { font-family: 'Unbounded', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
-      .hero { padding: 56px 0 40px; min-height: auto; }
-      .rotate-mask { min-width: 7.5em; }
-    }
-
-  </style>
-
-<link rel="stylesheet" href="/nexus-3d.css?v=20261214-smooth-shared1">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/nexus-new.css?v=20261217">
+  <script src="/config.js"></script>
+  <title>Nexus RP — твоя история начинается здесь</title>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <filter id="regular-glass" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
 </head>
 <body>
-  <div class="page-loader" id="pageLoader">
-    <div class="loader-box glass">
-      <div class="loader-spinner"></div>
-      <div class="loader-title" id="loaderTitle">Инициализация...</div>
-      <div class="loader-sub" id="loaderSub">Подготовка перехода</div>
-    </div>
-  </div>
-  <header class="top glass nexus-header">
-    <nav class="nav">
-      <a class="brand" href="index.html"><img src="logo.png?v=2" alt="Nexus"> NEXUS <b>RP</b></a>
-      <button type="button" class="menu" aria-label="Меню" aria-expanded="false">☰</button>
-      <div class="links"><a href="index.html" class="active">Главная</a><a href="donate.html">Донат</a><a href="discord.html">Discord</a><a href="rules.html">Правила</a><a href="news.html">Новости</a><a href="team.html">Команда</a><a href="m/nexus/intelligence.html" class="nav-ai"><span class="nav-ai-mark" aria-hidden="true">✦</span>n.ai</a>
-        <a href="faq.html">FAQ</a></div>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grid-noise"></div>
+  <header class="site-header glass">
+    <a class="brand" href="/index.html" aria-label="Nexus RP — главная">
+      <img src="/logo.png" alt="" width="38" height="38"><span>NEXUS<span class="brand-accent">RP</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a class="active" href="/index.html">Главная</a><a href="/news.html">Новости</a><a href="/team.html">Команда</a>
+      <a href="/rules.html">Правила</a><a href="/donate.html">Донат</a><a href="/faq.html">FAQ</a>
+      <a class="nav-ai" href="/m/nexus/intelligence.html"><span>✦</span> n.ai</a>
+      <a class="nav-discord" href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Discord ↗</a>
     </nav>
   </header>
 
-  <section class="hero wrap">
-    <div class="hero-content">
-      <div class="eyebrow"><span class="dot"></span> ROBLOX ROLEPLAY</div>
-      <h1 class="hero-title"><span>NEXUS RP</span></h1>
-      <div class="rotate-line">
-        <span class="rotate-static">Твой</span>
-        <span class="rotate-mask" id="rotateMask">
-          <span class="is-in">лучший проект</span>
-          <span>новый путь</span>
-          <span>мир историй</span>
-          <span>выбор лидеров</span>
-          <span>старт карьеры</span>
-        </span>
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="status-pill"><span class="status-dot"></span> ROBLOX ROLEPLAY · NEXUS UNIVERSE</div>
+        <p class="overline">НЕ ПРОСТО ИГРА. ТВОЯ ИСТОРИЯ.</p>
+        <h1>Твой мир.<br><span>Твои правила.</span><br>Твой <i>Nexus.</i></h1>
+        <p class="hero-lead">Nexus RP — RolePlay-проект в Roblox, где каждый персонаж становится частью большой истории. Знакомься, развивайся и создавай собственный путь.</p>
+        <div class="hero-actions">
+          <a class="button button-primary beam" href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener"><span>Войти в сообщество</span><b>↗</b></a>
+          <a class="button button-glass" href="/news.html">Изучить проект <span>→</span></a>
+        </div>
+        <div class="hero-footnote"><span class="tiny-spark">✦</span> Проект готовится к открытию. Игровой сервер пока недоступен.</div>
       </div>
-      <p class="lead">Roblox-проект в жанре RolePlay. Знакомства, события и своя история на карте — исследуй, общайся и создавай.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://discord.gg/gRdeVkG5vf" data-external>Наше сообщество ↗</a>
-        <a class="btn secondary" href="news.html">Последние новости</a>
+      <div class="hero-art" aria-label="Nexus RP — визуальная эмблема">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-halo"></div>
+        <div class="hero-emblem glass spotlight">
+          <div class="emblem-top">NEXUS / ROLEPLAY</div>
+          <div class="emblem-mark">N<span>✦</span></div>
+          <div class="emblem-bottom"><span>EST. NEXUS UNIVERSE</span><span class="emblem-live"><i></i> IN DEVELOPMENT</span></div>
+        </div>
+        <div class="float-chip chip-one glass"><span class="chip-icon">⌘</span><span><b>Своя история</b><small>Создай персонажа</small></span></div>
+        <div class="float-chip chip-two glass"><span class="chip-icon violet">◈</span><span><b>Живое комьюнити</b><small>Будь частью Nexus</small></span></div>
+        <div class="art-caption">A NEW CHAPTER IS LOADING<span> / 001</span></div>
       </div>
-      <div class="notice">✦ <b>Roblox RolePlay проект.</b> Готовится к открытию — игровой сервер пока недоступен.</div>
-    </div>
-  </section>
-  <section class="section wrap">
-    <div class="kicker">ЗНАКОМСТВО С ПРОЕКТОМ</div>
-    <h2>Больше, чем просто игра.</h2>
-    <p class="sub">Nexus RP — Roblox RolePlay пространство, где начинается твоя новая история.</p>
-    <div class="grid">
-      <article class="card glass tilt-card"><div class="icon">✧</div><h3>Твой путь</h3><p>Создай персонажа в Roblox и найди свой путь в Nexus RP. Каждая история уникальна.</p></article>
-      <article class="card glass tilt-card"><div class="icon">◇</div><h3>Сообщество</h3><p>Следи за новостями, знакомься с участниками и будь частью живого проекта.</p></article>
-      <article class="card glass tilt-card"><div class="icon">⌘</div><h3>Возможности</h3><p>Механики, фракции и экономика Roblox-сервера — ближе к открытию.</p></article>
-    </div>
-  </section>
+      <a class="scroll-cue" href="#universe"><span></span> ЛИСТАЙ НИЖЕ</a>
+    </section>
 
-  <footer class="footer">
-    <div class="wrap footer-row">
-      <span>© 2026 NEXUS RP · Roblox RolePlay</span>
-      <span>Твоя новая история.</span>
-    </div>
+    <section class="intro-section shell" id="universe">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / ВСЕЛЕННАЯ NEXUS</p><h2>Больше, чем<br><span>просто RolePlay.</span></h2></div>
+        <p class="section-description">Мы создаём пространство, в котором важны не только игровые механики, но и люди, решения и истории, которые появляются внутри проекта.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card glass spotlight beam-card"><div class="feature-number">01</div><div class="feature-icon">✧</div><h3>Твой путь</h3><p>Придумай персонажа, выбери направление и напиши собственную историю в мире Nexus.</p><span class="card-arrow">↗</span></article>
+        <article class="feature-card glass spotlight beam-card"><div class="feature-number">02</div><div class="feature-icon">◎</div><h3>Сообщество</h3><p>Знакомься с участниками, участвуй в событиях и оставайся на связи с командой проекта.</p><span class="card-arrow">↗</span></article>
+        <article class="feature-card glass spotlight beam-card"><div class="feature-number">03</div><div class="feature-icon">⌘</div><h3>Мир возможностей</h3><p>Фракции, развитие и игровые системы — проект постепенно готовится к своему запуску.</p><span class="card-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="community-section shell">
+      <div class="community-panel glass beam-card">
+        <div class="community-orb"></div>
+        <div class="community-content"><p class="eyebrow">02 / ПРИСОЕДИНЯЙСЯ</p><h2>История начинается<br><span>с первого шага.</span></h2><p>Следи за новостями, узнавай о подготовке к открытию и общайся с будущими участниками Nexus RP в официальном Discord.</p><a class="button button-primary beam" href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Открыть Discord <b>↗</b></a></div>
+        <div class="community-stamp"><span>N</span><small>NEXUS<br>COMMUNITY</small></div>
+      </div>
+    </section>
+
+    <section class="team-section shell">
+      <div class="section-heading compact"><div><p class="eyebrow">03 / ЛЮДИ ЗА ПРОЕКТОМ</p><h2>Команда <span>Nexus.</span></h2></div><a class="text-link" href="/team.html">Вся команда <span>↗</span></a></div>
+      <div class="team-preview" id="teamPreview"><div class="team-loading glass">Загружаем команду проекта…</div></div>
+    </section>
+
+    <section class="links-section shell">
+      <div class="section-heading compact"><div><p class="eyebrow">04 / БЫСТРЫЙ ДОСТУП</p><h2>Всё важное — <span>рядом.</span></h2></div></div>
+      <div class="link-grid">
+        <a class="link-tile glass" href="/news.html"><span class="link-symbol">▤</span><span><b>Новости проекта</b><small>Обновления и объявления</small></span><i>↗</i></a>
+        <a class="link-tile glass" href="/rules.html"><span class="link-symbol">≡</span><span><b>Правила</b><small>Стандарты сообщества</small></span><i>↗</i></a>
+        <a class="link-tile glass" href="/m/nexus/intelligence.html"><span class="link-symbol">✦</span><span><b>n.ai</b><small>Интеллект Nexus RP</small></span><i>↗</i></a>
+        <a class="link-tile glass" href="/faq.html"><span class="link-symbol">?</span><span><b>FAQ</b><small>Ответы на вопросы</small></span><i>↗</i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-main"><a class="brand" href="/index.html"><img src="/logo.png" alt="" width="34" height="34"><span>NEXUS<span class="brand-accent">RP</span></span></a><p>Создавай. Развивайся. Оставляй свой след.</p><a href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Наш Discord ↗</a></div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> NEXUS RP · Roblox RolePlay</span><span>Сделано для нового поколения историй.</span><a href="/privacy.html">Конфиденциальность</a></div>
   </footer>
-<script src="/site.js?v=20261214-smooth-shared1" defer></script>
-<script src="/aurora.js?v=20261213-unified1" defer></script>
-<script>
-(function(){
-  var btn=document.querySelector('.menu'),links=document.querySelector('.links');
-  if(btn&&links){
-    var ignore=false;
-    function close(){links.classList.remove('open');btn.setAttribute('aria-expanded','false');}
-    function open(){links.classList.add('open');btn.setAttribute('aria-expanded','true');}
-    function toggle(){if(links.classList.contains('open'))close();else open();}
-    btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(ignore){ignore=false;return;}toggle();});
-    btn.addEventListener('touchend',function(e){e.preventDefault();e.stopPropagation();ignore=true;toggle();},{passive:false});
-    document.addEventListener('click',function(e){if(!links.classList.contains('open'))return;if(links.contains(e.target)||btn.contains(e.target))return;close();});
-    links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
-  }
-})();
-(function(){
-  function setup(){
-    if(window.matchMedia('(max-width:900px)').matches)return;
-    var links=document.querySelector('.links');
-    if(!links||links.querySelector('.nav-indicator'))return;
-    var items=[].slice.call(links.querySelectorAll('a'));
-    if(!items.length)return;
-    var ind=document.createElement('div');ind.className='nav-indicator';links.appendChild(ind);
-    function moveTo(el){if(!el)return;var lr=links.getBoundingClientRect(),er=el.getBoundingClientRect();ind.style.width=Math.max(14,er.width-6)+'px';ind.style.left=(er.left-lr.left+3)+'px';}
-    function active(){return links.querySelector('a.active')||items[0];}
-    requestAnimationFrame(function(){moveTo(active());});
-    setTimeout(function(){moveTo(active());},80);
-    window.addEventListener('resize',function(){if(!window.matchMedia('(max-width:900px)').matches)moveTo(active());});
-    items.forEach(function(a){a.addEventListener('mouseenter',function(){moveTo(a);});});
-    links.addEventListener('mouseleave',function(){moveTo(active());});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
-})();
-(function(){
-  var internal=[{title:"Инициализация...",sub:"Подготовка перехода"},{title:"Синхронизация...",sub:"Загрузка данных Nexus"},{title:"Почти готово",sub:"Формирование маршрута"},{title:"Переход...",sub:"Открываем страницу"}];
-  var external=[{title:"Проверка безопасности...",sub:"Анализ внешнего ресурса"},{title:"Верификация ссылки...",sub:"Защита соединения"},{title:"Готово",sub:"Безопасный переход"}];
-  function run(href,ext){
-    var loader=document.getElementById('pageLoader'),titleEl=document.getElementById('loaderTitle'),subEl=document.getElementById('loaderSub');
-    if(!loader){if(ext)window.open(href,'_blank','noopener');else location.href=href;return;}
-    var phrases=ext?external:internal;loader.classList.add('active');var i=0;
-    if(titleEl)titleEl.textContent=phrases[0].title;if(subEl)subEl.textContent=phrases[0].sub;
-    var iv=setInterval(function(){i++;if(i<phrases.length){if(titleEl)titleEl.textContent=phrases[i].title;if(subEl)subEl.textContent=phrases[i].sub;}},ext?400:280);
-    setTimeout(function(){clearInterval(iv);if(ext){window.open(href,'_blank','noopener');loader.classList.remove('active');}else location.href=href;},ext?(1100+Math.random()*400):(650+Math.random()*350));
-  }
-  document.querySelectorAll('a[href]').forEach(function(link){
-    link.addEventListener('click',function(e){
-      var href=link.getAttribute('href');if(!href||href.charAt(0)==='#')return;
-      if(link.hasAttribute('data-external')||/^https?:\/\//i.test(href)){e.preventDefault();run(href,true);return;}
-      if(/\.html($|\?|#)/.test(href)){e.preventDefault();run(href,false);}
-    });
-  });
-})();
-</script>
-
-<script>
-(function(){
-  var mask=document.getElementById('rotateMask');if(!mask)return;
-  var items=[].slice.call(mask.children);var i=0;
-  setInterval(function(){
-    var cur=items[i];cur.classList.remove('is-in');cur.classList.add('is-out');
-    i=(i+1)%items.length;var next=items[i];next.classList.remove('is-out');void next.offsetWidth;next.classList.add('is-in');
-    setTimeout(function(){cur.classList.remove('is-out');},600);
-  },2600);
-})();
-</script>
-
+  <script src="/nexus-new.js?v=20261217" defer></script>
 </body>
 </html>
