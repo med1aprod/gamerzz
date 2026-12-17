@@ -117,19 +117,7 @@
   }
 
   function bindTilt() {
-    document.querySelectorAll('.tilt-card, .glass.card, .member, .feat, .rule-card, .donate-card, .discord-card, .news-card').forEach(function (card) {
-      if (card._tiltBound) return;
-      if (card.closest && card.closest('.top')) return;
-      card._tiltBound = true;
-      card.classList.add('tilt-card');
-      card.addEventListener('mousemove', function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = 'perspective(900px) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 7) + 'deg) translateY(-2px)';
-      });
-      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
-    });
+    /* Intentionally disabled: competing per-card 3D transforms caused jitter on touch and mobile. */
   }
 
   function injectNexusStyles() {
