@@ -4,18 +4,30 @@ export const config = { name: "nai" };
 
 const KNOWLEDGE = "RP и форум наказаний: NRP — Demorgan 30–90 мин; DM — 60–120 мин; DB — 45–90 мин; PG — 60 мин/WARN; SK — WARN/Ban 3 дня; TK — 120 мин/WARN; OffRP — WARN/Ban 3 дня; RK — 60 мин; NRD — 40 мин; NonRP Gun — 30 мин; MG — 30 мин; Mass DM — Ban 7–15 дней; RDM — 120 мин/Ban 3 дня; Bug Abuse — 120 мин/Ban 7 дней; CK — по согласованию через форум; читы/софт — HardBan 30 дней/PermBan; оскорбление родных — Ban 7–30 дней; продажа виртов — PermBan; обман администрации — Ban 15–30 дней; обход наказаний — HardBan 30 дней; AFK Road — Kick; задержка ареста — Ban 1 день.\n\nНОВАЯ РЕДАКЦИЯ ПГО. Она заменяет старые пункты ПГО:\n1.1 Сотрудничество/сговор/помощь ОПГ и мафиям, слив информации и госимущества, помощь при нападениях на конвои и ВЧ запрещены. Исключение — одобренная RP-биография «Оборотня в погонах» в пределах лимитов. WARN / Ban 3–15 дней.\n1.2 NonRP-поведение госслужащего, неадекватное общение, беспричинные оскорбления и провокации гражданских запрещены. Demorgan 60–120 минут / WARN.\n1.3 Использование наручников, обыска, штрафов, розыска, мегафона и изъятия прав в личных целях или не при исполнении запрещено. WARN / Ban 3–7 дней.\n1.4 Нельзя в рабочей форме или на служебном транспорте посещать казино, авторынок, контейнеры, клубы и заниматься гражданскими подработками. Demorgan 60 минут.\n1.5 Запрещены неформальные аксессуары, яркие маски, рюкзаки, татуировки на открытых частях тела при исполнении. Demorgan 30–60 минут.\n1.6 Запрещено брать снаряжение сверх нормы, хранить табельное оружие, бронежилеты, аптечки в личном авто/квартире или продавать игрокам. Ban 15–30 дней / HardBan + ЧС Гос.\n1.7 Запрещено находиться на смене в алкогольном/наркотическом опьянении и употреблять запрещённые вещества. Demorgan 45–90 минут.\n1.8 Рация департамента (/t, /team): запрещены OOC, флуд, мат, реклама и личные разборки. Mute 60–120 минут / Demorgan 60 минут.\n1.9 Силовые ведомства фиксируют каждое задержание, обыск, изъятие нелегала, розыск и штраф; хранение записи 72 часа. WARN / Ban 3–5 дней при отсутствии записи по жалобе.\n2.1 Задержание, досмотр, обыск багажника и розыск без веской IC-причины и RP-отыгровки запрещены. Demorgan 90–120 минут / WARN.\n2.2 При конвоировании задержанного под руку запрещено бегать (Shift) и садиться в двухместный транспорт. Demorgan 60–90 минут.\n2.3 При задержании сотрудник называет звание, фамилию, ведомство, предъявляет удостоверение по первому требованию и разъясняет причину. Demorgan 45–60 минут.\n2.4 Нельзя отказывать в государственном/частном адвокате и одном телефонном звонке; ожидание ответа адвоката в рации департамента — минимум 5 минут. Demorgan 90 минут / WARN.\n2.5 DM-арест (расстрел задержанного в наручниках для быстрой отправки в КПЗ/ФСИН) запрещён. Исключение: намеренное сбивание анимаций, багоюз или уход в воду от RP. WARN / Ban 3 дня.\n2.6 Нельзя объявлять в розыск игрока в маске без установления личности (снятие маски и проверка паспорта либо сверка по фотороботу). Demorgan 60–90 минут.\n2.7 Нельзя выдавать розыск/статьи, не соответствующие УК РФ, или приписывать вымышленные статьи. Demorgan 90 минут / WARN.\n2.8 Нельзя изымать водительское удостоверение или лицензию на оружие без законных оснований по КоАП и УК. WARN / Ban 3–7 дней.\n2.9 Нельзя помещать в КПЗ без RP-отыгровки протокола задержания и помещения в камеру. Demorgan 60–120 минут.\n3.1 Стадии силы: законное требование -> физическая сила -> дубинка/тайзер -> огнестрельное оружие. Demorgan 60–120 минут.\n3.2 Запрещены тайзер/дубинка в бою, когда по сотруднику или напарникам ведут огонь. WARN.\n3.3 Запрещён тайзер против игрока в воде или за рулём движущегося автомобиля. Demorgan 90 минут / WARN.\n3.4 Нельзя стрелять по машине без трёх требований остановиться в мегафон с интервалом минимум 10 секунд. Исключение: из преследуемого авто стреляют по сотрудникам/гражданским. Demorgan 90–120 минут.\n3.5 В городе (Зелёной Зоне) запрещён огонь на поражение по безоружным, не представляющим прямой угрозы жизни окружающих. Demorgan 120 минут / WARN.\n3.6 МВД/ГИБДД не используют тяжёлое вооружение в обычном патруле; оно разрешено ОМОН, СОБР, ЦСН ФСБ на спецоперациях. Demorgan 90 минут / WARN.\n4.1 Автопатруль — минимум 2 сотрудника. Исключения: мотобат (1 сотрудник) или разрешение старшего состава от Майора в ночное время. Demorgan 45–60 минут.\n4.2 Нельзя останавливать транспорт без нарушения КоАП, ориентировки или утверждённого рейда/блокпоста. Demorgan 45 минут.\n4.3 Нельзя ставить посты, радары и ограждения так, чтобы мешать проезду или провоцировать ДТП (посреди трассы, на спавнах). Demorgan 60 минут.\n4.4 Нельзя использовать СГУ для личного проезда на красный или встречки без погони/срочного вызова. Demorgan 30–60 минут.\n4.5 Запрещён намеренный таран транспорта нарушителя в городе на высокой скорости (DB/NRD). Demorgan 60–90 минут.\n5.1 Нельзя начинать штурм при захвате заложников/теракте, если их жизни угрожает прямая опасность. WARN / устный выговор лидеру.\n5.2 Нельзя возвращаться на место смерти во время облав, терактов, нападений на ВЧ или поставок боеприпасов до окончания ситуации. Demorgan 120 минут / WARN.\n5.3 Облава на ОПГ/Мафию возможна только с одобренным кейс-файлом ФСБ/СК и ордером Генпрокурора/Суда. WARN / строгий выговор лидеру.\n5.4 Поставка боеприпасов: минимум 2 военных грузовика (Урал/КАМАЗ) и 2 машины сопровождения. Demorgan 60 минут.\n5.5 При нападении ОПГ нельзя уводить грузовики с боеприпасами в ЗЗ или на свою базу. Demorgan 120 минут / WARN.\n5.6 Нельзя подбирать оружие и патроны с земли во время активной перестрелки. Demorgan 60–90 минут.\n6.1 Правительство/Прокуратура: нельзя злоупотреблять неприкосновенностью для провокаций МВД/ФСБ и нарушения законов. WARN.\n6.2 Правительство/ФСБ: нельзя увольнять или выдавать выговоры сотрудникам других госструктур без расследования, фиксации и постановления. WARN / Ban 3 дня.\n6.3 ФСБ: нельзя вмешиваться в работу ДПС/ППС по мелким административным нарушениям, кроме случаев госизмены или коррупции. Demorgan 60 минут.\n6.4 Минздрав/СМП: нельзя отказывать в лечении или реанимации из-за личной неприязни или принадлежности к ОПГ. Demorgan 60–90 минут / WARN.\n6.5 Минздрав/СМП: нельзя реанимировать игроков в зоне активной перестрелки до её окончания (PG). Demorgan 60–90 минут.\n6.6 Армия/ВЧ: нельзя стрелять по гражданским у КПП без требования покинуть красную/жёлтую зону и отсчёта 10 секунд. Demorgan 90–120 минут.\n6.7 Армия/ВЧ: нельзя покидать ВЧ в военной форме без приказа старшего состава, патруля или поставки. Demorgan 60 минут.\n6.8 ФСИН: нельзя беспричинно повышать срок, избивать в камерах без RP-причины или выпускать за взятку без отыгровки. WARN / Ban 3–5 дней.\n6.9 ТРК/СМИ: запрещена завуалированная реклама оружия, наркотиков, патронов или нелегальных услуг в объявлениях. Mute 120 минут / WARN.\n7.1 Блат: повышения без отчётов, обзвонов, стажировки или закрытие глаз на грубые нарушения запрещены. WARN / Ban 5–15 дней + снятие с поста.\n7.2 Лидер отвечает за массовые нарушения состава (от 5 человек одновременно). Устный / строгий выговор лидеру.\n7.3 Запрещён приём игроков с NonRP-никами, ЧС Гос или без собеседования/электронного заявления. Устный выговор лидеру / WARN заместителю.\n7.4 Запрещено увольнять сотрудника с некорректной, оскорбительной или OOC-причиной. WARN / Ban 3 дня.";
 const MODEL_DEFAULT = "openai/gpt-oss-120b";
-const FUNCTION_VERSION = "nexus-nai-dual-key-20261224";
+const FUNCTION_VERSION = "nexus-nai-dual-key-20261225";
 function groqKeyCandidates(env = {}) {
   const values = [
     ["primary", env.GROQ_API_KEY],
     ["reserve", env.GROQ_API_RESERVE_KEY],
-    ["reserve", env.GROQ_API_KEY_RESERVE],
+    ["reserve", env.GROQ_API_RESERV],
     ["reserve", env.GROQ_API_RESERVE],
+    ["reserve", env.GROQ_API_KEY_RESERVE],
     ["reserve", env.GROQ_API_KEY_2]
   ];
   const seen = new Set();
   return values.map(([slot, value]) => ({ slot, key: String(value || "").trim() }))
     .filter(item => item.key && !seen.has(item.key) && seen.add(item.key));
+}
+function groqBindingDiagnostics(env = {}) {
+  return {
+    primary: Boolean(String(env.GROQ_API_KEY || "").trim()),
+    reserveKey: Boolean(String(env.GROQ_API_RESERVE_KEY || "").trim()),
+    reserveShort: Boolean(String(env.GROQ_API_RESERV || "").trim()),
+    reserve: Boolean(String(env.GROQ_API_RESERVE || "").trim()),
+    keyReserve: Boolean(String(env.GROQ_API_KEY_RESERVE || "").trim()),
+    key2: Boolean(String(env.GROQ_API_KEY_2 || "").trim()),
+    environment: String(env.ONREZA_ENV || "unknown")
+  };
 }
 const MAX_MESSAGES = 24;
 const MAX_MESSAGE_LENGTH = 4000;
@@ -51,34 +63,86 @@ function json(data, status = 200) {
 export default {
   async fetch(request, ctx) {
     if (request.method === "GET") {
-      const keys = groqKeyCandidates(ctx.env);
-      const model = String(ctx.env?.GROQ_MODEL || MODEL_DEFAULT).trim();
-      if (!keys.length) return json({ ok: true, version: FUNCTION_VERSION, configured: false, authenticated: false, modelAvailable: false, provider: "groq", code: "MISSING_API_KEY", checkedSlots: [], diagnostic: "Не найдены GROQ_API_KEY и резервный GROQ_API_RESERVE_KEY в окружении ONREZA Function." });
+      const env = ctx.env || {};
+      const keys = groqKeyCandidates(env);
+      const bindings = groqBindingDiagnostics(env);
+      const model = String(env.GROQ_MODEL || MODEL_DEFAULT).trim();
+      const runtime = {
+        environment: bindings.environment,
+        functionName: ctx.invocation?.functionName || "nai",
+        releaseId: ctx.invocation?.releaseId || null,
+        revisionId: ctx.invocation?.revisionId || null
+      };
+      if (!keys.length) return json({ ok: true, version: FUNCTION_VERSION, configured: false, authenticated: false, modelAvailable: false, provider: "groq", code: "MISSING_API_KEY", keyBindings: bindings, runtime, checkedSlots: [], diagnostic: "Function не получила ни одного ключа. Проверьте переменные в конфигурации того же Service и окружения, где работает Function nai." });
       try {
         let last = null;
         for (const candidate of keys) {
-          const check = await fetch("https://api.groq.com/openai/v1/models", { headers: { "Authorization": "Bearer " + candidate.key } });
+          const headers = { "Authorization": "Bearer " + candidate.key, "Content-Type": "application/json" };
+          const check = await fetch("https://api.groq.com/openai/v1/models", { headers });
           const raw = await check.text();
           let data = null; try { data = raw ? JSON.parse(raw) : null; } catch {}
           if (check.ok) {
             const available = Array.isArray(data?.data) ? data.data.some(item => item?.id === model) : null;
-            if (available === false) return json({ ok: true, version: FUNCTION_VERSION, configured: true, authenticated: true, modelAvailable: false, provider: "groq", model, keySlot: candidate.slot, checkedSlots: keys.map(k => k.slot), code: "MODEL_NOT_AVAILABLE", diagnostic: "Ключ (" + candidate.slot + ") принят Groq, но модель " + model + " не найдена в списке доступных моделей. Проверьте GROQ_MODEL." });
-            return json({ ok: true, version: FUNCTION_VERSION, configured: true, authenticated: true, modelAvailable: available, provider: "groq", model, keySlot: candidate.slot, checkedSlots: keys.map(k => k.slot), code: "OK", diagnostic: "Groq подтвердил " + (candidate.slot === "reserve" ? "резервный" : "основной") + " ключ. Авторизация успешна; модель: " + model + "." });
+            if (available === false) return json({ ok: true, version: FUNCTION_VERSION, configured: true, authenticated: true, modelAvailable: false, provider: "groq", model, keySlot: candidate.slot, checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings, runtime, code: "MODEL_NOT_AVAILABLE", diagnostic: "Ключ (" + candidate.slot + ") принят Groq, но модель " + model + " отсутствует в списке доступных моделей. Проверьте GROQ_MODEL." });
+            return json({ ok: true, version: FUNCTION_VERSION, configured: true, authenticated: true, modelAvailable: available, provider: "groq", model, keySlot: candidate.slot, checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings, runtime, code: "OK", diagnostic: "Groq подтвердил " + (candidate.slot === "reserve" ? "резервный" : "основной") + " ключ через GET /models. Авторизация успешна; модель: " + model + "." });
           }
-          last = { status: check.status, detail: data?.error?.message || raw.slice(0, 220) || "Groq не прислал описание ошибки.", slot: candidate.slot };
+
+          let detail = data?.error?.message || raw.slice(0, 220) || "Groq не прислал описание ошибки.";
+          let type = data?.error?.type || null;
+          let providerCode = data?.error?.code || null;
+
+          /* Some accounts deny model-list access while allowing chat completions.
+             Confirm the real n.ai capability with a one-token request only on a 403. */
+          if (check.status === 403) {
+            const probe = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+              method: "POST",
+              headers,
+              body: JSON.stringify({
+                model,
+                messages: [{ role: "user", content: "Reply with OK." }],
+                temperature: 0,
+                max_tokens: 1
+              })
+            });
+            const probeRaw = await probe.text();
+            let probeData = null; try { probeData = probeRaw ? JSON.parse(probeRaw) : null; } catch {}
+            if (probe.ok) {
+              return json({
+                ok: true, version: FUNCTION_VERSION, configured: true, authenticated: true,
+                modelAvailable: true, provider: "groq", model, keySlot: candidate.slot,
+                checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings, runtime,
+                code: "CHAT_ACCESS_OK_MODELS_LIST_DENIED", modelsListStatus: 403,
+                diagnostic: "Groq разрешил реальный chat/completions для модели " + model + " через ключ (" + candidate.slot + "), хотя GET /models вернул 403. n.ai может работать; проверка списка моделей ограничена."
+              });
+            }
+            detail = probeData?.error?.message || probeRaw.slice(0, 220) || detail;
+            type = probeData?.error?.type || type;
+            providerCode = probeData?.error?.code || providerCode;
+            last = { status: probe.status, detail, type, providerCode, slot: candidate.slot, listStatus: check.status };
+          } else {
+            last = { status: check.status, detail, type, providerCode, slot: candidate.slot };
+          }
+          if (last.status !== 401 && last.status !== 403) break;
         }
         const code = last.status === 401 ? "INVALID_API_KEY" : last.status === 403 ? "API_ACCESS_DENIED" : last.status === 429 ? "GROQ_RATE_LIMIT" : "GROQ_AUTH_CHECK_FAILED";
-        const diagnostic = "Groq отклонил все заданные ключи. Последняя проверка (" + last.slot + ") вернула HTTP " + last.status + ": " + String(last.detail).slice(0, 180) + ". Проверено слотов: " + keys.map(k => k.slot).join(", ") + ". Если оба 403, проверьте, что резервная переменная названа GROQ_API_RESERVE_KEY и доступна именно этой Function.";
-        return json({ ok: true, version: FUNCTION_VERSION, configured: true, authenticated: false, modelAvailable: false, provider: "groq", model, code, keySlot: last.slot, checkedSlots: keys.map(k => k.slot), providerStatus: last.status, providerMessage: String(last.detail).slice(0, 240), diagnostic });
+        const diagnostic = "Groq отклонил ключ (" + last.slot + "): HTTP " + last.status + (last.providerCode ? " [" + last.providerCode + "]" : "") + ": " + String(last.detail).slice(0, 180) + ". Проверенные слоты: " + [...new Set(keys.map(k => k.slot))].join(", ") + ". Резервные привязки Function: " + JSON.stringify(bindings) + ". Окружение: " + runtime.environment + ".";
+        return json({
+          ok: true, version: FUNCTION_VERSION, configured: true, authenticated: false,
+          modelAvailable: false, provider: "groq", model, code, keySlot: last.slot,
+          checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings, runtime,
+          providerStatus: last.status, providerMessage: String(last.detail).slice(0, 240),
+          providerType: last.type, providerCode: last.providerCode,
+          modelsListStatus: last.listStatus || undefined, diagnostic
+        });
       } catch (error) {
-        return json({ ok: true, version: FUNCTION_VERSION, configured: true, authenticated: false, modelAvailable: false, provider: "groq", model, code: "GROQ_NETWORK_ERROR", diagnostic: "ONREZA Function не смогла связаться с api.groq.com: " + String(error?.message || error).slice(0, 200) });
+        return json({ ok: true, version: FUNCTION_VERSION, configured: true, authenticated: false, modelAvailable: false, provider: "groq", model, code: "GROQ_NETWORK_ERROR", keyBindings: bindings, runtime, diagnostic: "ONREZA Function не смогла связаться с api.groq.com: " + String(error?.message || error).slice(0, 200) });
       }
     }
     if (request.method !== "POST") {
       return json({ error: "Method not allowed", code: "METHOD_NOT_ALLOWED" }, 405);
     }
 
-    const keys = groqKeyCandidates(ctx.env);
+    const keys = groqKeyCandidates(ctx.env || {});
     if (!keys.length) {
       return json({ error: "Сервис n.ai не получил GROQ_API_KEY или GROQ_API_RESERVE_KEY из окружения ONREZA Function.", code: "MISSING_API_KEY" }, 503);
     }
