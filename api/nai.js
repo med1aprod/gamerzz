@@ -32,7 +32,7 @@ module.exports = async function handler(req, res) {
     res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ error: "Method not allowed", code: "METHOD_NOT_ALLOWED" });
   }
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = String(process.env.GROQ_API_KEY || "").trim();
   if (!apiKey) return res.status(503).json({ error: "Сервис n.ai ещё не настроен: добавьте GROQ_API_KEY в переменные окружения хостинга.", code: "MISSING_API_KEY" });
   const forwarded = req.headers && req.headers["x-forwarded-for"];
   const clientIp = (Array.isArray(forwarded) ? forwarded[0] : String(forwarded || "").split(",")[0]).trim() || "unknown";
@@ -73,9 +73,11 @@ module.exports = async function handler(req, res) {
     try { result = raw ? JSON.parse(raw) : null; } catch (_) {}
     if (!upstream.ok) {
       const status = upstream.status === 429 ? 429 : 502;
+      const providerMessage = result && result.error && typeof result.error.message === "string" ? result.error.message.slice(0, 220) : "";
       const message = upstream.status === 429 ? "Сервис n.ai временно перегружен. Попробуйте немного позже." :
-        (upstream.status === 401 || upstream.status === 403 ? "Серверный ключ n.ai не принят. Администратору нужно проверить GROQ_API_KEY." : "Провайдер n.ai временно не ответил. Попробуйте позже.");
-      return res.status(status).json({ error: message, code: upstream.status === 429 ? "RATE_LIMITED" : "UPSTREAM_ERROR" });
+        (upstream.status === 401 ? "Groq отклонил авторизацию (401). Проверьте GROQ_API_KEY и окружение Production в настройках хостинга." :
+        (upstream.status === 403 ? "Groq запретил запрос (403). Проверьте права ключа и доступ проекта к API." : "Провайдер n.ai временно не ответил. Попробуйте позже."));
+      return res.status(status).json({ error: message, code: upstream.status === 429 ? "RATE_LIMITED" : "UPSTREAM_ERROR", providerStatus: upstream.status, providerMessage: providerMessage || undefined });
     }
     if (!result || !result.choices || !result.choices[0] || !result.choices[0].message) return res.status(502).json({ error: "Сервис n.ai вернул ответ неизвестного формата.", code: "INVALID_UPSTREAM_RESPONSE" });
     return res.status(200).json({ provider: "groq", model: MODEL, data: result });
