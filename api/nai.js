@@ -1,5 +1,5 @@
 const KNOWLEDGE = require("../m/nexus/nai-knowledge.json");
-const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+const MODEL = String(process.env.GROQ_MODEL || "openai/gpt-oss-120b").trim();
 const MAX_MESSAGES = 24;
 const MAX_MESSAGE_LENGTH = 4000;
 const RATE_LIMIT = new Map();
@@ -105,6 +105,6 @@ module.exports = async function handler(req, res) {
     if (!result || !result.choices || !result.choices[0] || !result.choices[0].message) return res.status(502).json({ error: "Сервис n.ai вернул ответ неизвестного формата.", code: "INVALID_UPSTREAM_RESPONSE" });
     return res.status(200).json({ provider: "groq", model: MODEL, data: result });
   } catch (error) {
-    return res.status(500).json({ error: "Внутренняя ошибка сервиса n.ai.", code: "INTERNAL_ERROR" });
+    return res.status(500).json({ error: "Сбой на стороне API n.ai: " + String(error && error.message || error).slice(0, 220) + ". Проверьте логи Function api/nai и доступность api.groq.com.", code: "INTERNAL_OR_NETWORK_ERROR" });
   }
 };
