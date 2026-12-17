@@ -1,30 +1,14 @@
 Nexus RP — play.nexusroleplay.ru
 Repo: med1aprod/gamerzz
 
-== Уже в репозитории ==
-- Весь HTML (index, rules, donate, discord, news, team, faq, not-approved)
-- config.js — публичные настройки сайта (без API-ключей)
-- n.ai: /m/nexus/intelligence.html + nai-app.js
-- aurora.js / aurora.css — общий анимированный цветной фон + курсор
-- site.js — новости API, tilt, maintenance, патч меню n.ai + футер «Север Оператив» + multi-favicon links
-- vercel.json — legacy rewrites; основной хостинг сайта — ONREZA
-- robots.txt
-
-== Залей вручную 1 раз (бинарь из zip) ==
-favicon.png
-favicon-120.png   (Яндекс)
-favicon-144.png   (Google)
-apple-touch-icon.png
-
-Файлы лежат в локальном nexus_full_site.zip у сборки.
-
-== Проверка ==
-1. Новый Production deploy в ONREZA после изменений
-2. /m/nexus/intelligence — чат n.ai
-3. Меню: пункт n.ai
-4. Футер: Север Оператив → alarm.nexusroleplay.ru
-5. Hard maintenance → /not-approved.html
-
+Публичные страницы используют nexus.css, site.js и локальную панораму city.webp.
+Список команды хранится в team.json. config.js задаёт публичные настройки.
+Без apiUrl лента показывает объявление о подготовке сервера, управление
+новостями и техническими работами через Google Apps Script недоступно.
+Чат находится в my/nai/index.html и использует m/nexus/nai-app-v2.js.
+Старые адреса чата перенаправляют на /my/nai.
+Для локальной проверки статики запустите python -m http.server 8000 из корня.
+Функции ONREZA статический сервер не запускает.
 
 n.ai API — Groq через ONREZA Functions
 --------------------------------------

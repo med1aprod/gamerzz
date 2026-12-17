@@ -1,149 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-<script>
-if (location.hostname === 'nexusroleplay.ru' || location.hostname === 'www.nexusroleplay.ru') {
-  location.replace('https://play.nexusroleplay.ru' + location.pathname + location.search + location.hash);
-}
-</script>
-<meta charset="utf-8">
-<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120">
-<link rel="icon" href="/favicon-144.png" type="image/png" sizes="144x144">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#05040a">
-<title>Политика конфиденциальности — Nexus RP</title>
-<meta name="description" content="Политика конфиденциальности сайта Nexus RP и входа через Roblox OAuth.">
-<script>
-(function () {
-  function syncHeaderState() {
-    document.documentElement.classList.toggle('nexus-page-scrolled', window.scrollY > 0);
-  }
-  syncHeaderState();
-  window.addEventListener('scroll', syncHeaderState, { passive: true });
-  window.addEventListener('pageshow', syncHeaderState);
-})();
-</script>
-<script src="config.js"></script>
+  <head>
+    <script>
+      if (
+        location.hostname === "nexusroleplay.ru" ||
+        location.hostname === "www.nexusroleplay.ru"
+      ) {
+        location.replace(
+          "https://play.nexusroleplay.ru" +
+            location.pathname +
+            location.search +
+            location.hash,
+        );
+      }
+    </script>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120" />
+    <link rel="icon" href="/favicon-144.png" type="image/png" sizes="144x144" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070d1d" />
+    <title>Политика конфиденциальности — Nexus RP</title>
+    <meta
+      name="description"
+      content="Политика конфиденциальности сайта Nexus RP и входа через Roblox OAuth."
+    />
 
-<style>
-:root{--bg:#05040a;--text:#f4f0ff;--muted:#9b93b3;--gold:#e8c87a;--line:rgba(255,255,255,.12);--cyan:#7dd3fc}
-*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
-a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-.glass{background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(40px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
-.top{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));padding:8px 14px;border-radius:18px}
-.nav{display:flex;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-weight:700;font-size:14px;color:inherit;text-decoration:none}
-.brand img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(232,200,122,.5))}.brand b{color:var(--gold)}
-.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}.links a{font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:12px;text-decoration:none}.links a:hover{color:#fff;background:rgba(255,255,255,.07);text-decoration:none}
-.menu{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;margin-left:auto}
-@media(max-width:980px){.menu{display:flex;align-items:center;justify-content:center}.links{display:none;position:fixed;top:70px;left:12px;right:12px;flex-direction:column;padding:14px;border-radius:18px;background:rgba(8,6,18,.96)!important;border:1px solid var(--line);z-index:60}.links.open{display:flex!important}.links a{padding:14px 16px;font-size:15px}}
-.wrap{width:min(820px,calc(100% - 28px));margin:0 auto;padding:100px 0 48px}
-.page-title{font-family:Inter,sans-serif;font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;margin-bottom:8px}
-.page-title span{background:linear-gradient(135deg,#fff,#7dd3fc,#f5d98a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.lead{color:var(--muted);margin-bottom:8px;line-height:1.55;font-size:15px}
-.updated{font-size:12px;color:var(--muted);opacity:.8;margin-bottom:28px}
-.card{border-radius:18px;padding:22px 22px;margin-bottom:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
-.card h2{font-family:Inter,sans-serif;font-size:1rem;font-weight:700;margin-bottom:12px;color:#f0eaff}
-.card p,.card li{color:#c8c0d8;line-height:1.6;font-size:14.5px;margin-bottom:10px}
-.card ul{padding-left:1.2rem;margin-bottom:8px}
-.card li{margin-bottom:6px}
-.faq-item{border-radius:14px;margin-bottom:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
-.faq-q{width:100%;text-align:left;padding:14px 16px;background:transparent;border:0;color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
-.faq-q span{color:var(--gold);transition:.25s}.faq-item.open .faq-q span{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;padding:0 16px;color:#c8c0d8;line-height:1.55;font-size:14px}
-.faq-item.open .faq-a{max-height:320px;padding:0 16px 14px}
-.links-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.links-row a{font-weight:600}
-</style>
-<link rel="stylesheet" href="/nexus-unified.css?v=glass-r6"></head>
-<body>
-<header class="site-header glass">
-<a class="brand" href="/" aria-label="Nexus RP — главная"><img src="/logo.png" alt="" width="38" height="38"><span>NEXUS<span class="brand-accent">RP</span></span></a>
-<button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
-<nav class="nav-links" aria-label="Основная навигация"><a href="/">Главная</a><a href="/news.html">Новости</a><a href="/team.html">Команда</a><a href="/rules.html">Правила</a><a href="/donate.html">Донат</a><a href="/faq.html">FAQ</a><a class="nav-ai" href="/my/nai"><span>✦</span> n.ai</a><a class="nav-discord" href="https://discord.gg/gRdeVkG5vf" target="_blank" rel="noopener">Discord ↗</a></nav></header>
+    <link rel="stylesheet" href="/nexus.css" />
+    <script src="/config.js" defer></script>
+    <script src="/site.js" defer></script>
+  </head>
+  <body class="privacy">
+    <header class="site-header glass">
+      <a class="brand" href="/" aria-label="Nexus RP — главная"
+        ><svg
+          viewBox="0 0 42 32"
+          width="40"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M0 31 7 1h9l11 16 4-16h10l-7 30h-9L14 15l-4 16Z" /></svg
+        ><span>NEXUS<span class="brand-accent">RP</span></span></a
+      >
+      <button
+        class="menu-toggle"
+        aria-controls="menu"
+        type="button"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+      >
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="menu" aria-label="Основная навигация">
+        <a href="/">Главная</a><a href="/news.html">Новости</a
+        ><a href="/team.html">Команда</a><a href="/rules.html">Правила</a
+        ><a href="/donate.html">Донат</a><a href="/faq.html">FAQ</a
+        ><a class="nav-ai" href="/my/nai">n.ai</a
+        ><a
+          class="nav-discord"
+          href="https://discord.gg/gRdeVkG5vf"
+          target="_blank"
+          rel="noopener"
+          ><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"
+            />
+          </svg>
+          Discord</a
+        >
+      </nav>
+    </header>
+    <main class="wrap">
+      <h1 class="page-title"><span>Конфиденциальность</span></h1>
 
-<main class="wrap">
-  <h1 class="page-title"><span>Privacy Policy</span></h1>
-  <p class="lead">Политика конфиденциальности сайта <strong>Nexus RP</strong> (play.nexusroleplay.ru) и связанных сервисов, включая вход через Roblox OAuth и личный кабинет.</p>
-  <p class="updated">Обновлено: 24 ноября 2026 · действует для play.nexusroleplay.ru</p>
+      <p class="lead">
+        Политика конфиденциальности сайта
+        <strong>Nexus RP</strong> (play.nexusroleplay.ru) и связанных сервисов,
+        включая вход через Roblox OAuth и личный кабинет.
+      </p>
 
-  <div class="card">
-    <h2>1. Кто мы</h2>
-    <p>Nexus RP — Roblox RolePlay проект. Сайт и личный кабинет используются для информации о проекте, правил, доната, новостей и привязки аккаунта Roblox к сервисам сообщества.</p>
-  </div>
+      <p class="updated">
+        Обновлено: 24 ноября 2026 · действует для play.nexusroleplay.ru
+      </p>
 
-  <div class="card">
-    <h2>2. Какие данные собираем</h2>
-    <ul>
-      <li><strong>Через Roblox OAuth (после вашего согласия):</strong> Roblox User ID, имя пользователя (username/display name), ссылка на аватар — в объёме, который отдаёт Roblox по запрошенным scope.</li>
-      <li><strong>Технические:</strong> IP и User-Agent могут обрабатываться хостингом/Cloudflare для безопасности и защиты от злоупотреблений.</li>
-      <li><strong>На сайте:</strong> данные, которые вы сами отправляете (например, через формы связи), если такие появятся.</li>
-    </ul>
-    <p>Мы <strong>не</strong> запрашиваем пароль Roblox. Вход только через официальный OAuth Roblox.</p>
-  </div>
+      <div class="card">
+        <h2>1. Кто мы</h2>
 
-  <div class="card">
-    <h2>3. Зачем данные нужны</h2>
-    <ul>
-      <li>вход в личный кабинет и отображение профиля;</li>
-      <li>привязка аккаунта к сервисам Nexus RP (в будущем — статус, история на проекте и т.п.);</li>
-      <li>безопасность (сессии, защита от подделки входа);</li>
-      <li>улучшение работы сайта.</li>
-    </ul>
-  </div>
+        <p>
+          Nexus RP — Roblox RolePlay проект. Сайт и личный кабинет используются
+          для информации о проекте, правил, доната, новостей и привязки аккаунта
+          Roblox к сервисам сообщества.
+        </p>
+      </div>
 
-  <div class="card">
-    <h2>4. Хранение и защита</h2>
-    <p>Сессии и секреты OAuth обрабатываются на защищённой стороне (Cloudflare Workers / серверные secrets). Client Secret Roblox не публикуется в коде сайта. Доступ к данным ограничен задачами работы ЛК и администрирования проекта.</p>
-  </div>
+      <div class="card">
+        <h2>2. Какие данные собираем</h2>
 
-  <div class="card">
-    <h2>5. Передача третьим лицам</h2>
-    <p>Мы не продаём персональные данные. Передача возможна только: (1) по закону; (2) провайдерам инфраструктуры (хостинг, Cloudflare), в рамках их обработки трафика; (3) Roblox — в рамках OAuth, который вы сами подтверждаете.</p>
-  </div>
+        <ul>
+          <li>
+            <strong>Через Roblox OAuth (после вашего согласия):</strong> Roblox
+            User ID, имя пользователя (username/display name), ссылка на аватар
+            — в объёме, который отдаёт Roblox по запрошенным scope.
+          </li>
+          <li>
+            <strong>Технические:</strong> IP и User-Agent могут обрабатываться
+            хостингом/Cloudflare для безопасности и защиты от злоупотреблений.
+          </li>
+          <li>
+            <strong>На сайте:</strong> данные, которые вы сами отправляете
+            (например, через формы связи), если такие появятся.
+          </li>
+        </ul>
+        <p>
+          Мы <strong>не</strong> запрашиваем пароль Roblox. Вход только через
+          официальный OAuth Roblox.
+        </p>
+      </div>
 
-  <div class="card">
-    <h2>6. Cookies и сессии</h2>
-    <p>Для входа в ЛК могут использоваться cookies сессии (в т.ч. httpOnly). Они нужны, чтобы вы оставались авторизованы, а не для рекламных трекеров третьих сторон.</p>
-  </div>
+      <div class="card">
+        <h2>3. Зачем данные нужны</h2>
 
-  <div class="card">
-    <h2>7. Ваши права</h2>
-    <p>Вы можете отозвать доступ приложения к Roblox в настройках Roblox и прекратить использование ЛК. По вопросам данных пишите администрации в Discord: <a href="https://discord.gg/gRdeVkG5vf">discord.gg/gRdeVkG5vf</a>.</p>
-  </div>
+        <ul>
+          <li>вход в личный кабинет и отображение профиля;</li>
+          <li>
+            привязка аккаунта к сервисам Nexus RP (в будущем — статус, история
+            на проекте и т.п.);
+          </li>
+          <li>безопасность (сессии, защита от подделки входа);</li>
+          <li>улучшение работы сайта.</li>
+        </ul>
+      </div>
 
-  <div class="card">
-    <h2>8. Дети</h2>
-    <p>Сервисы ориентированы на аудиторию Roblox с учётом возрастных правил платформы. Если вам нельзя пользоваться Roblox по правилам платформы, не используйте и наш вход через OAuth.</p>
-  </div>
+      <div class="card">
+        <h2>4. Хранение и защита</h2>
 
-  <h2 style="font-family:Inter,sans-serif;font-size:1.1rem;margin:28px 0 14px">Краткий FAQ</h2>
-  <div class="faq-item"><button type="button" class="faq-q">Вы видите мой пароль Roblox? <span>+</span></button><div class="faq-a">Нет. Авторизация только через официальный OAuth Roblox. Пароль вводится на стороне Roblox, мы его не получаем.</div></div>
-  <div class="faq-item"><button type="button" class="faq-q">Что хранится после входа? <span>+</span></button><div class="faq-a">Как минимум идентификатор Roblox и данные профиля в рамках scope, плюс сессия входа на сайт. Подробности — в разделах 2–4 выше.</div></div>
-  <div class="faq-item"><button type="button" class="faq-q">Можно удалить привязку? <span>+</span></button><div class="faq-a">Отзовите доступ приложению в настройках Roblox и напишите в Discord администрации Nexus RP, если нужно удалить данные на нашей стороне.</div></div>
+        <p>
+          Сессии и секреты OAuth обрабатываются на защищённой стороне
+          (Cloudflare Workers / серверные secrets). Client Secret Roblox не
+          публикуется в коде сайта. Доступ к данным ограничен задачами работы ЛК
+          и администрирования проекта.
+        </p>
+      </div>
 
-  <div class="links-row" style="margin-top:28px">
-    <a href="/terms.html">Условия использования</a>
-    <a href="/faq.html">FAQ проекта</a>
-    <a href="https://discord.gg/gRdeVkG5vf">Discord</a>
-  </div>
-</main>
+      <div class="card">
+        <h2>5. Передача третьим лицам</h2>
 
-<script src="/site.js?v=rules-r4" defer></script>
-<script>
-(function(){
-  var menu=document.querySelector('.menu'),links=document.querySelector('.links');
-  if(menu&&links){menu.addEventListener('click',function(e){e.stopPropagation();links.classList.toggle('open');});document.addEventListener('click',function(e){if(!links.contains(e.target)&&e.target!==menu)links.classList.remove('open');});}
-  document.querySelectorAll('.faq-item').forEach(function(item){
-    var q=item.querySelector('.faq-q');if(!q)return;
-    q.addEventListener('click',function(){
-      var open=item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(function(x){x.classList.remove('open');});
-      if(!open)item.classList.add('open');
-    });
-  });
-})();
-</script>
-<script src="/nexus-unified.js?v=ui-r5" defer></script></body>
+        <p>
+          Мы не продаём персональные данные. Передача возможна только: (1) по
+          закону; (2) провайдерам инфраструктуры (хостинг, Cloudflare), в рамках
+          их обработки трафика; (3) Roblox — в рамках OAuth, который вы сами
+          подтверждаете.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>6. Cookies и сессии</h2>
+
+        <p>
+          Для входа в ЛК могут использоваться cookies сессии (в т.ч. httpOnly).
+          Они нужны, чтобы вы оставались авторизованы, а не для рекламных
+          трекеров третьих сторон.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>7. Ваши права</h2>
+
+        <p>
+          Вы можете отозвать доступ приложения к Roblox в настройках Roblox и
+          прекратить использование ЛК. По вопросам данных пишите администрации в
+          Discord:
+          <a href="https://discord.gg/gRdeVkG5vf">discord.gg/gRdeVkG5vf</a>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>8. Дети</h2>
+
+        <p>
+          Сервисы ориентированы на аудиторию Roblox с учётом возрастных правил
+          платформы. Если вам нельзя пользоваться Roblox по правилам платформы,
+          не используйте и наш вход через OAuth.
+        </p>
+      </div>
+
+      <h2
+        style="
+          font-family: Inter, sans-serif;
+          font-size: 1.1rem;
+          margin: 28px 0 14px;
+        "
+      >
+        Краткий FAQ
+      </h2>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q">
+          Вы видите мой пароль Roblox? <span>+</span>
+        </button>
+        <div class="faq-a">
+          Нет. Авторизация только через официальный OAuth Roblox. Пароль
+          вводится на стороне Roblox, мы его не получаем.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">
+          Что хранится после входа? <span>+</span>
+        </button>
+        <div class="faq-a">
+          Как минимум идентификатор Roblox и данные профиля в рамках scope, плюс
+          сессия входа на сайт. Подробности — в разделах 2–4 выше.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">
+          Можно удалить привязку? <span>+</span>
+        </button>
+        <div class="faq-a">
+          Отзовите доступ приложению в настройках Roblox и напишите в Discord
+          администрации Nexus RP, если нужно удалить данные на нашей стороне.
+        </div>
+      </div>
+
+      <div class="links-row" style="margin-top: 28px">
+        <a href="/terms.html">Условия использования</a>
+        <a href="/faq.html">FAQ проекта</a>
+        <a href="https://discord.gg/gRdeVkG5vf">Discord</a>
+      </div>
+    </main>
+    <footer class="shell">
+      <span>© <span data-year>2026</span> Nexus RP</span>
+      <a href="/privacy.html">Конфиденциальность</a
+      ><a href="/terms.html">Условия использования</a>
+      <button id="snow" aria-pressed="false">❄ Новогодний стиль</button>
+    </footer>
+  </body>
 </html>
