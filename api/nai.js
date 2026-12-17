@@ -34,7 +34,11 @@ module.exports = async function handler(req, res) {
       const check = await fetch("https://api.groq.com/openai/v1/models", { headers: { "Authorization": "Bearer " + key } });
       const raw = await check.text();
       let data = null; try { data = raw ? JSON.parse(raw) : null; } catch (_) {}
-      if (check.ok) return res.status(200).json({ ok: true, configured: true, authenticated: true, provider: "groq", model: MODEL, diagnostic: "Groq принял ключ. Авторизация API подтверждена." });
+      if (check.ok) {
+        const available = Array.isArray(data && data.data) ? data.data.some((item) => item && item.id === MODEL) : null;
+        if (available === false) return res.status(200).json({ ok: true, configured: true, authenticated: true, modelAvailable: false, provider: "groq", model: MODEL, code: "MODEL_NOT_AVAILABLE", diagnostic: "Ключ Groq действителен, но модель " + MODEL + " отсутствует в списке доступных моделей этого аккаунта. Удалите GROQ_MODEL из переменных окружения, чтобы использовать модель по умолчанию, либо укажите существующий model ID из Groq Console." });
+        return res.status(200).json({ ok: true, configured: true, authenticated: true, modelAvailable: available, provider: "groq", model: MODEL, diagnostic: "Groq принял ключ. Авторизация API подтверждена." });
+      }
       const detail = data && data.error && typeof data.error.message === "string" ? data.error.message.slice(0, 240) : "Groq не вернул описание ошибки.";
       const code = check.status === 401 ? "INVALID_API_KEY" : check.status === 403 ? "API_ACCESS_DENIED" : check.status === 429 ? "GROQ_RATE_LIMIT" : "GROQ_AUTH_CHECK_FAILED";
       return res.status(200).json({ ok: true, configured: true, authenticated: false, provider: "groq", code, providerStatus: check.status, providerMessage: detail, diagnostic: "Переменная найдена, но проверка авторизации Groq не прошла (HTTP " + check.status + "): " + detail });
