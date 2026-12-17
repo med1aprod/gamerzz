@@ -10,7 +10,7 @@
   function stage(name){steps.forEach(el=>{const n=el.dataset.stage, i=["preparing","thinking","done"].indexOf(n),j=["preparing","thinking","done"].indexOf(name);el.classList.toggle("active",n===name);el.classList.toggle("done",i<j)});caption.textContent=name==="preparing"?"Подготавливаю запрос":name==="thinking"?"Анализирую запрос":"Ответ готов";typing.classList.add("active")}
   function normalizeMarkdown(value){
     return String(value??"")
-      .replace(/\\([\\x60*_{}\[\]()#+.!>|~-])/g,"$1")
+      .replace(/\\([^\\w\\s])/g,"$1")
       .replace(/\\[ \t]*\r?\n/g,"\n")
       .replace(/\r\n?/g,"\n")
       .trim();
