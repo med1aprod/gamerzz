@@ -27,7 +27,21 @@ const DEVELOPER_SYSTEM = [
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  if (req.method === "GET") return res.status(200).json({ ok: true, configured: String(process.env.GROQ_API_KEY || "").trim().length > 0, provider: "groq" });
+  if (req.method === "GET") {
+    const key = String(process.env.GROQ_API_KEY || "").trim();
+    if (!key) return res.status(200).json({ ok: true, configured: false, authenticated: false, provider: "groq", code: "MISSING_API_KEY", diagnostic: "Переменная GROQ_API_KEY отсутствует в окружении этого деплоя." });
+    try {
+      const check = await fetch("https://api.groq.com/openai/v1/models", { headers: { "Authorization": "Bearer " + key } });
+      const raw = await check.text();
+      let data = null; try { data = raw ? JSON.parse(raw) : null; } catch (_) {}
+      if (check.ok) return res.status(200).json({ ok: true, configured: true, authenticated: true, provider: "groq", model: MODEL, diagnostic: "Groq принял ключ. Авторизация API подтверждена." });
+      const detail = data && data.error && typeof data.error.message === "string" ? data.error.message.slice(0, 240) : "Groq не вернул описание ошибки.";
+      const code = check.status === 401 ? "INVALID_API_KEY" : check.status === 403 ? "API_ACCESS_DENIED" : check.status === 429 ? "GROQ_RATE_LIMIT" : "GROQ_AUTH_CHECK_FAILED";
+      return res.status(200).json({ ok: true, configured: true, authenticated: false, provider: "groq", code, providerStatus: check.status, providerMessage: detail, diagnostic: "Переменная найдена, но проверка авторизации Groq не прошла (HTTP " + check.status + "): " + detail });
+    } catch (error) {
+      return res.status(200).json({ ok: true, configured: true, authenticated: false, provider: "groq", code: "GROQ_NETWORK_ERROR", diagnostic: "Ключ задан, но сервер не смог связаться с api.groq.com: " + String(error && error.message || error).slice(0, 180) });
+    }
+  }
   if (req.method !== "POST") {
     res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ error: "Method not allowed", code: "METHOD_NOT_ALLOWED" });
@@ -72,12 +86,17 @@ module.exports = async function handler(req, res) {
     let result = null;
     try { result = raw ? JSON.parse(raw) : null; } catch (_) {}
     if (!upstream.ok) {
-      const status = upstream.status === 429 ? 429 : 502;
-      const providerMessage = result && result.error && typeof result.error.message === "string" ? result.error.message.slice(0, 220) : "";
-      const message = upstream.status === 429 ? "Сервис n.ai временно перегружен. Попробуйте немного позже." :
-        (upstream.status === 401 ? "Groq отклонил авторизацию (401). Проверьте GROQ_API_KEY и окружение Production в настройках хостинга." :
-        (upstream.status === 403 ? "Groq запретил запрос (403). Проверьте права ключа и доступ проекта к API." : "Провайдер n.ai временно не ответил. Попробуйте позже."));
-      return res.status(status).json({ error: message, code: upstream.status === 429 ? "RATE_LIMITED" : "UPSTREAM_ERROR", providerStatus: upstream.status, providerMessage: providerMessage || undefined });
+      const providerStatus = upstream.status;
+      const providerMessage = result && result.error && typeof result.error.message === "string" ? result.error.message.slice(0, 260) : "Groq не прислал текст ошибки.";
+      const code = providerStatus === 401 ? "INVALID_API_KEY" : providerStatus === 403 ? "API_ACCESS_DENIED" : providerStatus === 404 ? "MODEL_NOT_FOUND" : providerStatus === 400 ? "BAD_GROQ_REQUEST" : providerStatus === 429 ? "GROQ_RATE_LIMIT_OR_QUOTA" : providerStatus >= 500 ? "GROQ_SERVER_ERROR" : "GROQ_REQUEST_REJECTED";
+      const hint = providerStatus === 401 ? "Groq не принимает секрет. Создайте новый API key в Groq Console, вставьте его целиком в GROQ_API_KEY и проверьте именно Production Environment." :
+        providerStatus === 403 ? "Ключ распознан, но доступ запрещён. Проверьте ограничения организации/проекта и разрешения API в Groq Console." :
+        providerStatus === 404 ? "Указанная модель недоступна или не существует. Проверьте GROQ_MODEL в переменных окружения либо удалите её, чтобы использовать модель по умолчанию." :
+        providerStatus === 400 ? "Groq отклонил параметры запроса. Проверьте GROQ_MODEL и формат запроса." :
+        providerStatus === 429 ? "Проверьте лимиты и баланс/квоту Groq. Если лимит временный — повторите позже." :
+        "Проверьте статус Groq и повторите запрос позже.";
+      const message = "Ошибка Groq HTTP " + providerStatus + " [" + code + "]. " + providerMessage + " Действие: " + hint;
+      return res.status(providerStatus === 429 ? 429 : 502).json({ error: message, code, providerStatus, providerMessage, hint, model: MODEL });
     }
     if (!result || !result.choices || !result.choices[0] || !result.choices[0].message) return res.status(502).json({ error: "Сервис n.ai вернул ответ неизвестного формата.", code: "INVALID_UPSTREAM_RESPONSE" });
     return res.status(200).json({ provider: "groq", model: MODEL, data: result });
