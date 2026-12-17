@@ -29,34 +29,33 @@ if (location.hostname === 'nexusroleplay.ru' || location.hostname === 'www.nexus
 
 <style>
 :root{--bg:#05040a;--text:#f4f0ff;--muted:#9b93b3;--gold:#e8c87a;--line:rgba(255,255,255,.12);--cyan:#7dd3fc}
-*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
 a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .glass{background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(40px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
 .top{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));padding:8px 14px;border-radius:18px}
-.nav{display:flex;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:700;font-size:14px;color:inherit;text-decoration:none}
+.nav{display:flex;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-weight:700;font-size:14px;color:inherit;text-decoration:none}
 .brand img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(232,200,122,.5))}.brand b{color:var(--gold)}
 .links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}.links a{font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:12px;text-decoration:none}.links a:hover{color:#fff;background:rgba(255,255,255,.07);text-decoration:none}
 .menu{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;margin-left:auto}
 @media(max-width:980px){.menu{display:flex;align-items:center;justify-content:center}.links{display:none;position:fixed;top:70px;left:12px;right:12px;flex-direction:column;padding:14px;border-radius:18px;background:rgba(8,6,18,.96)!important;border:1px solid var(--line);z-index:60}.links.open{display:flex!important}.links a{padding:14px 16px;font-size:15px}}
 .wrap{width:min(820px,calc(100% - 28px));margin:0 auto;padding:100px 0 48px}
-.page-title{font-family:Unbounded,sans-serif;font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;margin-bottom:8px}
+.page-title{font-family:Inter,sans-serif;font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;margin-bottom:8px}
 .page-title span{background:linear-gradient(135deg,#fff,#7dd3fc,#f5d98a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .lead{color:var(--muted);margin-bottom:8px;line-height:1.55;font-size:15px}
 .updated{font-size:12px;color:var(--muted);opacity:.8;margin-bottom:28px}
 .card{border-radius:18px;padding:22px 22px;margin-bottom:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
-.card h2{font-family:Unbounded,sans-serif;font-size:1rem;font-weight:700;margin-bottom:12px;color:#f0eaff}
+.card h2{font-family:Inter,sans-serif;font-size:1rem;font-weight:700;margin-bottom:12px;color:#f0eaff}
 .card p,.card li{color:#c8c0d8;line-height:1.6;font-size:14.5px;margin-bottom:10px}
 .card ul{padding-left:1.2rem;margin-bottom:8px}
 .card li{margin-bottom:6px}
 .faq-item{border-radius:14px;margin-bottom:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
-.faq-q{width:100%;text-align:left;padding:14px 16px;background:transparent;border:0;color:#fff;font:700 14px Manrope,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.faq-q{width:100%;text-align:left;padding:14px 16px;background:transparent;border:0;color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
 .faq-q span{color:var(--gold);transition:.25s}.faq-item.open .faq-q span{transform:rotate(45deg)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;padding:0 16px;color:#c8c0d8;line-height:1.55;font-size:14px}
 .faq-item.open .faq-a{max-height:320px;padding:0 16px 14px}
 .links-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .links-row a{font-weight:600}
 </style>
-<link rel="stylesheet" href="/nexus-new.css?v=20261217">
 <link rel="stylesheet" href="/nexus-unified.css?v=glass-r3"></head>
 <body>
 <header class="site-header glass">
@@ -119,7 +118,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
     <p>Сервисы ориентированы на аудиторию Roblox с учётом возрастных правил платформы. Если вам нельзя пользоваться Roblox по правилам платформы, не используйте и наш вход через OAuth.</p>
   </div>
 
-  <h2 style="font-family:Unbounded,sans-serif;font-size:1.1rem;margin:28px 0 14px">Краткий FAQ</h2>
+  <h2 style="font-family:Inter,sans-serif;font-size:1.1rem;margin:28px 0 14px">Краткий FAQ</h2>
   <div class="faq-item"><button type="button" class="faq-q">Вы видите мой пароль Roblox? <span>+</span></button><div class="faq-a">Нет. Авторизация только через официальный OAuth Roblox. Пароль вводится на стороне Roblox, мы его не получаем.</div></div>
   <div class="faq-item"><button type="button" class="faq-q">Что хранится после входа? <span>+</span></button><div class="faq-a">Как минимум идентификатор Roblox и данные профиля в рамках scope, плюс сессия входа на сайт. Подробности — в разделах 2–4 выше.</div></div>
   <div class="faq-item"><button type="button" class="faq-q">Можно удалить привязку? <span>+</span></button><div class="faq-a">Отзовите доступ приложению в настройках Roblox и напишите в Discord администрации Nexus RP, если нужно удалить данные на нашей стороне.</div></div>
