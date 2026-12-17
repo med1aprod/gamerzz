@@ -153,7 +153,7 @@ export default {
           upstream.status === 400 ? "Groq отклонил параметры запроса. Проверьте GROQ_MODEL." :
           upstream.status === 429 ? "Проверьте лимиты и квоту Groq; попробуйте позже." : "Проверьте состояние Groq и повторите запрос.";
         const message = "Groq HTTP " + upstream.status + " [" + code + "]: " + providerMessage + " Действие: " + hint;
-        return json({ error: message, code, providerStatus: upstream.status, providerMessage, hint, model }, status);
+        return json({ error: message + " Проверены ключи: " + keys.map(k => k.slot).join(", ") + ". Последняя попытка: " + usedSlot + ".", code, providerStatus: upstream.status, providerMessage, hint, model, keySlot: usedSlot, checkedSlots: keys.map(k => k.slot) }, status);
       }
 
       if (!result?.choices?.[0]?.message) {
