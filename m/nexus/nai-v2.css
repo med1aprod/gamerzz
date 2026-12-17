@@ -116,15 +116,62 @@ body.chat {
   max-height: 22dvh;
 }
 .nai-send {
-  background: #b0cdff;
-  color: #091329;
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  font-size: 24px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #a9dfff, #498bff 58%, #355bcd);
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    0 4px 18px #3467f95c;
+  color: white;
+}
+.nai-send svg {
+  transition: transform 0.2s;
+  filter: drop-shadow(0 1px 2px #00225e66);
+}
+.nai-send:hover svg {
+  transform: translate(1px, -2px);
 }
 .nai-send:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
+  cursor: wait;
+}
+.nai-conversation {
+  padding-right: 12px;
+  scrollbar-gutter: stable;
+}
+.nai-main :is(.nai-conversation, textarea, pre, .answer-table) {
+  scrollbar-width: thin;
+  scrollbar-color: #8cb9ff89 transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  .nai-main :is(.nai-conversation, textarea, pre, .answer-table) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  .nai-main ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .nai-main ::-webkit-scrollbar-track,
+  .nai-main ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  .nai-main ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  .nai-main ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#aedcff99, #769aff80);
+    border-radius: 20px;
+  }
+  .nai-main ::-webkit-scrollbar-thumb:hover {
+    background: #acd0ff;
+  }
 }
 .nai-suggestions {
   display: flex;

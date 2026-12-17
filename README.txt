@@ -1,7 +1,7 @@
 Nexus RP — play.nexusroleplay.ru
 Repo: med1aprod/gamerzz
 
-Публичные страницы используют nexus.css, site.js и локальную панораму city.webp.
+Публичные страницы используют nexus.css, site.js и графический фон на Canvas.
 Список команды хранится в team.json. config.js задаёт публичные настройки.
 Без apiUrl лента показывает объявление о подготовке сервера, управление
 новостями и техническими работами через Google Apps Script недоступно.

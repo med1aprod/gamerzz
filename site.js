@@ -195,6 +195,140 @@
     });
   }
 
+  // Rasterise the ribbons only when their container changes size.
+  const sky = $(".hero") || document.body;
+  const canvas = document.createElement("canvas");
+  canvas.className = "ribbons";
+  canvas.setAttribute("aria-hidden", "true");
+  sky.prepend(canvas);
+  function drawSky() {
+    const ratio = Math.min(devicePixelRatio, 1.6);
+    const w = (canvas.width = canvas.clientWidth * ratio),
+      h = (canvas.height = canvas.clientHeight * ratio);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let seed = 32;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < (w * h) / 7200; i++) {
+      const x = random() * w,
+        y = random() * h,
+        r = (random() ** 4 * 1.65 + 0.38) * ratio;
+      ctx.fillStyle = "rgba(208,233,255," + (0.2 + random() * 0.7) + ")";
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      if (i % 11 === 0) {
+        ctx.fillRect(x - r * 4, y - 0.45, r * 8, 0.9);
+        ctx.fillRect(x - 0.45, y - r * 4, 0.9, r * 8);
+      }
+    }
+    ctx.scale(w / 1500, h / 900);
+    ctx.globalCompositeOperation = "lighter";
+    for (let band = 0; band < 2; band++) {
+      const g = ctx.createLinearGradient(0, 0, 1500, 0);
+      g.addColorStop(0, "#447eff");
+      g.addColorStop(0.36, "#364aaa");
+      g.addColorStop(0.65, band ? "#6945ec" : "#269aff");
+      g.addColorStop(1, band ? "#555aff" : "#43d7ff");
+      ctx.strokeStyle = g;
+      for (let i = 0; i < 65; i++) {
+        const t = i / 64;
+        ctx.globalAlpha = 0.035 + 0.27 * (1 - t) ** 5;
+        ctx.lineWidth = i === 0 ? 2 : 1;
+        ctx.beginPath();
+        if (band) {
+          ctx.moveTo(-40, 795 - 100 * t);
+          ctx.bezierCurveTo(
+            520,
+            300 + 390 * t,
+            930,
+            1120 - 320 * t,
+            1580,
+            320 + 280 * t,
+          );
+        } else {
+          ctx.moveTo(-40, 500 + 250 * t);
+          ctx.bezierCurveTo(
+            640,
+            1180 - 90 * t,
+            1020,
+            260 + 690 * t,
+            1570,
+            160 - 280 * t,
+          );
+        }
+        ctx.stroke();
+      }
+    }
+  }
+  drawSky();
+  if (window.ResizeObserver) new ResizeObserver(drawSky).observe(canvas);
+  else addEventListener("resize", drawSky);
+
+  function popup(title, content) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "popup";
+    dialog.setAttribute("aria-label", title);
+    const close = document.createElement("button");
+    close.className = "popup-close";
+    close.setAttribute("aria-label", "Закрыть");
+    close.textContent = "×";
+    close.onclick = () => dialog.close();
+    dialog.append(close, content);
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
+    };
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+    reveal(dialog);
+  }
+  all(".communities").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        const box = document.createElement("div");
+        const discord = $(".nav-discord");
+        box.innerHTML = "<h2>Наши сообщества</h2>";
+        const networks = [
+          [
+            "TikTok",
+            "@play.nexusroleplay.ru",
+            "https://www.tiktok.com/@play.nexusroleplay.ru",
+            "M10 3h4c.4 3.1 2 4.8 5 5v4a9 9 0 0 1-5-1.6v5a6 6 0 1 1-7-6v4a2.1 2.1 0 1 0 3 2Z",
+          ],
+          [
+            "Telegram",
+            "@playnxs",
+            "https://t.me/playnxs",
+            "M21.7 4.4 18.5 20c-.2 1-1 1.1-1.7.6l-5.2-3.9-2.5 2.4c-.3.2-.5.4-.9.4l.4-5.3 9.6-8.7c.4-.4-.1-.6-.6-.3L5.7 12.8.9 11.3c-1-.3-1-1 .2-1.5L20 2.6c1-.4 1.9.2 1.7 1.8Z",
+          ],
+          [
+            "Discord",
+            "Nexus RP",
+            discord.href,
+            discord.querySelector("path").getAttribute("d"),
+          ],
+        ];
+        for (const [name, handle, url, path] of networks) {
+          const link = document.createElement("a");
+          link.className = "network";
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.innerHTML =
+            '<svg width="28" height="28" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="' +
+            path +
+            '"/></svg><span>' +
+            name +
+            "<small>" +
+            handle +
+            "</small></span>↗";
+          box.append(link);
+        }
+        popup("Наши сообщества", box);
+      }),
+  );
+
   const team = $("#teamRoot");
   const icons = new Map([
     ["1505647979154112737", "owner.png"],
@@ -215,9 +349,7 @@
     label.append(role.name);
     return label;
   }
-  function profile(member, roles = []) {
-    const card = document.createElement("article");
-    card.className = "nx-member nx-glass";
+  function avatarFor(member) {
     const avatar = new Image(88, 88);
     avatar.className = "nx-avatar";
     avatar.alt = "";
@@ -226,48 +358,90 @@
       avatar.src = "/favicon-144.png";
     };
     avatar.src = member.avatar || "/favicon-144.png";
-    const title = document.createElement("h3");
-    title.textContent = member.display_name || member.username;
+    return avatar;
+  }
+  function profile(member, roles) {
+    const card = document.createElement("button");
+    card.className = "nx-member nx-glass";
+    card.setAttribute("aria-haspopup", "dialog");
+    const name = member.display_name || member.username;
+    const title = document.createElement("strong");
+    title.textContent = name;
     const handle = document.createElement("span");
     handle.className = "nx-role";
     handle.textContent = "@" + member.username;
+    const more = document.createElement("span");
+    more.className = "profile-link";
+    more.textContent = "Профиль ↗";
     card.append(
-      avatar,
+      avatarFor(member),
       title,
       handle,
       ...roles.map((role) => roleLabel(role, "span")),
+      more,
     );
+    card.onclick = () => {
+      const bio = document.createElement("div");
+      bio.className = "bio";
+      const heading = document.createElement("h2");
+      heading.textContent = name;
+      const list = document.createElement("div");
+      list.className = "profile-roles";
+      list.append(...roles.map((role) => roleLabel(role, "span")));
+      bio.append(avatarFor(member), heading, handle.cloneNode(true), list);
+      if (/^\d+$/.test(member.id)) {
+        const link = document.createElement("a");
+        link.href = "https://discord.com/users/" + member.id;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "button primary";
+        link.textContent = "Профиль в Discord ↗";
+        bio.append(link);
+      }
+      popup(name, bio);
+    };
     return card;
   }
   function roster({ members }) {
-    const groups = new Map(),
-      preview = document.body.classList.contains("index");
     team.replaceChildren();
-    for (const member of members) {
+    if (!members.length) {
+      team.textContent = "Команда пока не опубликована.";
+      return;
+    }
+    const groups = new Map();
+    const entries = members.map((member) => {
       const roles = (member.roles || []).map((name, i) => ({
         name,
         id: String(member.role_ids?.[i] ?? name),
       }));
-      if (preview) {
-        team.append(profile(member, roles));
-        continue;
-      }
-      if (!roles.length) roles.push({ name: "Без роли", id: "none" });
-      for (const role of roles) {
-        if (!groups.has(role.id)) groups.set(role.id, { role, people: [] });
-        groups.get(role.id).people.push(member);
-      }
+      roles.forEach((role) => groups.set(role.id, role));
+      const card = profile(member, roles);
+      team.append(card);
+      return { card, roles };
+    });
+    if (document.body.classList.contains("index")) return;
+    const filters = document.createElement("div");
+    filters.className = "role-filters";
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Фильтр по роли");
+    for (const role of [
+      { id: "", name: "Все · " + members.length },
+      ...groups.values(),
+    ]) {
+      const button = roleLabel(role, "button");
+      button.setAttribute("aria-pressed", !role.id);
+      button.onclick = () => {
+        for (const item of filters.children)
+          item.setAttribute("aria-pressed", item === button);
+        entries.forEach(
+          ({ card, roles }) =>
+            (card.hidden =
+              Boolean(role.id) && !roles.some((r) => r.id === role.id)),
+        );
+      };
+      filters.append(button);
     }
-    if (!preview) team.className = "roster";
-    for (const { role, people } of groups.values()) {
-      const section = document.createElement("section"),
-        grid = document.createElement("div");
-      grid.className = "nx-team-grid";
-      grid.append(...people.map((member) => profile(member)));
-      section.append(roleLabel(role, "h2"), grid);
-      team.append(section);
-    }
-    if (!members.length) team.textContent = "Команда пока не опубликована.";
+    team.before(filters);
   }
   if (team)
     fetch("/team.json", { cache: "no-store" })
