@@ -4,9 +4,7 @@ const header=$('.site-header');
 if(header){
  const nav=$('.nav-links,.links',header),btn=$('.menu-toggle',header);
  if(btn&&nav){btn.addEventListener('click',()=>{const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))});$$('a',nav).forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}));document.addEventListener('click',e=>{if(!header.contains(e.target)){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}})}
- header.addEventListener('pointermove',e=>{const r=header.getBoundingClientRect();header.style.setProperty('--nx-mx',(e.clientX-r.left)+'px');header.style.setProperty('--nx-my',(e.clientY-r.top)+'px')});
 }
-$$('.glass,.nx-glass,.liquid-glass,.nai-composer,.feature-card,.community-panel,.link-tile,.nx-panel,.nx-card,.nx-member,.nx-news-item,.nx-faq-item,.discord-card,.feat').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--nx-mx',(e.clientX-r.left)+'px');el.style.setProperty('--nx-my',(e.clientY-r.top)+'px')}));
 $$('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());const year=$('#year');if(year)year.textContent=new Date().getFullYear();
 /* Rules: one delegated tab controller, independent panels, and complete search across cards + tables. */
 const tabs=$$('.tabs .tab[data-tab]'),panels=$$('.panel[data-panel]');
@@ -15,6 +13,23 @@ if(tabs.length&&panels.length){tabs.forEach(t=>t.addEventListener('click',()=>ac
 const ruleSearch=$('#rulesSearch');
 function filterRules(){const q=(ruleSearch?.value||'').trim().toLocaleLowerCase('ru');const panel=$('.panel.active');if(!panel)return;let count=0;$$('.rule-card,tbody tr',panel).forEach(el=>{const show=!q||el.textContent.toLocaleLowerCase('ru').includes(q);el.hidden=!show;if(show)count++});const empty=$('#rulesEmpty');if(empty)empty.hidden=count>0}
 if(ruleSearch){ruleSearch.addEventListener('input',filterRules);tabs.forEach(t=>t.addEventListener('click',()=>setTimeout(filterRules,0)));}
+/* Rules detail modal: restore click/tap details without card tilt. */
+const ruleModal=$('#ruleModal');
+if(ruleModal){
+ const closeRule=()=>{ruleModal.classList.remove('open','active');ruleModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')};
+ document.addEventListener('click',e=>{
+  const card=e.target.closest('.rule-card');
+  if(card&&!e.target.closest('a,button')){
+   $('#rmKicker').textContent=$('.num',card)?.textContent||'ПРАВИЛО';
+   $('#rmTitle').textContent=$('h3',card)?.textContent||'Пункт правила';
+   $('#rmDesc').textContent=$('p',card)?.textContent||'';
+   $('#rmPen').textContent=$('.penalty',card)?.textContent||'';
+   ruleModal.classList.add('open','active');ruleModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+  }
+  if(e.target===ruleModal||e.target.closest('#rmClose'))closeRule();
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ruleModal.getAttribute('aria-hidden')==='false')closeRule()});
+}
 /* FAQ accordion and filtering */
 const faqSearch=$('#faqSearch');if(faqSearch)faqSearch.addEventListener('input',()=>{const q=faqSearch.value.toLocaleLowerCase('ru');let n=0;$$('.nx-faq-item').forEach(item=>{const ok=item.textContent.toLocaleLowerCase('ru').includes(q);item.hidden=!ok;if(ok)n++});const empty=$('#faqEmpty');if(empty)empty.classList.toggle('show',!n)});
 /* Shared SVG displacement filter: progressive enhancement for browsers supporting SVG backdrop filters. */
