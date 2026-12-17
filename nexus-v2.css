@@ -8,12 +8,12 @@
   --gold:var(--nx-accent);--gold-bright:var(--nx-accent-2);
 }
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{background:var(--nx-bg)!important;color:var(--nx-text)!important}
-body:before{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;background:
+body{background:var(--nx-bg)!important;color:var(--nx-text)!important;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
  radial-gradient(ellipse 55% 42% at 8% 4%,rgba(224,122,95,.15),transparent 70%),
  radial-gradient(ellipse 48% 46% at 95% 72%,rgba(157,91,69,.13),transparent 70%),
  linear-gradient(135deg,#181615,#1d1917 48%,#171514)}
-body:after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(242,236,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,236,230,.05) 1px,transparent 1px);background-size:68px 68px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(242,236,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,236,230,.05) 1px,transparent 1px);background-size:68px 68px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
 .ambient,.ambient-a,.ambient-b,.community-orb{filter:blur(100px)!important;opacity:.22!important}
 .glass,.panel,.feature-card,.member,.news-card,.rule-card,.faq-item,.donate-card,.discord-card,.link-tile,.community-panel,.team-loading{
  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 55%,rgba(224,122,95,.035))!important;
