@@ -42,13 +42,21 @@ async function callNvidia(env, messages, system, maxTokens = 1200) {
   const raw = await response.text();
   let data = null;
   try { data = raw ? JSON.parse(raw) : null; } catch {}
+  const responseHeaders = {};
+  for (const name of ["content-type", "date", "server", "request-id", "x-request-id", "x-nvidia-request-id", "www-authenticate"]) {
+    const value = response.headers.get(name);
+    if (value) responseHeaders[name] = value.slice(0, 180);
+  }
+  const responseBody = String(raw || "").slice(0, 900);
   return {
     ok: response.ok && Boolean(data?.choices?.[0]?.message),
     configured: true,
     status: response.status,
     model,
     data,
-    message: String(data?.error?.message || raw || response.statusText || "NVIDIA API returned an empty response").slice(0, 260)
+    responseHeaders,
+    responseBody,
+    message: String(data?.error?.message || raw || response.statusText || "NVIDIA API returned an empty response").slice(0, 500)
   };
 }
 function groqBindingDiagnostics(env = {}) {
@@ -177,6 +185,8 @@ export default {
           checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings, runtime,
           providerStatus: last.status, providerMessage: String(last.detail).slice(0, 240),
           nvidiaConfigured: nvidia.configured, nvidiaStatus: nvidia.status || null, nvidiaModel: nvidia.model || nvidiaModel(env), nvidiaMessage: nvidia.ok ? "OK" : nvidia.message,
+          nvidiaResponseHeaders: nvidia.responseHeaders || {}, nvidiaResponseBody: nvidia.responseBody || "",
+          nvidiaAuthenticated: nvidia.status ? ![401, 403].includes(nvidia.status) : false,
           providerType: last.type, providerCode: last.providerCode,
           modelsListStatus: last.listStatus || undefined, diagnostic
         });
@@ -268,6 +278,7 @@ export default {
           error: "NVIDIA API не выполнил запрос. HTTP " + nvidia.status + ": " + nvidia.message,
           code: nvidia.status === 401 ? "NVIDIA_INVALID_API_KEY" : nvidia.status === 403 ? "NVIDIA_ACCESS_DENIED" : nvidia.status === 429 ? "NVIDIA_RATE_LIMIT" : "NVIDIA_REQUEST_FAILED",
           provider: "nvidia", providerStatus: nvidia.status, providerMessage: nvidia.message,
+          providerResponseHeaders: nvidia.responseHeaders || {}, providerResponseBody: nvidia.responseBody || "",
           model: nvidia.model, keyBindings: bindings
         }, 502);
       }
@@ -282,7 +293,7 @@ export default {
           upstream.status === 400 ? "Groq отклонил параметры запроса. Проверьте GROQ_MODEL." :
           upstream.status === 429 ? "Проверьте лимиты и квоту Groq; попробуйте позже." : "Проверьте состояние Groq и повторите запрос.";
         const message = "Groq HTTP " + upstream.status + " [" + code + "]: " + providerMessage + " Действие: " + hint;
-        return json({ error: message + " Проверены ключи: " + [...new Set(keys.map(k => k.slot))].join(", ") + ". Последняя попытка: " + usedSlot + ".", code, providerStatus: upstream.status, providerMessage, hint, model, keySlot: usedSlot, checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings, nvidiaStatus: nvidiaFallback?.status || null, nvidiaMessage: nvidiaFallback?.message || null, nvidiaModel: nvidiaFallback?.model || nvidiaModel(env) }, status);
+        return json({ error: message + " Проверены ключи: " + [...new Set(keys.map(k => k.slot))].join(", ") + ". Последняя попытка: " + usedSlot + ".", code, providerStatus: upstream.status, providerMessage, hint, model, keySlot: usedSlot, checkedSlots: [...new Set(keys.map(k => k.slot))], keyBindings: bindings, nvidiaStatus: nvidiaFallback?.status || null, nvidiaMessage: nvidiaFallback?.message || null, nvidiaModel: nvidiaFallback?.model || nvidiaModel(env), nvidiaResponseHeaders: nvidiaFallback?.responseHeaders || {}, nvidiaResponseBody: nvidiaFallback?.responseBody || "" }, status);
       }
 
       if (!result?.choices?.[0]?.message) {
