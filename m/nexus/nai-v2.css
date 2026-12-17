@@ -1,3 +1,4 @@
+@font-face{font-family:"Druk Wide";src:url("/fonts/drukwidecyr-bold.otf") format("opentype");font-weight:700;font-display:swap}
 /* n.ai full-screen workspace — liquid lens + live cursor caustics */
 :root{--n-bg:#181615;--n-panel:rgba(43,37,34,.62);--n-text:#f2ece6;--n-muted:#b5aaa1;--n-accent:#e07a5f;--n-peach:#f1a184;--n-line:rgba(242,236,230,.15)}
 *{box-sizing:border-box}
@@ -19,7 +20,7 @@ button,textarea{font:inherit}
 @keyframes float-one{50%{transform:translate(35px,-28px) scale(1.08)}}
 @keyframes float-two{50%{transform:translate(-38px,25px) scale(.94)}}
 .nai-header{position:fixed;z-index:20;top:18px;left:22px;right:22px;height:54px;display:flex;align-items:center;justify-content:space-between}
-.nai-brand{display:flex;align-items:center;gap:11px;font:800 13px Unbounded,sans-serif;letter-spacing:.02em}
+.nai-brand{display:flex;align-items:center;gap:11px;font:800 13px Druk Wide,sans-serif;letter-spacing:.02em}
 .nai-brand img{width:31px;height:31px;object-fit:contain}
 .nai-brand b{color:var(--n-accent)}
 .nai-nav{display:flex;align-items:center;gap:6px;padding:6px;border-radius:18px}
@@ -33,8 +34,8 @@ button,textarea{font:inherit}
 .nai-main{position:relative;z-index:2;width:min(980px,calc(100% - 44px));height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:100px 0 26px}
 .nai-intro{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0 18px;transition:all .45s cubic-bezier(.2,.8,.2,1)}
 .nai-intro.compact{flex:0 0 auto;justify-content:flex-start;padding:14px 0 18px}
-.nai-mark{width:54px;height:54px;border-radius:19px;display:grid;place-items:center;margin-bottom:20px;font:800 23px Unbounded,sans-serif;color:#f5d7c5;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(224,122,95,.12));border:1px solid rgba(255,255,255,.23);box-shadow:0 16px 50px rgba(0,0,0,.22),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -2px 6px rgba(255,255,255,.12)}
-.nai-intro h1{font:700 clamp(30px,4vw,48px)/1.1 Unbounded,sans-serif;letter-spacing:-.055em;margin:0 0 13px}
+.nai-mark{width:54px;height:54px;border-radius:19px;display:grid;place-items:center;margin-bottom:20px;font:800 23px Druk Wide,sans-serif;color:#f5d7c5;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(224,122,95,.12));border:1px solid rgba(255,255,255,.23);box-shadow:0 16px 50px rgba(0,0,0,.22),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -2px 6px rgba(255,255,255,.12)}
+.nai-intro h1{font:700 clamp(30px,4vw,48px)/1.1 Druk Wide,sans-serif;letter-spacing:-.055em;margin:0 0 13px}
 .nai-intro h1 span{background:linear-gradient(110deg,#f2ece6,#f1a184 62%,#d96e54);background-clip:text;-webkit-background-clip:text;color:transparent}
 .nai-intro p{max-width:510px;margin:0;color:rgba(242,236,230,.58);font-size:13px;line-height:1.8}
 .nai-intro.compact .nai-mark{width:38px;height:38px;border-radius:13px;margin-bottom:9px;font-size:17px}
@@ -50,7 +51,7 @@ button,textarea{font:inherit}
 .nai-message.user .nai-bubble{background:linear-gradient(145deg,rgba(224,122,95,.22),rgba(88,56,47,.42));border-color:rgba(241,161,132,.25)}
 .nai-who{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--n-accent-2);margin-bottom:8px}
 .nai-md p{margin:0 0 10px}.nai-md p:last-child{margin-bottom:0}
-.nai-md h1,.nai-md h2{font-family:Unbounded,sans-serif;line-height:1.3;margin:15px 0 8px}
+.nai-md h1,.nai-md h2{font-family:Druk Wide,sans-serif;line-height:1.3;margin:15px 0 8px}
 .nai-md h1{font-size:18px}.nai-md h2{font-size:15px;color:#f1a184}
 .nai-md ul{margin:7px 0 12px;padding-left:20px}.nai-md li{margin:4px 0}
 .nai-md a{color:#f1a184;text-decoration:underline;text-underline-offset:3px}
@@ -61,7 +62,7 @@ button,textarea{font:inherit}
 .thinking-lens{position:relative;isolation:isolate;overflow:hidden;width:min(340px,100%);height:86px;margin:0 auto 15px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,rgba(39,29,26,.72),rgba(22,19,18,.62));border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 60px rgba(0,0,0,.38),inset 0 1.5px 1px rgba(255,255,255,.62),inset 0 -2px 6px rgba(255,255,255,.22);backdrop-filter:blur(8px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);transition:transform .15s ease;--mx:50%;--my:50%}
 .thinking-lens:before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--glow-angle),rgba(224,122,95,.95),rgba(255,221,195,.9),rgba(242,236,230,.5),rgba(184,95,75,.85),rgba(224,122,95,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:nx-glow-spin 3s linear infinite;pointer-events:none}
 .thinking-lens:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(255,224,206,.36),transparent 72%);pointer-events:none}
-.thinking-word{position:relative;z-index:1;font:700 15px Unbounded,sans-serif;letter-spacing:-.02em;background:linear-gradient(100deg,#fff2e9,#f1a184,#fff,#d9785d);background-size:240% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:text-flow 3.2s linear infinite}
+.thinking-word{position:relative;z-index:1;font:700 15px Druk Wide,sans-serif;letter-spacing:-.02em;background:linear-gradient(100deg,#fff2e9,#f1a184,#fff,#d9785d);background-size:240% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:text-flow 3.2s linear infinite}
 @keyframes text-flow{to{background-position:240% center}}
 .thinking-core{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#f1a184 48%,#a94d38);box-shadow:0 0 18px rgba(241,161,132,.9);animation:core-pulse 1.4s ease-in-out infinite}
 @keyframes core-pulse{50%{transform:scale(1.35);opacity:.8}}
@@ -93,3 +94,9 @@ button,textarea{font:inherit}
 @media(max-width:760px){.nai-header{top:10px;left:12px;right:12px}.nai-nav{display:none}.nai-api{font-size:9px;padding:8px 10px}.nai-main{width:calc(100% - 20px);padding:82px 0 12px}.nai-intro{padding-bottom:10px}.nai-intro h1{font-size:32px}.nai-intro p{font-size:12px}.nai-conversation{padding:8px 5px 18px}.nai-message{max-width:95%}.nai-bubble{padding:14px;font-size:12px}.nai-composer-wrap{padding:8px 4px max(10px,env(safe-area-inset-bottom))}.nai-suggestions{justify-content:flex-start;overflow:auto;flex-wrap:nowrap;padding:2px 0 6px}.nai-suggestions button{white-space:nowrap}.status-step{min-width:94px;padding:9px 12px;font-size:9px}.thinking-lens{height:74px}.nai-orb.one{width:120px;height:120px;left:-25px}.nai-orb.two{width:170px;height:170px;right:-45px}}
 @media(max-height:650px){.nai-main{padding-top:78px}.nai-intro{padding-top:0}.nai-mark{margin-bottom:10px}.nai-intro h1{font-size:30px}.nai-intro p{font-size:11px}.nai-composer-wrap{padding-top:6px}.nai-suggestions{margin-bottom:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.liquid-glass,.thinking-lens,.nai-composer,.nai-api{background:linear-gradient(145deg,#ffffff08,#ffffff01 55%,#e07a5f0b)!important;border:1px solid #ffffff35!important;backdrop-filter:url(#liquid-glass-filter) blur(.45px) saturate(1.9) contrast(1.1)!important;-webkit-backdrop-filter:url(#liquid-glass-filter) blur(.45px) saturate(1.9) contrast(1.1)!important;box-shadow:0 24px 72px #0008,inset 0 1.5px 1px #ffffffb0,inset 1px 0 1px #ffffff60,inset 0 -2px 8px #ffffff3b,inset -1px 0 4px #e07a5f38!important}
+.nai-intro h1,.nai-who,.thinking-word{font-family:"Druk Wide",Manrope,sans-serif!important}
+.status-step{position:relative;isolation:isolate;overflow:hidden}.status-step.active{border-color:#f1a184!important;box-shadow:0 0 18px #e07a5f44,inset 0 1px #fff8!important}
+.status-step.active:after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--glow-angle,0deg),transparent 0 55%,#e07a5f 65%,#fff2dc 69%,#e07a5f 74%,transparent 84%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:glow-spin 3s linear infinite;pointer-events:none}
+@keyframes glow-spin{to{--glow-angle:360deg}}@property --glow-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
