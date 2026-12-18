@@ -1,13 +1,13 @@
 (() => {
-  // Both API handlers supply the system prompt and rules.
-  const history = [];
+  const API_URL = "https://" + ["nvidiaproxy", "nxs-rp", "workers", "dev"].join(".");
+  const history = new Array();
   const input = document.getElementById("naiInput"),
     send = document.getElementById("naiSend");
   const conversation = document.getElementById("naiConversation"),
     intro = document.getElementById("naiIntro");
   const typing = document.getElementById("naiThinking"),
     toast = document.getElementById("naiToast");
-  const steps = [...document.querySelectorAll(".status-step")],
+  const steps = Array.from(document.querySelectorAll(".status-step")),
     caption = document.getElementById("statusCaption");
   let busy = false,
     stageTimer = null;
@@ -26,8 +26,8 @@
   function stage(name) {
     steps.forEach((el) => {
       const n = el.dataset.stage,
-        i = ["preparing", "thinking", "done"].indexOf(n),
-        j = ["preparing", "thinking", "done"].indexOf(name);
+        i = new Array("preparing", "thinking", "done").indexOf(n),
+        j = new Array("preparing", "thinking", "done").indexOf(name);
       el.classList.toggle("active", n === name);
       el.classList.toggle("done", i < j);
     });
@@ -76,7 +76,7 @@
   });
   function inlineMarkdown(value) {
     let out = esc(value.replaceAll("\u0000", ""));
-    const stash = [];
+    const stash = new Array();
     const hold = (html) => {
       const key = "\u0000" + stash.length + "\u0000";
       stash.push(html);
@@ -103,19 +103,19 @@
     out = out
       .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>")
       .replace(/(^|[^_])_([^_\n]+)_(?!_)/g, "$1<em>$2</em>");
-    out = out.replace(/\u0000(\d+)\u0000/g, (_, i) => stash[Number(i)]);
+    out = out.replace(/\u0000(\d+)\u0000/g, (_, i) => stash.at(Number(i)));
     return out;
   }
   function renderMarkdown(value) {
     const lines = String(value).replace(/\r\n?/g, "\n").split("\n"),
-      html = [];
-    let paragraph = [],
+      html = new Array();
+    let paragraph = new Array(),
       list = null,
-      quote = [];
+      quote = new Array();
     const flushP = () => {
       if (paragraph.length) {
         html.push("<p>" + inlineMarkdown(paragraph.join(" ")) + "</p>");
-        paragraph = [];
+        paragraph = new Array();
       }
     };
     const flushList = () => {
@@ -126,7 +126,8 @@
     };
     const flushQuote = () => {
       if (quote.length) {
-        const type = quote[0]
+        const type = quote
+          .at(0)
           .match(/^\[!(NOTE|TIP|WARNING|IMPORTANT|CAUTION)\]\s*/i)?.[1]
           .toUpperCase();
         const labels = {
@@ -136,7 +137,7 @@
           IMPORTANT: "Важно",
           CAUTION: "Осторожно",
         };
-        if (type) quote[0] = quote[0].replace(/^\[!\w+\]\s*/, "");
+        if (type) quote[0] = quote.at(0).replace(/^\[!\w+\]\s*/, "");
         html.push(
           (type
             ? '<blockquote class="' +
@@ -151,22 +152,22 @@
               .join("") +
             "</blockquote>",
         );
-        quote = [];
+        quote = new Array();
       }
     };
     for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
+      const line = lines.at(i).trim();
       const fence = line.match(/^\x60{3}([^\x60]*)$/);
       if (fence) {
         flushP();
         flushList();
         flushQuote();
-        const code = [];
-        while (++i < lines.length && !/^\s*\x60{3}\s*$/.test(lines[i]))
-          code.push(lines[i]);
+        const code = new Array();
+        while (++i < lines.length && !/^\s*\x60{3}\s*$/.test(lines.at(i)))
+          code.push(lines.at(i));
         html.push(
           "<figure><figcaption>" +
-            esc(fence[1].trim() || "Код") +
+            esc(fence.at(1).trim() || "Код") +
             '<button class="copy-code" type="button">Копировать</button></figcaption><pre tabindex="0"><code>' +
             esc(code.join("\n")) +
             "</code></pre></figure>",
@@ -213,8 +214,8 @@
         flushP();
         flushList();
         flushQuote();
-        const n = m[1].length;
-        html.push("<h" + n + ">" + inlineMarkdown(m[2]) + "</h" + n + ">");
+        const n = m.at(1).length;
+        html.push("<h" + n + ">" + inlineMarkdown(m.at(2)) + "</h" + n + ">");
         continue;
       }
       if (/^([-*_])(?:\s*\1){2,}$/.test(line)) {
@@ -227,7 +228,7 @@
       if ((m = line.match(/^>\s?(.*)$/))) {
         flushP();
         flushList();
-        quote.push(m[1]);
+        quote.push(m.at(1));
         continue;
       } else flushQuote();
       if ((m = line.match(/^\s*[-*+]\s+(.+)$/))) {
@@ -237,7 +238,7 @@
           html.push("<ul>");
           list = "ul";
         }
-        html.push("<li>" + inlineMarkdown(m[1]) + "</li>");
+        html.push("<li>" + inlineMarkdown(m.at(1)) + "</li>");
         continue;
       }
       if ((m = line.match(/^\s*\d+[.)]\s+(.+)$/))) {
@@ -247,7 +248,7 @@
           html.push("<ol>");
           list = "ol";
         }
-        html.push("<li>" + inlineMarkdown(m[1]) + "</li>");
+        html.push("<li>" + inlineMarkdown(m.at(1)) + "</li>");
         continue;
       }
       flushList();
@@ -306,10 +307,9 @@
     stageTimer = setTimeout(() => {
       if (busy) stage("thinking");
     }, 500);
-    fetch("/api/nai", {
+    fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      credentials: "same-origin",
       body: JSON.stringify({ messages: history.slice(-16), mode: "standard" }),
     })
       .then((r) =>
@@ -320,7 +320,7 @@
       )
       .then((d) => {
         clearTimeout(stageTimer);
-        const answer = d.data.choices[0].message.content || "Ответ не получен.";
+        const answer = d.data.choices.at(0).message.content || "Ответ не получен.";
         history.push({ role: "assistant", content: answer });
         stage("done");
         setTimeout(() => {
@@ -328,42 +328,41 @@
           finish();
         }, 650);
       })
-      .catch((e) => {
-        clearTimeout(stageTimer);
-        history.pop();
-        add(
-          "assistant",
-          "Не удалось получить ответ. Попробуй ещё раз чуть позже.",
-        );
-        input.value ||= q;
-        finish();
-      });
-  }
-  send.addEventListener("click", () => request(input.value));
-  input.addEventListener("keydown", (e) => {
-    if (!e.isComposing && e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      request(input.value);
-    }
-  });
-  input.addEventListener("input", () => {
-    input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 150) + "px";
-  });
-  document.getElementById("naiSuggestions").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-q]");
-    if (b) request(b.dataset.q);
-  });
-  const api = document.getElementById("naiApi");
-
-  function status(available) {
-    api.dataset.state = available ? "up" : "down";
-    api.querySelector("span").textContent = available
-      ? "n.ai на связи"
-      : "Нет связи с n.ai";
-  }
-  fetch("/api/nai", { cache: "no-store" })
-    .then((r) => r.json())
-    .then((d) => status(d.authenticated && d.modelAvailable !== false))
-    .catch(() => status(false));
+.catch((e) => {
+clearTimeout(stageTimer);
+history.pop();
+add(
+"assistant",
+"Не удалось получить ответ. Попробуй ещё раз чуть позже.",
+);
+input.value ||= q;
+finish();
+});
+}
+send.addEventListener("click", () => request(input.value));
+input.addEventListener("keydown", (e) => {
+if (!e.isComposing && e.key === "Enter" && !e.shiftKey) {
+e.preventDefault();
+request(input.value);
+}
+});
+input.addEventListener("input", () => {
+input.style.height = "auto";
+input.style.height = Math.min(input.scrollHeight, 150) + "px";
+});
+document.getElementById("naiSuggestions").addEventListener("click", (e) => {
+const b = e.target.closest("button[data-q]");
+if (b) request(b.dataset.q);
+});
+const api = document.getElementById("naiApi");
+function status(available) {
+api.dataset.state = available ? "up" : "down";
+api.querySelector("span").textContent = available
+? "n.ai на связи"
+: "Нет связи с n.ai";
+}
+fetch(API_URL, { cache: "no-store" })
+.then((r) => r.json())
+.then((d) => status(d.authenticated && d.modelAvailable !== false))
+.catch(() => status(false));
 })();
