@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /apps/
+Disallow: /not-approved.html
 
 Sitemap: https://play.nexusroleplay.ru/sitemap.xml
