@@ -1,19 +1,9 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <script>
-      if (
-        window.location.hostname === "nexusroleplay.ru" ||
-        window.location.hostname === "www.nexusroleplay.ru"
-      ) {
-        window.location.replace(
-          "https://play.nexusroleplay.ru" +
-            window.location.pathname +
-            window.location.search +
-            window.location.hash,
-        );
-      }
-    </script>
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120" />
@@ -25,8 +15,8 @@
     <title>Технические работы — Nexus RP</title>
 
     <link rel="stylesheet" href="/nexus.css?v=10" />
-    <script src="/config.js" defer></script>
-    <script src="/site.js?v=10" defer></script>
+    
+    <script src="/site.js?v=11" defer></script>
   </head>
   <body class="not-approved">
     <header class="site-header glass">
@@ -47,8 +37,8 @@
       <nav class="nav-links" id="menu" aria-label="Основная навигация">
         <a href="/">Главная</a><a href="/news.html">Новости</a
         ><a href="/team.html">Команда</a><a href="/rules.html">Правила</a
-        ><a href="/donate.html">Донат</a><a href="/faq.html">FAQ</a
-        ><a class="nav-ai" href="/my/nai">n.ai</a
+        ><a href="/donate.html">ELITE</a><a href="/faq.html">FAQ</a
+        ><a class="nav-ai" href="/my/nai/">n.ai</a
         ><a
           class="nav-discord"
           href="https://discord.gg/gRdeVkG5vf"

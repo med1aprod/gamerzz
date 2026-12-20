@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ru">
   <head>
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -93,8 +95,8 @@
     </script>
 
     <link rel="stylesheet" href="/nexus.css?v=10" />
-    <script src="/config.js" defer></script>
-    <script src="/site.js?v=10" defer></script>
+    
+    <script src="/site.js?v=11" defer></script>
   </head>
   <body class="index">
     <header class="site-header glass">
@@ -115,8 +117,8 @@
       <nav class="nav-links" id="menu" aria-label="Основная навигация">
         <a aria-current="page" href="/">Главная</a
         ><a href="/news.html">Новости</a><a href="/team.html">Команда</a
-        ><a href="/rules.html">Правила</a><a href="/donate.html">Донат</a
-        ><a href="/faq.html">FAQ</a><a class="nav-ai" href="/my/nai">n.ai</a
+        ><a href="/rules.html">Правила</a><a href="/donate.html">ELITE</a
+        ><a href="/faq.html">FAQ</a><a class="nav-ai" href="/my/nai/">n.ai</a
         ><a
           class="nav-discord"
           href="https://discord.gg/gRdeVkG5vf"
@@ -234,7 +236,7 @@
                   <path
                     d="M15 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M8.5 3a4 4 0 1 0 .01 0M16 4a4 4 0 0 1 0 7M18 14q4 1 4 6"
                   /></svg></i
-              ><span>Команда<small>Кто создаёт Nexus RP</small></span
+              ><span>Команда<small>Как устроен проект</small></span
               ><svg
                 aria-hidden="true"
                 width="24"
@@ -306,12 +308,11 @@
         <section class="ai-promo">
           <div>
             <span class="nx-kicker">NEXUS INTELLIGENCE</span>
-            <h2>Спроси <span>n.ai</span></h2>
+            <h2>Поиск <span>n.ai</span></h2>
             <p>
-              Найди пункт правил по описанию ситуации, сравни наказания или
-              узнай, как устроены фракции.
+              Ищи по правилам и FAQ прямо в браузере. Текст запроса остаётся на устройстве.
             </p>
-            <a class="button primary" href="/my/nai">Открыть чат ↗</a>
+            <a class="button primary" href="/my/nai/">Открыть поиск ↗</a>
           </div>
           <div class="sample">
             <p>Что значит MG?</p>
@@ -323,8 +324,8 @@
         </section>
         <h2>Команда Nexus RP</h2>
 
-        <div class="nx-team-grid" id="teamRoot"></div>
-        <a class="roster-link" href="/team.html">Участники по ролям →</a>
+        <p>Разработка, управление проектом и поддержка игроков.</p>
+        <a class="roster-link" href="/team.html">Чем занимается команда →</a>
       </section>
     </main>
     <footer class="shell">
