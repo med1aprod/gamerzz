@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://nvidiaproxy.nxs-rp.workers.dev; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>n.ai · Справка | Nexus RP</title>
-<meta name="description" content="Поиск по правилам и FAQ работает в браузере. Не вводи личные данные.">
+<title>n.ai · Помощник | Nexus RP</title>
+<meta name="description" content="Отвечаю только по Nexus RP. Спроси о правилах, фракциях или своей RP-сцене.">
 <link rel="canonical" href="https://play.nexusroleplay.ru/my/nai/">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/nexus.css?v=10">
@@ -18,6 +18,13 @@
 .info a,.info-wrap button{color:#91e8ff;text-decoration:underline;text-underline-offset:4px}
 .info-wrap button{font:inherit;background:transparent;border:0;cursor:pointer;padding:10px}
 .info-wrap input{width:100%;font-size:16px}
+#question{width:100%;display:block;resize:vertical;min-height:115px;background:#080f22a8;color:inherit;font:inherit;padding:16px;border-radius:18px;border:1px solid #ffffff42;margin:12px 0}
+#ask{background:#b6e7ff;color:#071326;font-weight:700;padding:13px 20px;border-radius:24px;text-decoration:none}
+#ask:disabled{opacity:.6;cursor:wait}
+#reply{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#reply:not(:empty){padding-top:16px;border-top:1px solid #ffffff30}
+#notice:not(:empty){margin:16px 0;color:#a9e5ff}
+#disclosure{font-size:15px;margin:14px 0}
 </style>
 <script src="/site.js?v=11" defer></script>
 </head>
@@ -57,8 +64,22 @@
       </nav>
     </header>
 <main class="nx-wrap">
-<section class="nx-hero"><h1>n.ai · Справка</h1><p class="nx-lead">Поиск по правилам и FAQ работает в браузере. Не вводи личные данные.</p></section>
+<section class="nx-hero"><h1>n.ai · Помощник</h1><p class="nx-lead">Отвечаю только по Nexus RP. Спроси о правилах, фракциях или своей RP-сцене.</p></section>
 <div class="info-wrap">
+<section class="info nx-glass">
+<h2><label for="question">Что хочешь узнать?</label></h2>
+<textarea id="question" rows="3" maxlength="600" autocomplete="off" spellcheck="false" aria-describedby="disclosure" placeholder="Например, друг прислал адрес вне игры. Это MG?"></textarea>
+<button type="button" data-question="Объясни MG на примере из игры">Что такое MG?</button>
+<button type="button" data-question="Как правильно начать первую RP-сцену?">Первая RP-сцена</button>
+<button type="button" data-question="Как работает подписка ELITE?">Подписка ELITE</button>
+<p id="disclosure">Не пиши имена, ники или контакты. По кнопке ниже один вопрос с инструкцией по теме Nexus RP, без истории, уйдёт через Cloudflare Workers к внешней модели. Прокси увидит IP-адрес. <a href="/privacy.html#nai">Подробнее</a></p>
+<button type="button" id="ask">Отправить вопрос нейросети</button>
+<button type="button" id="clear">Очистить</button>
+<div role="status" id="notice"></div><div aria-live="polite" id="reply"></div>
+</section>
+<script src="/m/nexus/nai-chat.js?v=1" defer></script>
+<h2>Локальный поиск</h2>
+<p>Текст поиска остаётся в браузере.</p>
 <input class="nx-input" id="lookup" type="search" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Искать по правилам и FAQ" placeholder="Например, MG или правила отыгровки">
 <div id="examples"><button>MG</button><button>DM</button><button>ПГО</button><button>ELITE</button></div>
 <p id="status" role="status">Загружаем справочник…</p><div id="results"></div>
