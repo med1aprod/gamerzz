@@ -1,35 +1,89 @@
 <!doctype html>
 <html lang="ru">
-<head>
+  <head>
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://nvidiaproxy.nxs-rp.workers.dev; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>n.ai · Помощник | Nexus RP</title>
-<meta name="description" content="Отвечаю только по Nexus RP. Спроси о правилах, фракциях или своей RP-сцене.">
-<link rel="canonical" href="https://play.nexusroleplay.ru/my/nai/">
-<link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/nexus.css?v=10">
-<style>
-.info-wrap{max-width:880px;margin:0 auto 64px}
-.info{padding:clamp(18px,4vw,34px);margin:16px 0;border-radius:24px;scroll-margin-top:120px;overflow-wrap:anywhere}
-.info h2{font-size:clamp(20px,3vw,26px);line-height:1.25;margin:0 0 10px}
-.info p{color:var(--muted);line-height:1.7;margin:0}
-.info a,.info-wrap button{color:#91e8ff;text-decoration:underline;text-underline-offset:4px}
-.info-wrap button{font:inherit;background:transparent;border:0;cursor:pointer;padding:10px}
-.info-wrap input{width:100%;font-size:16px}
-#question{width:100%;display:block;resize:vertical;min-height:115px;background:#080f22a8;color:inherit;font:inherit;padding:16px;border-radius:18px;border:1px solid #ffffff42;margin:12px 0}
-#ask{background:#b6e7ff;color:#071326;font-weight:700;padding:13px 20px;border-radius:24px;text-decoration:none}
-#ask:disabled{opacity:.6;cursor:wait}
-#reply{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
-#reply:not(:empty){padding-top:16px;border-top:1px solid #ffffff30}
-#notice:not(:empty){margin:16px 0;color:#a9e5ff}
-#disclosure{font-size:15px;margin:14px 0}
-</style>
-<script src="/site.js?v=11" defer></script>
-</head>
-<body class="faq">
-<header class="site-header glass">
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070d1d" />
+    <title>n.ai — помощник по правилам Nexus RP</title>
+    <link rel="canonical" href="https://play.nexusroleplay.ru/my/nai" />
+    <meta
+      name="description"
+      content="Задай вопрос помощнику Nexus RP о правилах RolePlay в Roblox, ПГО или наказаниях. n.ai объяснит термины и поможет найти нужный пункт."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="n.ai — помощник по правилам Nexus RP" />
+    <meta
+      name="twitter:description"
+      content="Задай вопрос помощнику Nexus RP о правилах RolePlay в Roblox, ПГО или наказаниях. n.ai объяснит термины и поможет найти нужный пункт."
+    />
+    <meta
+      name="twitter:image"
+      content="https://play.nexusroleplay.ru/nexus-share.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Nexus RP — ролевой проект в Roblox. Фирменный знак на синем стеклянном шаре."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nexus RP" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="n.ai — помощник по правилам Nexus RP" />
+    <meta
+      property="og:description"
+      content="Задай вопрос помощнику Nexus RP о правилах RolePlay в Roblox, ПГО или наказаниях. n.ai объяснит термины и поможет найти нужный пункт."
+    />
+    <meta property="og:url" content="https://play.nexusroleplay.ru/my/nai" />
+    <meta
+      property="og:image"
+      content="https://play.nexusroleplay.ru/nexus-share.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Nexus RP — ролевой проект в Roblox. Фирменный знак на синем стеклянном шаре."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://play.nexusroleplay.ru/my/nai#page",
+            "url": "https://play.nexusroleplay.ru/my/nai",
+            "name": "n.ai — помощник по правилам Nexus RP",
+            "description": "Задай вопрос помощнику Nexus RP о правилах RolePlay в Roblox, ПГО или наказаниях. n.ai объяснит термины и поможет найти нужный пункт.",
+            "inLanguage": "ru",
+            "isPartOf": { "@id": "https://play.nexusroleplay.ru/#website" },
+            "image": "https://play.nexusroleplay.ru/nexus-share.jpg"
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/m/nexus/nai-v2.css?v=10" />
+    <link rel="stylesheet" href="/nexus.css?v=10" />
+    <style>
+      .nai-composer-wrap .nai-footnote {display:block;line-height:1.45;text-wrap:balance}
+      .nai-footnote a,.nai-footnote button {color:#cfdefa;text-decoration:underline;text-underline-offset:2px}
+      .nai-footnote button {background:none;border:0;padding:2px 5px;cursor:pointer;font:inherit}
+      #naiFeedback:not(:empty) {color:#ffdcaa;text-align:center;font-size:13px;margin:6px}
+    </style>
+    <script src="/site.js?v=11" defer></script>
+    <script src="/m/nexus/nai-chat.js?v=2" defer></script>
+  </head>
+  <body class="chat">
+    <header class="site-header glass">
       <a class="brand" href="/" aria-label="Nexus RP — главная"
         ><img src="/logo.png" alt="" width="46" height="46" /><span
           >NEXUS<span class="brand-accent">RP</span></span
@@ -45,10 +99,10 @@
         <span></span><span></span>
       </button>
       <nav class="nav-links" id="menu" aria-label="Основная навигация">
-        <a href="/">Главная</a
-        ><a href="/news.html">Новости</a><a href="/team.html">Команда</a
-        ><a href="/rules.html">Правила</a><a href="/donate.html">ELITE</a
-        ><a href="/faq.html">FAQ</a><a class="nav-ai" href="/my/nai/">n.ai</a
+        <a href="/">Главная</a><a href="/news.html">Новости</a
+        ><a href="/team.html">Команда</a><a href="/rules.html">Правила</a
+        ><a href="/donate.html">ELITE</a><a href="/faq.html">FAQ</a
+        ><a class="nav-ai" aria-current="page" href="/my/nai">n.ai</a
         ><a
           class="nav-discord"
           href="https://discord.gg/gRdeVkG5vf"
@@ -63,34 +117,88 @@
         >
       </nav>
     </header>
-<main class="nx-wrap">
-<section class="nx-hero"><h1>n.ai · Помощник</h1><p class="nx-lead">Отвечаю только по Nexus RP. Спроси о правилах, фракциях или своей RP-сцене.</p></section>
-<div class="info-wrap">
-<section class="info nx-glass">
-<h2><label for="question">Что хочешь узнать?</label></h2>
-<textarea id="question" rows="3" maxlength="600" autocomplete="off" spellcheck="false" aria-describedby="disclosure" placeholder="Например, друг прислал адрес вне игры. Это MG?"></textarea>
-<button type="button" data-question="Объясни MG на примере из игры">Что такое MG?</button>
-<button type="button" data-question="Как правильно начать первую RP-сцену?">Первая RP-сцена</button>
-<button type="button" data-question="Как работает подписка ELITE?">Подписка ELITE</button>
-<p id="disclosure">Не пиши имена, ники или контакты. По кнопке ниже один вопрос с инструкцией по теме Nexus RP, без истории, уйдёт через Cloudflare Workers к внешней модели. Прокси увидит IP-адрес. <a href="/privacy.html#nai">Подробнее</a></p>
-<button type="button" id="ask">Отправить вопрос нейросети</button>
-<button type="button" id="clear">Очистить</button>
-<div role="status" id="notice"></div><div aria-live="polite" id="reply"></div>
-</section>
-<script src="/m/nexus/nai-chat.js?v=1" defer></script>
-<h2>Локальный поиск</h2>
-<p>Текст поиска остаётся в браузере.</p>
-<input class="nx-input" id="lookup" type="search" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Искать по правилам и FAQ" placeholder="Например, MG или правила отыгровки">
-<div id="examples"><button>MG</button><button>DM</button><button>ПГО</button><button>ELITE</button></div>
-<p id="status" role="status">Загружаем справочник…</p><div id="results"></div>
-<p><a href="/rules.html">Все правила</a> · <a href="/faq.html">Частые вопросы</a></p>
-<script src="/m/nexus/nai-app-v2.js?v=11" defer></script></div>
-</main>
-<footer class="shell">
-      <span>© <span data-year>2026</span> Nexus RP</span>
-      <a href="/privacy.html">Конфиденциальность</a
-      ><a href="/terms.html">Условия использования</a>
-      <button id="snow" aria-pressed="false">❄ Новогодний стиль</button>
-    </footer>
+    <div class="nai-api" id="naiApi" data-state="checking">
+      <i></i><span>Подключение…</span>
+    </div>
+    <main class="nai-main">
+      <section class="nai-intro" id="naiIntro">
+        <div class="nai-mark">n</div>
+        <h1>С чего <span>начнём?</span></h1>
+
+        <p>
+          Я — n.ai, интеллект Nexus RP. Задай вопрос о проекте, правилах или
+          RP-механиках.
+        </p>
+      </section>
+
+      <section
+        class="nai-conversation"
+        id="naiConversation"
+        aria-live="polite"
+      ></section>
+
+      <section class="nai-thinking" id="naiThinking" aria-live="polite">
+        <div class="status-track" aria-label="Состояние ответа">
+          <div class="status-step" data-stage="preparing">
+            <span>Подготовка</span>
+          </div>
+          <div class="status-step" data-stage="thinking">
+            <span>Анализ</span>
+          </div>
+          <div class="status-step" data-stage="done"><span>Готово</span></div>
+        </div>
+        <div class="nai-status-caption" id="statusCaption"></div>
+      </section>
+
+      <section class="nai-composer-wrap">
+        <div class="nai-suggestions" id="naiSuggestions">
+          <button type="button" data-q="Что такое Nexus RP?">
+            Что такое Nexus RP?
+          </button>
+          <button type="button" data-q="Объясни правила ПГО">
+            Правила ПГО
+          </button>
+          <button type="button" data-q="Какие есть RP-правила?">
+            RP-правила
+          </button>
+          <button type="button" data-q="Как связаться с администрацией?">
+            Поддержка
+          </button>
+        </div>
+        <div class="nai-composer">
+          <textarea
+            id="naiInput"
+            rows="1"
+            maxlength="600" autocomplete="off" spellcheck="false" aria-describedby="naiWarning naiFeedback"
+            placeholder="Спроси что-нибудь у n.ai…"
+            aria-label="Сообщение для n.ai"
+          ></textarea
+          ><button
+            class="nai-send"
+            id="naiSend"
+            type="button"
+            aria-label="Отправить сообщение"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="23"
+              height="23"
+              aria-hidden="true"
+              fill="currentColor"
+            >
+              <path
+                d="M21.8 2.4a1 1 0 0 0-1.1-.2L2.6 10.1a1 1 0 0 0 .1 1.9l7 2.1 7.6-7.4-6 8.6 2.5 6a1 1 0 0 0 1.9 0L22 3.5a1 1 0 0 0-.2-1.1Z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div id="naiFeedback" role="status"></div>
+        <div class="nai-footnote" id="naiWarning">
+          Не вводи личные данные, контакты и пароли. Вопрос получает <a href="/privacy.html#nai">внешняя нейросеть</a>.
+          <button type="button" id="naiClear">Очистить</button>
+        </div>
+      </section>
+    </main>
+    <div class="nai-toast" id="naiToast" role="status"></div>
   </body>
 </html>
