@@ -346,6 +346,128 @@
       }),
   );
 
+  const team = $("#teamRoot");
+  const icons = new Map([
+    ["1505647979154112737", "owner.png"],
+    ["1519412454269124761", "sovet.png"],
+    ["1506012367803384021", "dev.png"],
+    ["1507118964504002771", "oper director.png"],
+    ["1519715767984062467", "pr.svg"],
+  ]);
+  function roleLabel(role, tag) {
+    const label = document.createElement(tag);
+    label.className = "role-label";
+    if (icons.has(role.id)) {
+      const icon = new Image(30, 30);
+      icon.alt = "";
+      icon.src = "/role-icons/" + icons.get(role.id);
+      label.append(icon);
+    }
+    label.append(role.name);
+    return label;
+  }
+  function avatarFor(member) {
+    const avatar = new Image(88, 88);
+    avatar.className = "nx-avatar";
+    avatar.alt = "";
+    avatar.onerror = () => {
+      avatar.onerror = null;
+      avatar.src = "/favicon-144.png";
+    };
+    avatar.referrerPolicy = "no-referrer";
+    avatar.src = /^https:\/\/cdn\.discordapp\.com\/(avatars|embed\/avatars)\//.test(member.avatar)
+      ? member.avatar : "/favicon-144.png";
+    return avatar;
+  }
+  function profile(member, roles) {
+    const card = document.createElement("button");
+    card.className = "nx-member nx-glass";
+    card.setAttribute("aria-haspopup", "dialog");
+    const name = member.display_name || member.username;
+    const title = document.createElement("strong");
+    title.textContent = name;
+    const handle = document.createElement("span");
+    handle.className = "nx-role";
+    handle.textContent = "@" + member.username;
+    const more = document.createElement("span");
+    more.className = "profile-link";
+    more.textContent = "Профиль ↗";
+    card.append(
+      avatarFor(member),
+      title,
+      handle,
+      ...roles.map((role) => roleLabel(role, "span")),
+      more,
+    );
+    card.onclick = () => {
+      const bio = document.createElement("div");
+      bio.className = "bio";
+      const heading = document.createElement("h2");
+      heading.textContent = name;
+      const list = document.createElement("div");
+      list.className = "profile-roles";
+      list.append(...roles.map((role) => roleLabel(role, "span")));
+      bio.append(avatarFor(member), heading, handle.cloneNode(true), list);
+      if (/^\d+$/.test(member.id)) {
+        const link = document.createElement("a");
+        link.href = "https://discord.com/users/" + member.id;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "button primary";
+        link.textContent = "Профиль в Discord ↗";
+        bio.append(link);
+      }
+      popup(name, bio);
+    };
+    return card;
+  }
+  function roster({ members }) {
+    team.replaceChildren();
+    if (!members.length) {
+      team.textContent = "Команда пока не опубликована.";
+      return;
+    }
+    const groups = new Map();
+    const entries = members.map((member) => {
+      const roles = (member.roles || []).map((name, i) => ({
+        name,
+        id: String(member.role_ids?.[i] ?? name),
+      }));
+      roles.forEach((role) => groups.set(role.id, role));
+      const card = profile(member, roles);
+      team.append(card);
+      return { card, roles };
+    });
+    if (document.body.classList.contains("index")) return;
+    const filters = document.createElement("div");
+    filters.className = "role-filters";
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Фильтр по роли");
+    for (const role of [
+      { id: "", name: "Все · " + members.length },
+      ...groups.values(),
+    ]) {
+      const button = roleLabel(role, "button");
+      button.setAttribute("aria-pressed", !role.id);
+      button.onclick = () => {
+        for (const item of filters.children)
+          item.setAttribute("aria-pressed", item === button);
+        entries.forEach(
+          ({ card, roles }) =>
+            (card.hidden =
+              Boolean(role.id) && !roles.some((r) => r.id === role.id)),
+        );
+      };
+      filters.append(button);
+    }
+    team.before(filters);
+  }
+  if (team)
+    fetch("/team.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then(roster)
+      .catch(() => (team.textContent = "Не удалось загрузить список команды."));
+
   const snow = $("#snow"),
     layer = document.createElement("div");
   layer.className = "snow";
