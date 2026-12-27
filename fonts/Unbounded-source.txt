@@ -1,0 +1,5 @@
+Unbounded by the Unbounded Project Authors, 2022
+Source: https://github.com/google/fonts/tree/main/ofl/unbounded
+Original variable TrueType: Unbounded[wght].ttf
+Web subset: Latin and basic Cyrillic, weights 200-900, WOFF format.
+Redistribution permitted under SIL Open Font License 1.1; see Unbounded-OFL.txt.

@@ -126,8 +126,10 @@
   }
 
   const ns="http://www.w3.org/2000/svg";
-  // SVG backdrop filters are not implemented in WebKit/Gecko. Their native
-  // translucent backdrop remains intact; do not fake a second background.
+  // WebKit bug 245510: reference SVG backdrop filters are still unsupported
+  // in released Safari versions. Use a sharp native backdrop and the same
+  // directional rim there; never duplicate scenery or emulate displacement
+  // with expensive per-frame canvas readback.
   const nativeMaps=/(?:Chrome|Chromium|Edg)\//.test(navigator.userAgent)&&
     !/iP(?:hone|ad|od)/.test(navigator.userAgent)&&
     window.SVGFEDisplacementMapElement&&CSS.supports("backdrop-filter","url(#nx-optics-probe)");
@@ -152,6 +154,7 @@
     const c=document.createElement("canvas");c.width=w;c.height=h;
     const ctx=c.getContext("2d");if(!ctx)return;
     const data=ctx.createImageData(w,h);
+
     const scale=bevel*2.5, travel=bevel*.82;
     const slope=new Float32Array(2049);
     for(let j=0;j<slope.length;j++){
@@ -175,6 +178,7 @@
       data.data[i]=Math.round(255*(.5+nx*d));
       data.data[i+1]=Math.round(255*(.5+ny*d));
       data.data[i+2]=128;data.data[i+3]=255;
+
     }
     ctx.putImageData(data,0,0);
     const value={key,url:c.toDataURL("image/png"),scale};
@@ -189,7 +193,7 @@
     if(R<5)return;
     // Choose quality in physical screen pixels with a strict allocation budget.
     // Full-size maps on wide headers preserve the edge normal (no stretched 460px texture).
-    const bevel=Math.round(Math.min(R*.78,H*.23,18));
+    const bevel=Math.round(Math.min(R*.82,H*.31,24));
     if(bevel<3)return;
     const quality=Math.max(1,Math.min(2.5,Math.max(1.5,devicePixelRatio||1),Math.sqrt(1400000/(W*H))));
     const spectrum=el.matches(".nx-droplet,.button.lens")&&W*H<24000;
@@ -218,7 +222,7 @@
     rec.image.setAttribute("href",field.url);
     rec.paths.forEach((d,i)=>d.setAttribute("scale",field.scale*(rec.paths.length===3?[.989,1,1.018][i]:1)));
     // One full optical layer; no CSS ring mask, no second duplicate backdrop.
-    el.style.setProperty("--nx-optics","blur(.42px) url(#"+rec.id+") saturate(108%)");
+    el.style.setProperty("--nx-optics","url(#"+rec.id+") saturate(104%)");
     el.classList.add("nx-mapped");
   }
   if(nativeMaps&&window.ResizeObserver) {

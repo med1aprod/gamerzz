@@ -1,132 +1,147 @@
-/* A quiet, clear dielectric: a transparent center, broad soft shoulder,
-   narrow reflection, and slightly darker underside. No painted RGB rings. */
+/* Clear optic material: the scene remains sharp through the center.
+   Specular reflections are restricted to the contour, not a cloudy fill. */
+@font-face {
+  font-family:"Nexus Countdown";
+  src:url("/fonts/unbounded-countdown.woff") format("woff");
+  font-style:normal;font-weight:200 900;font-display:swap;
+}
 :root {
-  --nx-clear-filter: blur(4px) saturate(110%);
-  --nx-regular-filter: blur(12px) saturate(113%);
-  --nx-rim: rgb(191 222 247 / 30%);
-  --nx-highlight: rgb(244 252 255 / 60%);
+  --nx-clear-filter: saturate(104%);
+  --nx-regular-filter: saturate(103%);
+  --nx-rim:rgba(198,229,250,.34);
 }
 :is(.site-header,.glass,.nx-glass,.lens,.card,.feat,.faq-item,.nai-composer,.elite,.ny-clock,.nx-droplet) {
-  --nx-optics: var(--nx-regular-filter);
-  --shine-x: 18%; --shine-y: 0%;
-  -webkit-backdrop-filter: var(--nx-regular-filter);
-  backdrop-filter: var(--nx-optics);
-  background-color: rgb(8 20 40 / 30%);
-  background-image: radial-gradient(ellipse 110% 90% at var(--shine-x) var(--shine-y),rgb(226 244 255 / 8%),transparent 74%),
-    linear-gradient(153deg,rgb(220 240 255 / 6%),transparent 38% 72%,rgb(126 172 218 / 5%));
-  border: 1px solid var(--nx-rim);
-  border-top-color: rgb(230 244 255 / 46%);
-  border-bottom-color: rgb(165 205 236 / 31%);
-  box-shadow: inset 0 1px .8px rgb(247 253 255 / 42%),
-    inset 1px 1px 2.5px rgb(223 242 255 / 17%),
-    inset -1px -1px 1.5px rgb(177 216 247 / 25%),
-    inset 0 -5px 11px -8px rgb(203 234 255 / 30%),
-    0 10px 30px -18px rgb(0 4 15 / 76%);
+  --nx-optics:var(--nx-regular-filter);
+  --shine-x:18%;--shine-y:0%;
+  -webkit-backdrop-filter:var(--nx-regular-filter);
+  backdrop-filter:var(--nx-optics);
+  background-color:rgba(4,12,24,.06);
+  background-image:none;
+  border:1px solid var(--nx-rim);
+  border-top-color:rgba(228,247,255,.50);
+  border-bottom-color:rgba(188,225,250,.29);
+  /* A narrow first reflection and a separate darker underside. */
+  box-shadow:inset 0 .35px .4px rgba(255,255,255,.55),
+    inset .7px 0 .5px rgba(236,253,255,.24),
+    inset -.5px -.7px .5px rgba(202,235,255,.31),
+    0 8px 24px -14px rgba(0,3,12,.76);
 }
 :is(.site-header,.lens,.nx-droplet,.ny-clock) {
   --nx-optics:var(--nx-clear-filter);
   -webkit-backdrop-filter:var(--nx-clear-filter);
-  background-color:rgb(5 13 29 / 18%);
+  background-color:rgba(5,13,29,.025);
 }
-:is(.nx-glass,.glass,.card,.feat,.faq-item,.elite,.ny-clock):not(.site-header) {position:relative}
-.nx-defs {position:absolute;pointer-events:none;overflow:hidden}
+:is(.nx-glass,.glass,.card,.feat,.faq-item,.elite,.ny-clock):not(.site-header){position:relative}
+.nx-defs{position:absolute;pointer-events:none;overflow:hidden}
+/* Directional specular response, just a hairline; never the optical mask. */
 :is(.site-header,.lens,.nai-composer,.ny-clock,.nx-droplet)::after {
-  content:none;
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:.65px;
+  background:radial-gradient(ellipse 165px 42px at var(--shine-x) var(--shine-y),rgba(255,255,255,.8),transparent 82%),
+    linear-gradient(148deg,rgba(255,255,255,.65),rgba(225,247,255,.12) 19%,transparent 41%,rgba(171,213,245,.12) 73%,rgba(231,248,255,.65) 96%);
+  -webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
 }
-.site-header,.site-header.scrolled {
-  --nx-header-veil:rgb(7 18 39 / 32%);
+.site-header,.site-header.scrolled{
+  --nx-header-veil:rgba(5,13,28,.045);
   -webkit-backdrop-filter:none;backdrop-filter:none;background:none;
-  box-shadow:inset 0 1px 1px rgb(232 250 255 / 42%),inset -1px -1px 1.2px rgb(173 213 245 / 26%),0 9px 32px -20px #000b;
+  box-shadow:inset 0 .6px .6px rgba(247,255,255,.64),inset 0 -.7px .6px rgba(191,221,255,.27),0 6px 20px -12px #000a;
 }
-.site-header::before {
+.site-header::before{
   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(ellipse 38% 120% at var(--shine-x) var(--shine-y),rgb(223 241 255 / 9%),transparent 88%),var(--nx-header-veil);
+  background:var(--nx-header-veil);
   -webkit-backdrop-filter:var(--nx-clear-filter);backdrop-filter:var(--nx-optics);
 }
-.site-header.scrolled {--nx-header-veil:rgb(5 15 34 / 62%)}
-.nx-draggable {position:relative;isolation:isolate}
-.nx-draggable a {position:relative;z-index:1}
-.nx-draggable a[aria-current] {background:transparent;box-shadow:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
-.nx-draggable.nx-held a {cursor:grabbing;-webkit-user-select:none;user-select:none}
-.nx-draggable .nx-preview {background:none;color:white}
-.nx-droplet {
+.site-header.scrolled{--nx-header-veil:rgba(5,12,27,.25)}
+.site-header.scrolled::before{backdrop-filter:var(--nx-optics) brightness(.84);-webkit-backdrop-filter:brightness(.84)}
+.site-header :is(.brand,.nav-links a){text-shadow:0 1px 3px #000b,0 0 9px #020a1b85}
+.nx-draggable{position:relative;isolation:isolate}
+.nx-draggable a{position:relative;z-index:1}
+.nx-draggable a[aria-current]{background:transparent;box-shadow:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.nx-draggable.nx-held a{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.nx-draggable .nx-preview{background:none;color:white}
+.nx-droplet{
   position:absolute;top:0;left:0;border-radius:999px;pointer-events:none;display:block;transform-origin:center;
-  background-color:rgb(183 218 251 / 11%);
-  background-image:radial-gradient(ellipse 110% 115% at 12% -22%,rgb(243 252 255 / 26%),transparent 68%),
-      linear-gradient(171deg,rgb(235 247 255 / 7%),transparent 48% 72%,rgb(201 229 251 / 11%));
-  border-color:rgb(216 240 255 / 35%);border-top-color:rgb(244 251 255 / 65%);
-  box-shadow:inset 0 .8px .7px rgb(247 253 255 / 62%),inset 1px 1px 3px rgb(219 243 255 / 18%),
-    inset 0 -1px 1.4px rgb(207 233 255 / 53%),inset 0 -6px 12px -9px rgb(230 248 255 / 52%),0 4px 11px -5px rgb(0 3 13 / 80%);
+  background-color:rgba(216,238,255,.055);
+  background-image:linear-gradient(164deg,rgba(244,252,255,.08),transparent 26% 79%,rgba(218,234,255,.055));
+  border-color:rgba(217,242,255,.42);border-top-color:rgba(250,255,255,.85);
+  box-shadow:inset 0 .7px .5px rgba(255,255,255,.75),inset .5px 0 .45px rgba(220,247,255,.32),
+    inset -.45px -.7px .5px rgba(223,245,255,.55),0 4px 12px -5px #000a;
   transition:background-color .18s,box-shadow .22s;
 }
-.nx-held .nx-droplet {
-  box-shadow:inset 0 1px 1px rgb(255 255 255 / 78%),inset 0 -1px 1.5px rgb(223 247 255 / 57%),inset 1px 1px 6px rgb(225 247 255 / 18%),0 9px 16px -8px #000a;
-  background-color:rgb(206 231 251 / 19%);
+.nx-held .nx-droplet{
+  box-shadow:inset 0 .8px .5px rgba(255,255,255,.92),inset 0 -.7px .6px rgba(233,252,255,.73),0 8px 14px -7px #000b;
+  background-color:rgba(218,241,255,.1);
 }
-.winter-switch {
-  position:relative;overflow:hidden;
-  background:linear-gradient(160deg,#d8eeff14,#a1bcdf04);
-  border-color:#d2e9ff46;box-shadow:inset 0 1px 1px #eefaff39;
+.winter-switch{
+  position:relative;overflow:hidden;background:rgba(211,239,255,.035);
+  border-color:#d2e9ff63;box-shadow:inset 0 .6px .5px #f0fbff99,0 3px 10px -7px #000a;
 }
-.winter-switch:hover,.winter-switch[aria-pressed="true"]{background:#c8edff;color:#07245c;box-shadow:0 0 15px #65cbff55}
-.nav-links .nav-discord {background:linear-gradient(165deg,#cce8ff18,#d4e4ff0a);box-shadow:inset 0 1px 1px #eff8ff42;border-color:#d2e9ff46}
-.dock i {background-color:#c7dfff10;box-shadow:inset 0 .7px 1px #d9edff23;border-color:#bddbff31}
+.winter-switch:hover,.winter-switch[aria-pressed=true]{background:rgba(211,239,255,.13);color:#f5fbff;border-color:#edfaffaa;box-shadow:inset 0 .7px .5px #fff9,0 0 12px #65cbff35}
+.nav-links .nav-discord{background:rgba(215,242,255,.035);box-shadow:inset 0 .6px .5px #f3faff88;border-color:#d2e9ff62}
+.dock i{background-color:#c7dfff09;box-shadow:inset 0 .7px .5px #daedff53;border-color:#bddbff49}
 @media(max-width:1080px){
-  .nav-links.nx-draggable {position:absolute;background-color:rgb(12 24 49 / 96%);border-color:#cbe3ff2b}
-  .nav-links.nx-draggable.open {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-  .nx-draggable a {min-height:46px;justify-content:center;padding:7px 4px;text-align:center}
-  .nx-draggable .nav-discord {margin:0;padding-inline:4px}
+  .nav-links.nx-draggable{
+    position:absolute;background-color:rgba(3,12,29,.18);background-image:none;
+    -webkit-backdrop-filter:brightness(.72) saturate(105%);backdrop-filter:brightness(.72) saturate(105%);
+    border-color:#cbe3ff54;border-top-color:#e7faffb0;
+    box-shadow:inset 0 .7px .5px #f4fcff8c,inset 0 -.7px .5px #d2e9ff3b,0 14px 26px -18px #000b;
+  }
+  .nav-links.nx-draggable.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .nx-draggable a{min-height:46px;justify-content:center;padding:7px 4px;text-align:center}
+  .nx-draggable .nav-discord{margin:0;padding-inline:4px}
 }
-@media(max-width:350px){.nav-links.nx-draggable.open {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.nav-links.nx-draggable.open{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  :is(.lens,.nx-glass,.glass,.ny-clock,.nai-composer,.elite) {background-color:#101f39ed}
-  .site-header {--nx-header-veil:#101f39ed}
+  :is(.lens,.nx-glass,.glass,.ny-clock,.nai-composer,.elite){background-color:#101f39bc}
+  .site-header{--nx-header-veil:#101f39d9}
 }
-
-/* An editorial countdown in the same family as the three-section dock. */
-.ny-clock {
-  display:grid;grid-template-columns:1fr;
-  max-width:100%;width:490px;margin:27px 0 0;padding:14px 22px 15px;
-  border-radius:26px;gap:9px;align-items:center;color:#f6f8ff;
-  background-color:rgb(6 15 31 / 28%);font-variant-numeric:tabular-nums;
+/* New Year: an editorial rather than dashboard-like countdown. */
+.ny-clock{
+  display:grid;grid-template-columns:1fr;max-width:100%;width:545px;margin:29px 0 0;padding:18px 25px 21px;
+  border-radius:28px;gap:16px;align-items:center;color:#f8fbff;background-color:rgba(5,15,27,.025);
+  text-shadow:0 2px 12px #0009;font-variant-numeric:tabular-nums;
 }
 .ny-clock[hidden]{display:none}
-.ny-intro {display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:10px}
-.ny-clock .ny-edition {display:flex;align-items:center;gap:6px;font:600 10px/1.3 Arial,sans-serif;letter-spacing:.12em;color:#d6eaff;grid-column:1/-1;margin:0 0 6px}
-.ny-edition svg {width:12px;height:12px;stroke:#ddedff}
-.ny-clock h2 {font:700 clamp(18px,1.8vw,24px)/1.1 Arial,sans-serif;letter-spacing:-.035em;margin:0}
-.ny-clock .ny-zone {font:11px/1.2 Arial,sans-serif;letter-spacing:.03em;color:#c5d2e5;justify-self:end;padding-bottom:2px}
-.ny-digits {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:10px;border-top:1px solid #b4d0f021}
-.ny-unit {position:relative;display:grid;justify-items:center;gap:4px}
-.ny-unit:not(:last-child)::after {content:"";position:absolute;right:-5px;top:5%;height:85%;width:1px;background:linear-gradient(transparent,#bed8f42e,transparent)}
-.ny-roll {width:100%;height:1.1em;position:relative;overflow:hidden;isolation:isolate;font:500 clamp(34px,3.1vw,42px)/1.1 Arial,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;color:#f7fbff;
-  -webkit-mask-image:linear-gradient(transparent,#000 8% 92%,transparent);
-  mask-image:linear-gradient(transparent,#000 8% 92%,transparent);
-}
-.ny-roll b {display:block;text-align:center;font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap}
-.ny-column {position:relative;display:inline-block;vertical-align:top;width:.61em;overflow:hidden}
-.ny-column > span {display:inline-block;width:100%;text-align:center}
-.ny-column.ny-changing::before {content:attr(data-previous);position:absolute;inset:0;text-align:center;animation:ny-digit-out .445s cubic-bezier(.22,.72,.27,1) both}
-@keyframes ny-digit-out {from{transform:translateY(0);opacity:1}to{transform:translateY(108%);opacity:.05}}
-.ny-unit:last-child .ny-roll {color:#cde7ff}
-.ny-digits small {font:11px/1.2 Arial,sans-serif;color:#c0d6f0;letter-spacing:.03em}
-.ny-arrived .ny-digits {display:none}
-.ny-arrived .ny-intro {padding:7px 0;grid-template-columns:auto 1fr}
+.ny-intro{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px}
+.ny-clock .ny-edition{display:flex;align-items:center;gap:7px;font:500 9px/1.4 "Nexus Countdown",Arial,sans-serif;letter-spacing:.08em;color:#d9edff;grid-column:1/-1;margin-bottom:8px}
+.ny-edition svg{width:14px;height:14px;stroke:#f6eace}
+.ny-clock h2{font:650 clamp(15px,1.65vw,22px)/1.25 "Nexus Countdown",Arial,sans-serif;letter-spacing:-.055em;margin:0;text-transform:uppercase}
+.ny-clock .ny-zone{font:400 11px/1.35 Arial,sans-serif;color:#d5e5f4;justify-self:end;padding-bottom:2px;white-space:nowrap}
+.ny-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid rgba(209,233,255,.18);padding-top:14px}
+.ny-unit{position:relative;display:grid;justify-items:center;gap:7px;min-width:0}
+.ny-unit:not(:last-child)::after{content:"";position:absolute;right:-6.5px;top:0;height:94%;width:1px;background:linear-gradient(transparent,rgba(212,236,255,.25),transparent)}
+.ny-roll{width:100%;height:1.18em;position:relative;overflow:hidden;isolation:isolate;font:600 clamp(33px,3.1vw,45px)/1.18 "Nexus Countdown",Arial,sans-serif;letter-spacing:-.075em;font-variant-numeric:tabular-nums;color:#faffff;
+  -webkit-mask-image:linear-gradient(transparent,#000 5% 95%,transparent);mask-image:linear-gradient(transparent,#000 5% 95%,transparent)}
+.ny-roll b{display:block;text-align:center;font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap}
+.ny-column{position:relative;display:inline-block;vertical-align:top;width:.9em;overflow:hidden}
+.ny-column>span{display:inline-block;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.ny-roll b:has(.ny-column:nth-child(3)){font-size:.83em;line-height:1.42}
+.ny-column.ny-changing::before{content:attr(data-previous);position:absolute;inset:0;text-align:center;animation:ny-digit-out .445s cubic-bezier(.22,.72,.27,1) both}
+@keyframes ny-digit-out{from{transform:translateY(0);opacity:1}to{transform:translateY(108%);opacity:.05}}
+.ny-unit:last-child .ny-roll{color:#ccecff}
+.ny-digits small{font:500 10px/1.2 "Nexus Countdown",Arial,sans-serif;color:#cddff3;letter-spacing:.01em;text-transform:uppercase}
+.ny-arrived .ny-digits{display:none}
+.ny-arrived .ny-intro{padding:11px 0;grid-template-columns:1fr auto}
 @media(prefers-reduced-motion:no-preference){
-  .ny-clock.ny-ready {animation:ny-materialize .7s cubic-bezier(.2,.7,.2,1) both}
-  .ny-arrived.ny-ready {animation:ny-celebration .9s cubic-bezier(.13,.65,.25,1) both}
-  @keyframes ny-materialize {from {opacity:0;transform:translateY(7px) scale(.992)}to{opacity:1;transform:none}}
-  @keyframes ny-celebration {0%{opacity:.75;transform:scale(.98)}65%{opacity:1;transform:scale(1.017)}100%{transform:none}}
+  .ny-clock.ny-ready{animation:ny-materialize .7s cubic-bezier(.2,.7,.2,1) both}
+  .ny-arrived.ny-ready{animation:ny-celebration .9s cubic-bezier(.13,.65,.25,1) both}
+  @keyframes ny-materialize{from{opacity:0;transform:translateY(7px) scale(.992)}to{opacity:1;transform:none}}
+  @keyframes ny-celebration{0%{opacity:.75;transform:scale(.98)}65%{opacity:1;transform:scale(1.017)}100%{transform:none}}
 }
 @media(min-width:761px){.hero-copy{padding-bottom:43px}}
 @media(max-width:760px){
- .ny-clock{margin-top:19px;padding:15px 17px 16px;gap:11px;border-radius:23px;width:100%}
- .ny-clock .ny-edition{font-size:9px;margin-bottom:5px}
- .ny-clock h2{font-size:19px}.ny-clock .ny-zone{font-size:10px}
- .ny-digits{padding-top:10px;gap:6px}
- .ny-roll{font-size:clamp(30px,9vw,41px)}
+ .ny-clock{margin-top:23px;padding:16px 16px 18px;gap:13px;border-radius:25px;width:100%}
+ .ny-clock .ny-edition{font-size:8px;margin-bottom:7px}
+ .ny-clock h2{font-size:clamp(13px,3.85vw,16px)}
+ .ny-clock .ny-zone{font-size:10px}
+ .ny-digits{padding-top:13px;gap:6px}
+ .ny-unit{gap:6px}
+ .ny-unit:not(:last-child)::after{right:-3.5px}
+ .ny-roll{font-size:clamp(26px,7.3vw,33px)}
+ .ny-digits small{font-size:8px}
 }
-@media(max-width:350px){.ny-clock{padding-inline:13px;gap:9px}.ny-clock h2{font-size:17px}.ny-clock .ny-zone{font-size:9px}.ny-roll{font-size:30px}}
+@media(max-width:350px){.ny-clock{padding-inline:13px;gap:10px}.ny-clock h2{font-size:12px}.ny-clock .ny-zone{font-size:9px}.ny-roll{font-size:25px}.ny-digits small{font-size:7px}}
 /* Draw on the existing Caveat lettering; its full line box never changes. */
 @media(prefers-reduced-motion:no-preference){
   .slogans span {justify-self:start;width:fit-content;opacity:1;animation-name:nx-write;animation-timing-function:linear;clip-path:inset(-15% 105% -20% -3%);}
@@ -146,13 +161,11 @@
  radial-gradient(ellipse 57% 26% at 45% 84%,#4b407b8a,transparent 83%),
  linear-gradient(128deg,#050e24 12%,#112852 56%,#09162f)}
 body:not(.index)::before {background:radial-gradient(ellipse at 82% 20%,#284d77,transparent 56%),radial-gradient(ellipse at 14% 78%,#263158,transparent 48%),#070e20}
-@media(prefers-contrast:more) {
-  :is(.site-header,.glass,.nx-glass,.lens,.card,.feat,.faq-item,.nai-composer,.elite,.ny-clock,.nx-droplet){border-color:#d0e6fa;background-color:#0c1d36eb;--nx-optics:none}
-  .site-header{--nx-header-veil:#0c1d36eb;background:none}
-  .nx-droplet{background-color:#38577c}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){
+ :is(.site-header,.glass,.nx-glass,.lens,.card,.feat,.faq-item,.nai-composer,.elite,.ny-clock,.nx-droplet){border-color:#d0e6fa;background-color:#0c1d36eb;--nx-optics:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .site-header{--nx-header-veil:#0c1d36eb;background:none}.nx-droplet{background-color:#38577c}
 }
 @media(forced-colors:active){
-  .nx-draggable a[aria-current]{outline:2px solid Highlight}
-  .nx-droplet {display:none}
-  .ny-clock{border:1px solid CanvasText}
+ .nx-draggable a[aria-current]{outline:2px solid Highlight}
+ .nx-droplet{display:none}.ny-clock{border:1px solid CanvasText}
 }
