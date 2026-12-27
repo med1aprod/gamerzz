@@ -1,0 +1,120 @@
+/* Optical finish; the depth map is applied only to the background. */
+:root { --nx-base-filter: blur(2.5px) saturate(117%); }
+:is(.site-header,.glass,.nx-glass,.lens,.card,.feat,.faq-item,.nai-composer,.elite,.ny-clock,.nx-droplet) {
+  --nx-optics: var(--nx-base-filter);
+  --shine-x: 16%; --shine-y: 0%;
+  -webkit-backdrop-filter: var(--nx-optics);
+  backdrop-filter: var(--nx-optics);
+  background-color: rgb(10 22 44 / 36%);
+  background-image: radial-gradient(ellipse 190px 85px at var(--shine-x) var(--shine-y), #f0fbff12, transparent 85%),
+    linear-gradient(155deg,#d8efff0c,transparent 32% 68%,#92bffa09);
+  border: 1px solid #b8daf536; border-top-color: #d9edff80;
+  box-shadow: inset 1px 1px 1px #f4ffff8a, inset -1px -1.4px 1px #bedbf95e,
+    inset 3px 3px 8px -4px #cdf2ff9c, inset -4px -6px 9px -7px #96caff8f,
+    0 7px 24px -10px #01061180;
+}
+:is(.nx-glass,.glass,.card,.feat,.faq-item,.elite,.ny-clock):not(.site-header) {position:relative}
+.nx-defs {position:absolute;pointer-events:none;overflow:hidden}
+.nx-sky-rim {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}
+:is(.site-header,.lens,.nai-composer,.ny-clock,.nx-droplet)::after {
+  content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse 95px 38px at var(--shine-x,16%) var(--shine-y,0%),#fff,transparent),
+    conic-gradient(from 200deg at 53% 51%,transparent 0deg,#91d9ff69 49deg,#ecf8ffcd 95deg,#fff7dd9e 109deg,transparent 137deg 189deg,#73edff77 220deg,#bfa0ff77 243deg,#ffc47888 256deg,transparent 277deg 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.site-header {background-color:#07162b57}
+.site-header.scrolled {background-color:#07152c97}
+.nx-draggable {position:relative;isolation:isolate}
+.nx-draggable a {position:relative;z-index:1}
+.nx-draggable a[aria-current] {background:transparent;box-shadow:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.nx-draggable.nx-held a {cursor:grabbing;-webkit-user-select:none;user-select:none}
+.nx-draggable .nx-preview {background:none;color:white}
+.nx-droplet {
+  position:absolute;top:0;left:0;border-radius:999px;pointer-events:none;display:block;
+  background-color:#a5d6ff18;
+  background-image:radial-gradient(ellipse 75% 74% at 15% 0%,#e5ffff38,transparent 85%),linear-gradient(160deg,#b6ddff1e,transparent 52%,#b8cffa20);
+  transform-origin:center;transition:transform .34s cubic-bezier(.22,.9,.25,1.16),width .24s,height .24s;
+}
+.nx-held .nx-droplet {transition:width .1s,height .1s;box-shadow:inset 1px 1.5px 2px #fff9,inset -2px -2px 2px #d3f6ff69,0 8px 13px #030b2355;background-color:#a4d8ff28}
+@media(max-width:1080px){
+  .nav-links.nx-draggable {position:absolute;background-color:#101e39f5}
+  .nav-links.nx-draggable.open {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .nx-draggable a {min-height:46px;justify-content:center;padding:7px 4px;text-align:center}
+  .nx-draggable .nav-discord {margin:0;padding-inline:4px}
+}
+@media(max-width:350px){.nav-links.nx-draggable.open {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :is(.site-header,.lens,.nx-glass,.glass,.ny-clock,.nai-composer,.elite) {background-color:#101f39ed}
+}
+/* Midnight / Moscow: a small clock face, not another hero heading. */
+.ny-clock {
+  display:inline-grid;grid-template-columns:auto auto;column-gap:clamp(13px,2vw,28px);
+  max-width:100%;width:fit-content;margin:26px 0 0;padding:14px 20px 15px;
+  border-radius:21px;align-items:center;color:#f6f8ff;
+  background-color:#09182971;font-variant-numeric:tabular-nums;
+}
+.ny-intro {border-right:1px solid #c4dafa33;padding-right:clamp(12px,1.6vw,23px)}
+.ny-clock .ny-edition {display:flex;align-items:center;gap:6px;font:600 9px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#e8d4a9}
+.ny-edition svg {width:13px;height:13px}
+.ny-clock h2 {font:bold 16px/1.2 Arial,sans-serif;letter-spacing:-.03em;margin:5px 0 0}
+.ny-clock .ny-zone {font:10px/1.25 Arial,sans-serif;letter-spacing:.06em;color:#c0cce2}
+.ny-digits {display:grid;grid-template-columns:repeat(4,minmax(2.05em,1fr));gap:clamp(6px,1.1vw,18px)}
+.ny-unit {position:relative;display:grid;justify-items:center;gap:4px}
+.ny-unit:not(:last-child)::after {content:"·";position:absolute;right:calc(clamp(6px,1.1vw,18px)*-.6);top:12%;color:#90b5cc88}
+.ny-digits b {display:block;font:500 clamp(22px,2.2vw,34px)/1 Arial,sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:#f5faff}
+.ny-unit:last-child b {color:#cde7ff}
+.ny-digits small {font:10px/1.2 Arial,sans-serif;color:#bdcce2;letter-spacing:.025em}
+.ny-arrived .ny-digits {display:none}.ny-arrived .ny-intro {border:0;padding:2px 0}
+@media(max-width:760px){.ny-clock{margin-top:17px;padding:12px 14px;grid-template-columns:auto auto;column-gap:11px}.ny-intro{padding-right:11px}.ny-clock h2{font-size:14px}.ny-digits{gap:7px;grid-template-columns:repeat(4,minmax(26px,1fr))}.ny-digits small{font-size:9px}}
+@media(max-width:345px){.ny-clock{padding-inline:11px;column-gap:8px}.ny-clock h2{font-size:13px}.ny-digits{gap:5px}}
+/* Draw on the existing Caveat lettering; its full line box never changes. */
+@media(prefers-reduced-motion:no-preference){
+  .slogans span {justify-self:start;width:fit-content;opacity:1;animation-name:nx-write;animation-timing-function:linear;clip-path:inset(-15% 105% -20% -3%);}
+  @keyframes nx-write {
+    0% {clip-path:inset(-15% 105% -20% -3%)}
+    2.1% {clip-path:inset(-15% 88% -20% -3%)}
+    5.5% {clip-path:inset(-15% 54% -20% -3%)}
+    7% {clip-path:inset(-15% 45% -20% -3%)}
+    10%,23% {clip-path:inset(-15% -4% -20% -3%)}
+    25%,100% {clip-path:inset(-15% -4% -20% 105%)}
+  }
+}
+/* Dawn scattering on the horizon keeps the silhouette of the three ornaments. */
+.hero::before {background:
+ radial-gradient(ellipse 33% 53% at 79% 33%,#438fa2a8,transparent 90%),
+ radial-gradient(ellipse 48% 72% at 74% 41%,#334998 2%,transparent 90%),
+ radial-gradient(ellipse 57% 26% at 45% 84%,#4b407b8a,transparent 83%),
+ linear-gradient(128deg,#050e24 12%,#112852 56%,#09162f)}
+body:not(.index)::before {background:radial-gradient(ellipse at 82% 20%,#284d77,transparent 56%),radial-gradient(ellipse at 14% 78%,#263158,transparent 48%),#070e20}
+@media(forced-colors:active){.nx-draggable a[aria-current]{outline:2px solid Highlight}.nx-droplet,.nx-sky-rim{display:none}.ny-clock{border:1px solid CanvasText}}
+
+
+/* Keep the capsule's backdrop open to the page, instead of nesting two
+   backdrop-filter roots (which would limit it to the header fill). */
+.site-header,.site-header.scrolled {
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:none;
+}
+.site-header::before {
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,#d4f0ff12,transparent 38%,#a2c6ff09),var(--nx-header-veil,#07162b57);
+  -webkit-backdrop-filter:var(--nx-optics);backdrop-filter:var(--nx-optics);
+}
+.site-header.scrolled {--nx-header-veil:#07152c97}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .site-header {--nx-header-veil:#101f39ed}
+}
+
+/* Confine SVG backdrop work to a physical bevel. Apart from preserving type,
+   this prevents a browser's rounding or filter-origin quirks from shifting
+   the central image by even a single pixel. */
+.nx-mapped,.site-header.nx-mapped::before {-webkit-backdrop-filter:none;backdrop-filter:none}
+.nx-mapped {isolation:isolate}
+.nx-optic-plate {
+  position:absolute;pointer-events:none;inset:0;border-radius:inherit;padding:var(--bevel,12px);
+  -webkit-backdrop-filter:var(--nx-optics);backdrop-filter:var(--nx-optics);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}

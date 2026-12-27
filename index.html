@@ -95,8 +95,10 @@
     </script>
 
     <link rel="stylesheet" href="/nexus.css?v=10" />
+    <link rel="stylesheet" href="/crystal.css?v=1" />
     
-    <script src="/site.js?v=12" defer></script>
+    <script src="/site.js?v=13" defer></script>
+    <script src="/crystal.js?v=1" defer></script>
   </head>
   <body class="index">
     <header class="site-header glass">
@@ -188,6 +190,19 @@
                 >Правила игры</a
               >
             </div>
+            <section class="ny-clock" aria-labelledby="ny-title" hidden>
+              <div class="ny-intro">
+                <span class="ny-edition"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="m10 1 1.8 6.7L18.5 10l-6.7 1.7L10 19l-1.8-7.3L1.5 10l6.7-2.3Z"/></svg> NEXUS / <span data-ny-year></span></span>
+                <h2 id="ny-title">До Нового года</h2>
+                <span class="ny-zone">01 января · 00:00 МСК</span>
+              </div>
+              <div class="ny-digits" role="timer" aria-live="off" aria-label="Осталось до полуночи">
+                  <div class="ny-unit"><b data-unit="days">––</b><small>дни</small></div>
+                  <div class="ny-unit"><b data-unit="hours">––</b><small>часы</small></div>
+                  <div class="ny-unit"><b data-unit="minutes">––</b><small>мин</small></div>
+                  <div class="ny-unit"><b data-unit="seconds">––</b><small>сек</small></div>
+              </div>
+            </section>
           </div>
           <nav class="dock lens" aria-label="Разделы проекта">
             <a href="/news.html"
