@@ -130,7 +130,7 @@
   // in released Safari versions. Use a sharp native backdrop and the same
   // directional rim there; never duplicate scenery or emulate displacement
   // with expensive per-frame canvas readback.
-  const nativeMaps=/(?:Chrome|Chromium|Edg)\//.test(navigator.userAgent)&&
+  const nativeMaps=!document.body.classList.contains("index")&&/(?:Chrome|Chromium|Edg)\//.test(navigator.userAgent)&&
     !/iP(?:hone|ad|od)/.test(navigator.userAgent)&&
     window.SVGFEDisplacementMapElement&&CSS.supports("backdrop-filter","url(#nx-optics-probe)");
   const optical=".site-header,.lens,.nx-glass,.glass,.ny-clock,.nai-composer,.nx-droplet,.elite";
@@ -286,9 +286,9 @@
         if(animate){
           col.dataset.previous=old;
           col.classList.add("ny-changing");
-          glyph.animate([{transform:"translateY(-108%)",opacity:.15},{transform:"translateY(0)",opacity:1}],
-            {duration:445,easing:"cubic-bezier(.22,.72,.27,1)",fill:"both"});
-          setTimeout(()=>col.classList.remove("ny-changing"),480);
+          glyph.animate([{transform:"translateY(-48%)",opacity:.15},{transform:"translateY(0)",opacity:1}],
+            {duration:290,easing:"cubic-bezier(.22,.72,.27,1)",fill:"both"});
+          setTimeout(()=>col.classList.remove("ny-changing"),310);
         }
       });
     });

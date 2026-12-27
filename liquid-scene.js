@@ -1,157 +1,18 @@
-/*
- * Nexus RP: decorative GPU backdrop for the upstream Liquid Glass lens.
- * One decorative scene is rendered into an RGBA framebuffer; the visible
- * background and Bilal lens use that exact image. Never capture live DOM,
- * user input, or page text. Only the site's own decorative assets are used.
- * References: WebGL 1.0 specification (framebuffer textures); WebKit/Safari
- * issue 245510 (SVG reference backdrop filters); Apple WWDC25 Liquid Glass.
+/* Nexus decorative source for Liquid Glass. One static full-hero Canvas2D
+ * composite: the exact same pixels are visible on the page and sampled by both
+ * optical backends. Native document scrolling moves it without repainting a
+ * viewport framebuffer or reading GPU pixels. All artwork is site-owned.
  */
-(() => {
-  "use strict";
-  const root=document.documentElement;
-  const hero=document.querySelector("body.index .hero");
-  const sky=hero?.querySelector("canvas.ribbons");
-  const rack=hero?.querySelector(".ornaments");
-  if(!hero||!sky||!rack||!window.WebGL2RenderingContext)return;
-  const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  const contrast=matchMedia("(prefers-contrast: more)");
-  const transparency=matchMedia("(prefers-reduced-transparency: reduce)");
-  const forced=matchMedia("(forced-colors: active)");
-  if(contrast.matches||transparency.matches||forced.matches)return;
-  const canvas=document.createElement("canvas");
-  canvas.className="nx-gpu-scene";
-  canvas.setAttribute("aria-hidden","true");canvas.hidden=true;
-  const gl=canvas.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,
-    preserveDrawingBuffer:true,powerPreference:"low-power",failIfMajorPerformanceCaveat:true});
-  if(!gl)return;
-
-  const vertex=`
-attribute vec2 aQuad;
-uniform vec2 uView,uCenter,uSize;
-uniform float uAngle;
-varying vec2 vUV;
-void main(){
-  vec2 p=(aQuad-0.5)*uSize;
-  float c=cos(uAngle),s=sin(uAngle);
-  p=uCenter+vec2(c*p.x-s*p.y,s*p.x+c*p.y);
-  gl_Position=vec4(p.x/uView.x*2.0-1.0,1.0-p.y/uView.y*2.0,0.0,1.0);
-  vUV=aQuad;
-}`;
-  const baseFragment=`
-precision highp float;
-varying vec2 vUV;
-uniform sampler2D uBack,uSky,uFront;
-uniform vec2 uView,uHero;
-uniform vec4 uSkyRect;
-uniform float uOffset;
-void main(){
-  vec2 p=vUV*uView+vec2(0.0,uOffset);
-  vec2 uv=clamp(p/uHero,0.0,1.0);
-  vec4 background=texture2D(uBack,uv);
-  vec3 c=background.rgb+vec3(0.027,0.051,0.114)*(1.0-background.a);
-  vec2 su=(p-uSkyRect.xy)/max(uSkyRect.zw,vec2(1.0));
-  if(all(greaterThanEqual(su,vec2(0.0)))&&all(lessThanEqual(su,vec2(1.0)))){
-    vec4 ribbons=texture2D(uSky,su)*(.92*(1.0-smoothstep(.82,1.0,su.y)));
-    c=ribbons.rgb+c*(1.0-ribbons.a);
-  }
-  vec4 veil=texture2D(uFront,uv);
-  c=veil.rgb+c*(1.0-veil.a);
-  gl_FragColor=vec4(c,1.0);
-}`;
-  const spriteFragment=`
-precision mediump float;
-varying vec2 vUV;
-uniform sampler2D uSprite;
-uniform float uOpacity,uMirror,uForestMask;
-void main(){
-  vec2 uv=vec2(mix(vUV.x,1.0-vUV.x,uMirror),vUV.y);
-  float mask=1.0;
-  if(uForestMask>0.5){
-    mask=uv.x<.45?mix(1.0,.533,clamp((uv.x-.05)/.40,0.0,1.0)):.533*(1.0-clamp((uv.x-.45)/.55,0.0,1.0));
-  }
-  gl_FragColor=texture2D(uSprite,uv)*uOpacity*mask;
-}`;
-  const blitFragment=`
-precision highp float;
-varying vec2 vUV;
-uniform sampler2D uScene;
-void main(){gl_FragColor=texture2D(uScene,vec2(vUV.x,1.0-vUV.y));}`;
-  function program(fragment){
-    const p=gl.createProgram();
-    function shader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
-      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);return sh;}
-    const v=shader(gl.VERTEX_SHADER,vertex),f=shader(gl.FRAGMENT_SHADER,fragment);
-    gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
-    const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n);}
-    return {p,u,a:gl.getAttribLocation(p,"aQuad")};
-  }
-  let base,sprite,lens,quad,fbo,target,cordTexture;
-  try{
-    base=program(baseFragment);sprite=program(spriteFragment);lens=program(blitFragment);
-    quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
-    fbo=gl.createFramebuffer();target=gl.createTexture();
-    cordTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,cordTexture);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,2,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([102,180,255,255,255,255,255,255]));
-    textureParameters();
-  }catch{return;}
-  hero.prepend(canvas);
-  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  const maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE);
-  let frame=0,generation=0,scene=null,preparing=false,disabled=false,viewW=0,viewH=0,sceneW=0,sceneH=0,qualityLimit=3,sceneLimit=2.75;
-  let lastFrame=0,interactiveUntil=0,resizeTimer=0,wasVisible=false,dirty=true,pendingWinter=null,lastSceneAt=0,lastSceneKey="",validatedScene=null,sceneVersion=0;
-  const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
-  const all=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
-  const number=(s,fallback=0)=>Number.parseFloat(s)||fallback;
-  function textureParameters(){
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  }
-  function upload(image,owned,validate=false){
-    if(image.width>maxTex||image.height>maxTex)throw Error("texture size");
-    if(validate){
-      // A tiny one-time check of our static decorative image (not page
-      // pixels). Some older WebKit builds load a blank foreignObject.
-      const probe=document.createElement("canvas");probe.width=probe.height=12;
-      const ctx=probe.getContext("2d");ctx.drawImage(image,0,0,12,12);
-      const data=ctx.getImageData(0,0,12,12).data;
-      if(!data.some((v,i)=>i%4===3&&v>45))throw Error("empty decorative texture");
-    }
-    const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
-    textureParameters();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
-    if(gl.getError()!==gl.NO_ERROR){gl.deleteTexture(texture);throw Error("decorative texture upload");}
-    owned.push(texture);return texture;
-  }
-  function bind(p){
-    gl.useProgram(p.p);gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(p.a);gl.vertexAttribPointer(p.a,2,gl.FLOAT,false,0,0);
-    gl.uniform2f(p.u.uView,viewW,viewH);
-  }
-  function shape(p,x,y,w,h,angle=0){gl.uniform2f(p.u.uCenter,x,y);gl.uniform2f(p.u.uSize,w,h);gl.uniform1f(p.u.uAngle,angle);}
-  function tex(p,name,t,unit){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(p.u[name],unit);}
-  const draw=()=>gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-  function resizeBuffer(w,h){
-    const q=Math.max(1,Math.min(devicePixelRatio||1,qualityLimit,Math.sqrt(3800000/(w*h)),maxTex/w,maxTex/h));
-    const dw=Math.max(1,Math.round(w*q)),dh=Math.max(1,Math.round(h*q));
-    viewW=w;viewH=h;canvas.style.height=h+"px";
-    const sq=Math.min(q,sceneLimit),sw=Math.max(1,Math.round(w*sq)),sh=Math.max(1,Math.round(h*sq));
-    if(canvas.width===dw&&canvas.height===dh&&sceneW===sw&&sceneH===sh&&canvas.dataset.ready)return;
-    canvas.width=dw;canvas.height=dh;sceneW=sw;sceneH=sh;canvas.dataset.ready="1";
-    gl.bindTexture(gl.TEXTURE_2D,target);textureParameters();
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,sw,sh,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-    gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target,0);
-    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error("framebuffer");
-    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-    canvas.dataset.resolution=dw+"x"+dh;canvas.dataset.sceneResolution=sw+"x"+sh;
-  }
-
-  // Static texture generation, only at setup/resize/theme changes. We use
-  // declarative snippets of our decorative CSS, not DOM screenshots.
+(()=>{"use strict";
+  const root=document.documentElement,hero=document.querySelector('body.index .hero'),sky=hero?.querySelector('canvas.ribbons'),rack=hero?.querySelector('.ornaments');
+  if(!hero||!sky||!rack)return;
+  const contrast=matchMedia('(prefers-contrast: more)'),transparency=matchMedia('(prefers-reduced-transparency: reduce)'),forced=matchMedia('(forced-colors: active)'),accessible=()=>contrast.matches||transparency.matches||forced.matches;
+  const canvas=document.createElement('canvas');canvas.className='nx-gpu-scene';canvas.setAttribute('aria-hidden','true');canvas.hidden=true;canvas.dataset.backend='canvas2d-static';
+  const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});if(!ctx)return;hero.prepend(canvas);
+  const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n)),all=(s,o=document)=>Array.from(o.querySelectorAll(s)),number=(s,fallback=0)=>Number.parseFloat(s)||fallback;
+  let scene=null,version=0,generation=0,pending=null,rebuildTimer=0;
+  const cord=document.createElement('canvas');cord.width=2;cord.height=1;const cc=cord.getContext('2d');cc.fillStyle='#66b4ff';cc.fillRect(0,0,1,1);cc.fillStyle='#fff';cc.fillRect(1,0,1,1);
+  // Rasterize our own declarative decorative CSS, never the live page.
   const escapeXML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
   function css(c,keys){return keys.map(k=>[k,c.getPropertyValue(k)]).filter(x=>x[1]).map(([k,v])=>k+":"+v).join(";");}
   const look=["background","border-top","border-right","border-bottom","border-left","border-radius","box-shadow","filter","clip-path","box-sizing"];
@@ -198,24 +59,9 @@ void main(){gl_FragColor=texture2D(uScene,vec2(vUV.x,1.0-vUV.y));}`;
     const c=getComputedStyle(el,pseudo);
     return element("div",css(c,[...position,...look]),"");
   }
-  function trimStatic(image,w,h){
-    // One-time alpha-bound trim of our static sprite, not framebuffer
-    // readback. Avoid drawing large transparent shadow padding every frame.
-    const c=document.createElement("canvas");c.width=image.width;c.height=image.height;
-    const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(image,0,0);
-    const data=ctx.getImageData(0,0,c.width,c.height).data;
-    let x0=c.width,y0=c.height,x1=0,y1=0;
-    for(let y=0,i=3;y<c.height;y++)for(let x=0;x<c.width;x++,i+=4)if(data[i]>1){
-      x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
-    }
-    if(x1<x0||y1<y0)throw Error("empty ornament");
-    x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);x1=Math.min(c.width-1,x1+2);y1=Math.min(c.height-1,y1+2);
-    const cw=x1-x0+1,ch=y1-y0+1;
-    const out=document.createElement("canvas");out.width=cw;out.height=ch;
-    out.getContext("2d").drawImage(c,x0,y0,cw,ch,0,0,cw,ch);
-    return {image:out,w:w*cw/c.width,h:h*ch/c.height,
-      offsetX:w*((x0+cw/2)/c.width-.5),offsetY:h*((y0+ch/2)/c.height-.5)};
-  }
+  // The sprite is already padded correctly. Avoid scanning millions of alpha pixels
+  // synchronously during initial page load; the transparent padding is harmless.
+  function trimStatic(image,w,h){return {image,w,h,offsetX:0,offsetY:0};}
   async function ornamentSprite(el,scale){
     const c=getComputedStyle(el),w=number(c.width),h=number(c.height,w),pad=126;
     if(w<2||h<2)throw Error("ornament layout");
@@ -240,169 +86,33 @@ void main(){gl_FragColor=texture2D(uScene,vec2(vUV.x,1.0-vUV.y));}`;
     const c=getComputedStyle(hero,pseudo);
     return renderSVG(w,h,element("div","position:absolute;inset:0;width:"+w+"px;height:"+h+"px;"+css(c,["background","filter"])));
   }
-  function destroyScene(s){if(s)for(const t of s.owned)gl.deleteTexture(t);}
-  function showDOM(){
-    root.classList.remove("nx-gpu-active","nx-gpu-top");
-    root.style.removeProperty("--nx-gpu-visible-bottom");canvas.hidden=true;
+  function maskedRibbons(src){const c=document.createElement("canvas");c.width=src.width;c.height=src.height;const q=c.getContext("2d");q.drawImage(src,0,0);q.globalCompositeOperation="destination-in";const g=q.createLinearGradient(0,0,0,c.height);g.addColorStop(0,"#000");g.addColorStop(.82,"#000");g.addColorStop(1,"transparent");q.fillStyle=g;q.fillRect(0,0,c.width,c.height);return c;}
+  const maskedForests=new WeakMap();
+  function maskedForest(src){if(maskedForests.has(src))return maskedForests.get(src);const c=document.createElement("canvas");c.width=src.width;c.height=src.height;const q=c.getContext("2d");q.drawImage(src,0,0);q.globalCompositeOperation="destination-in";const g=q.createLinearGradient(0,0,c.width,0);g.addColorStop(0,"#000");g.addColorStop(.05,"#000");g.addColorStop(.45,"rgba(0,0,0,.533)");g.addColorStop(1,"transparent");q.fillStyle=g;q.fillRect(0,0,c.width,c.height);maskedForests.set(src,c);return c;}
+  function sprite(q,im,x,y,w,h,angle=0,opacity=1,mirror=false){q.save();q.translate(x,y);q.rotate(angle);if(mirror)q.scale(-1,1);q.globalAlpha=opacity;q.drawImage(im,-w/2,-h/2,w,h);q.restore();}
+  function validate(im){const c=document.createElement('canvas');c.width=c.height=12;const q=c.getContext('2d');q.drawImage(im,0,0,12,12);if(!q.getImageData(0,0,12,12).data.some((v,i)=>i%4===3&&v>45))throw Error('empty decoration');return im;}
+  function present(s){const {w,h}=s,q=Math.max(1,Math.min(devicePixelRatio||1,3,Math.sqrt((w<760?3100000:4500000)/(w*h))));canvas.width=Math.round(w*q);canvas.height=Math.round(h*q);canvas.style.height=h+'px';ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.fillStyle='#070d1d';ctx.fillRect(0,0,w,h);ctx.drawImage(s.back,0,0,w,h);
+    const hr=hero.getBoundingClientRect(),sr=sky.getBoundingClientRect();ctx.globalAlpha=.92;ctx.drawImage(s.ribbons,sr.left-hr.left,sr.top-hr.top,sr.width,sr.height);ctx.globalAlpha=1;ctx.drawImage(s.front,0,0,w,h);
+    const rc=getComputedStyle(rack),angle=s.angle,originX=number(rc.left),originY=number(rc.top),c=Math.cos(angle),sn=Math.sin(angle),rotate=(x,y)=>[originX+c*x-sn*y,originY+sn*x+c*y];
+    for(const o of s.ornaments){const cs=getComputedStyle(o.el),x=number(cs.left),y=number(cs.top),cordH=Math.max(innerHeight,h),[cx,cy]=rotate(x,y-o.ballH/2-cordH/2);sprite(ctx,cord,cx+.5,cy,1,cordH,angle);const [bx,by]=rotate(x+o.offsetX,y+o.offsetY);sprite(ctx,o.image,bx,by,o.w,o.h,angle);if(o.logoSprite){const v=o.logoSprite,[lx,ly]=rotate(x+v.x,y+v.y);sprite(ctx,v.image,lx,ly,v.w,v.h,angle);}}
+    canvas.dataset.theme=s.winter?'winter':'default';canvas.dataset.resolution=canvas.width+'x'+canvas.height;canvas.hidden=false;root.classList.add('nx-gpu-active');root.classList.toggle('nx-gpu-top',scrollY<=30);document.dispatchEvent(new CustomEvent('nx-scene-frame',{detail:{canvas,version:++version,top:scrollY<=30}}));
   }
-  function stop(){
-    disabled=true;generation++;if(frame)cancelAnimationFrame(frame);frame=0;clearTimeout(resizeTimer);
-    showDOM();destroyScene(scene);scene=null;
+  // Fixed winter ornaments remain native DOM, above the static backdrop. The
+  // lens paints only the portions crossing its viewport box from the same assets.
+  canvas.nxPaintFixed=(q,box)=>{if(!scene?.winter)return;const s=scene;
+    if(s.forest){const e=document.querySelector('.forest');if(e){const c=getComputedStyle(e,'::before'),w=number(c.width),h=number(c.height,w*.75),op=number(c.opacity,1),y=innerHeight-h;if(y<box.top+box.height&&w&&h){const im=maskedForest(s.forest);if(box.left<w)sprite(q,im,w/2-box.left,y+h/2-box.top,w,h,0,op);if(box.left+box.width>innerWidth-w)sprite(q,im,innerWidth-w/2-box.left,y+h/2-box.top,w,h,0,op,true);}}}
+    for(const e of s.bulbs){const r=e.getBoundingClientRect();if(!r.width||r.right+24<box.left||r.left-24>box.left+box.width||r.bottom+30<box.top||r.top-42>box.top+box.height)continue;const cs=getComputedStyle(e),v=s.bulbTextures.get(cs.color);if(v)sprite(q,v.image,r.left+r.width/2-box.left+v.w/2-v.anchorX,r.top+r.height/2-box.top+v.h/2-v.anchorY,v.w,v.h,0,number(cs.opacity,1));}
+  };
+  function native(){canvas.hidden=true;root.classList.remove('nx-gpu-active','nx-gpu-top');}
+  async function prepare(){if(accessible()){generation++;native();return;}const token=++generation,w=hero.clientWidth,h=hero.clientHeight,winter=root.classList.contains('winter');pending=w+'x'+h+'/'+winter;if(!w||!h||!sky.width||!sky.height){rebuildTimer=setTimeout(prepare,80);return;}
+    const scale=Math.min(2.5,Math.max(1.5,devicePixelRatio||1));try{const bulbs=winter?all('.festoon span').filter(e=>e.getBoundingClientRect().width>0):[],unique=new Map();for(const e of bulbs){const c=getComputedStyle(e).color;if(!unique.has(c))unique.set(c,e);}
+      const [back,front,ornaments,forest,bulbImages]=await Promise.all([backgroundSprite('::before',w,h),backgroundSprite('::after',w,h),Promise.all(all(':scope > *',rack).map(e=>ornamentSprite(e,scale))),winter?getForest():Promise.resolve(null),Promise.all([...unique].map(async([color,el])=>[color,await bulbSprite(el,scale)]))]);
+      if(token!==generation)return;scene={w,h,winter,back:validate(back),front,ornaments:ornaments.map(o=>({...o,image:validate(o.image)})),forest,bulbs,bulbTextures:new Map(bulbImages),ribbons:maskedRibbons(sky),angle:number(getComputedStyle(rack).rotate)*Math.PI/180};pending=null;present(scene);
+    }catch{if(token===generation){pending=null;native();}}
   }
-  async function prepare(){
-    if(disabled)return;
-    if(contrast.matches||transparency.matches||forced.matches){generation++;preparing=false;showDOM();return;}
-    const token=++generation;preparing=true;showDOM();
-    const w=hero.clientWidth,h=hero.clientHeight,winter=root.classList.contains("winter");pendingWinter=winter;
-    if(!w||!h||!sky.width||!sky.height){preparing=false;resizeTimer=setTimeout(prepare,100);return;}
-    const scale=Math.min(2.5,Math.max(1.5,devicePixelRatio||1));
-    let owned=[];
-    try{
-      const bulbs=winter?all(".festoon span").filter(e=>e.getBoundingClientRect().width>0):[];
-      const unique=new Map();
-      for(const b of bulbs){const color=getComputedStyle(b).color;if(!unique.has(color))unique.set(color,b);}
-      const [backImg,frontImg,balls,forestImg,bulbImages]=await Promise.all([
-        backgroundSprite("::before",w,h),backgroundSprite("::after",w,h),
-        Promise.all(all(":scope > *",rack).map(e=>ornamentSprite(e,scale))),
-        winter?getForest():Promise.resolve(null),
-        Promise.all([...unique].map(async([color,el])=>[color,await bulbSprite(el,scale)]))
-      ]);
-      if(token!==generation||disabled)return;
-      const back=upload(backImg,owned,true),front=upload(frontImg,owned),ribbons=upload(sky,owned);
-      const ornaments=balls.map(({image:im,logoSprite,...o})=>{
-        let logo=null;if(logoSprite){const {image:li,...info}=logoSprite;logo={...info,texture:upload(li,owned,true)};}
-        return {...o,texture:upload(im,owned,true),logoSprite:logo};
-      });
-      const forest=forestImg?upload(forestImg,owned,true):null;
-      const bulbTextures=new Map(bulbImages.map(([color,{image:im,...o}])=>[color,{...o,texture:upload(im,owned,true)}]));
-      const next={owned,back,front,ribbons,ornaments,forest,bulbs,bulbTextures,w,h,winter,angle:number(getComputedStyle(rack).rotate)*Math.PI/180};
-      destroyScene(scene);scene=next;preparing=false;pendingWinter=null;dirty=true;lastSceneKey="";lastSceneAt=0;validatedScene=null;canvas.dataset.theme=winter?"winter":"default";
-      interactiveUntil=performance.now()+850;render(true);
-      schedule();
-    }catch{for(const t of owned)gl.deleteTexture(t);if(token===generation){preparing=false;stop();}}
-  }
-
-  function drawSprite(texture,x,y,w,h,a=0,opacity=1,mirror=0,forestMask=0){
-    bind(sprite);shape(sprite,x,y,w,h,a);tex(sprite,"uSprite",texture,0);
-    gl.uniform1f(sprite.u.uOpacity,opacity);gl.uniform1f(sprite.u.uMirror,mirror);gl.uniform1f(sprite.u.uForestMask,forestMask);draw();
-  }
-  function renderScene(s,hr,screen,offset,top){
-    gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,sceneW,sceneH);gl.disable(gl.BLEND);
-    bind(base);shape(base,viewW/2,viewH/2,viewW,viewH);
-    tex(base,"uBack",s.back,0);tex(base,"uSky",s.ribbons,1);tex(base,"uFront",s.front,2);
-    gl.uniform2f(base.u.uHero,s.w,s.h);gl.uniform1f(base.u.uOffset,offset);
-    const sr=sky.getBoundingClientRect();
-    gl.uniform4f(base.u.uSkyRect,sr.left-hr.left,sr.top-hr.top,sr.width,sr.height);draw();
-    gl.enable(gl.BLEND);
-    const rc=getComputedStyle(rack),angle=s.angle;
-    const originX=number(rc.left),originY=number(rc.top)-offset,c=Math.cos(angle),sn=Math.sin(angle);
-    const rotate=(x,y)=>[originX+c*x-sn*y,originY+sn*x+c*y];
-    for(const o of s.ornaments){
-      const cs=getComputedStyle(o.el),x=number(cs.left),y=number(cs.top),cordH=innerHeight;
-      const cordY=y-o.ballH/2-cordH/2;
-      const [cx,cy]=rotate(x,cordY);
-      drawSprite(cordTexture,cx+.5,cy,1,cordH,angle);
-      const [bx,by]=rotate(x+o.offsetX,y+o.offsetY);
-      drawSprite(o.texture,bx,by,o.w,o.h,angle);
-      if(o.logoSprite){const q=o.logoSprite,[lx,ly]=rotate(x+q.x,y+q.y);drawSprite(q.texture,lx,ly,q.w,q.h,angle);}
-    }
-    if(s.winter&&s.forest){
-      const forest=document.querySelector(".forest");
-      if(forest){
-        const c=getComputedStyle(forest,"::before"),w=number(c.width),h=number(c.height,w*.75),op=number(c.opacity,1);
-        if(w&&h){
-          const y=innerHeight-h/2-screen.top;
-          drawSprite(s.forest,w/2-screen.left,y,w,h,0,op,0,1);
-          drawSprite(s.forest,innerWidth-w/2-screen.left,y,w,h,0,op,1,1);
-        }
-      }
-    }
-    if(s.winter&&top){
-      for(const bulb of s.bulbs){
-        const r=bulb.getBoundingClientRect();if(!r.width)continue;
-        const cs=getComputedStyle(bulb),sprite=s.bulbTextures.get(cs.color);
-        if(!sprite)continue;
-        drawSprite(sprite.texture,r.left+r.width/2-screen.left+sprite.w/2-sprite.anchorX,
-          r.top+r.height/2-screen.top+sprite.h/2-sprite.anchorY,sprite.w,sprite.h,0,number(cs.opacity,1));
-      }
-    }
-    gl.disable(gl.BLEND);
-  }
-  function presentScene(){
-    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
-    gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);bind(lens);
-    shape(lens,viewW/2,viewH/2,viewW,viewH);tex(lens,"uScene",target,0);
-    draw();
-  }
-  function render(force=false){
-    if(disabled||preparing||!scene||document.hidden||contrast.matches||transparency.matches||forced.matches)return;
-    const hr=hero.getBoundingClientRect();
-    if(hr.bottom<=0||hr.top>=innerHeight){wasVisible=false;root.classList.remove("nx-gpu-top");root.style.setProperty("--nx-gpu-visible-bottom","0px");return;}
-    wasVisible=true;
-    const offset=Math.max(0,-hr.top);
-    const top=scrollY<=30&&hr.bottom>=Math.min(innerHeight,80);
-    // Keep framebuffer size fixed through scrolling; hero overflow clips its
-    // bottom, and the original winter forest is shown outside the hero.
-    canvas.hidden=false;canvas.style.transform="translate3d(0,"+offset+"px,0)";
-    try{
-      resizeBuffer(hero.clientWidth,innerHeight);
-      const screen=canvas.getBoundingClientRect();
-      const now=performance.now(),key=[canvas.width,canvas.height,sceneW,sceneH,screen.left.toFixed(2),screen.top.toFixed(2),offset.toFixed(2),top,innerWidth,innerHeight].join("/");
-      // The glass engine gets the identical, retained decorative frame. At
-      // rest neither renderer works. Repaint background only on actual layout,
-      // viewport or theme change; the original UI springs animate independently.
-      if(force||key!==lastSceneKey||!lastSceneAt){
-        renderScene(scene,hr,screen,offset,top);
-        lastSceneAt=now;lastSceneKey=key;sceneVersion++;
-        if(validatedScene!==scene){
-          const sample=new Uint8Array(4);gl.readPixels(Math.floor(sceneW/2),Math.floor(sceneH/2),1,1,gl.RGBA,gl.UNSIGNED_BYTE,sample);
-          if(gl.getError()!==gl.NO_ERROR||sample[3]!==255||sample[0]+sample[1]+sample[2]<5)throw Error("scene frame");
-          validatedScene=scene;
-        }
-        presentScene();
-      }
-      root.style.setProperty("--nx-gpu-visible-bottom",clamp(hr.bottom,0,innerHeight)+"px");
-      root.classList.toggle("nx-gpu-top",top);
-      root.classList.add("nx-gpu-active");dirty=false;
-      document.dispatchEvent(new CustomEvent("nx-scene-frame",{detail:{canvas,screen,top,version:sceneVersion}}));
-    }catch{stop();}
-  }
-  function loop(now){
-    frame=0;
-    if(disabled||preparing||!scene||document.hidden)return;
-    if(contrast.matches||transparency.matches||forced.matches){showDOM();return;}
-    const hr=hero.getBoundingClientRect(),visible=hr.bottom>0&&hr.top<innerHeight;
-    if(!visible){if(wasVisible)render();return;}
-    const interactive=now<interactiveUntil;
-    if(dirty||interactive){lastFrame=now;render();}
-    if(interactive||dirty)schedule();
-  }
-  function schedule(){if(!frame&&!disabled&&!preparing&&scene&&!document.hidden)frame=requestAnimationFrame(loop);}
-  function update(){dirty=true;schedule();}
-  function interaction(){interactiveUntil=performance.now()+700;update();}
-  function rebuild(){clearTimeout(resizeTimer);resizeTimer=setTimeout(prepare,110);}
-  function layoutChanged(){
-    // Safari's URL-bar height changes frequently on scroll. If the hero's
-    // CSS size is unchanged, only resize/repaint the output buffer, not the
-    // static source textures.
-    if(!scene||hero.clientWidth!==scene.w||hero.clientHeight!==scene.h)rebuild();
-    else update();
-  }
-  const observer=new ResizeObserver(layoutChanged);
-  observer.observe(hero);
-  addEventListener("resize",layoutChanged);addEventListener("scroll",update,{passive:true});
-  document.addEventListener("visibilitychange",()=>{lastFrame=0;update();});
-  const header=document.querySelector(".site-header");
-  header?.addEventListener("pointerdown",interaction,{passive:true});
-  header?.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType!=="mouse")interaction();},{passive:true});
-  header?.addEventListener("pointerup",interaction,{passive:true});
-  header?.addEventListener("click",interaction,{passive:true});
-  new MutationObserver(()=>{const winter=root.classList.contains("winter");if(scene&&winter!==scene.winter&&pendingWinter!==winter){pendingWinter=winter;prepare();}})
-    .observe(root,{attributes:true,attributeFilter:["class"]});
-  for(const q of [contrast,transparency,forced])q.addEventListener?.("change",()=>{if(q.matches)showDOM();else prepare();});
-  motion.addEventListener?.("change",update);
-  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();});
-  document.addEventListener("nx-lens-unavailable",stop,{once:true});
-  addEventListener("pageshow",()=>{lastFrame=0;update();});
-  document.fonts?.ready.then(()=>prepare())||prepare();
+  function rebuild(){clearTimeout(rebuildTimer);rebuildTimer=setTimeout(prepare,100);}
+  new ResizeObserver(()=>{const key=hero.clientWidth+'x'+hero.clientHeight+'/'+root.classList.contains('winter');if((!scene||scene.w!==hero.clientWidth||scene.h!==hero.clientHeight)&&key!==pending)rebuild();}).observe(hero);
+  new MutationObserver(()=>{if((scene?.winter??false)!==root.classList.contains('winter')&&pending!==hero.clientWidth+'x'+hero.clientHeight+'/'+root.classList.contains('winter'))rebuild();}).observe(root,{attributes:true,attributeFilter:['class']});
+  for(const m of [contrast,transparency,forced])m.addEventListener('change',()=>{if(accessible()){generation++;native();}else rebuild();});addEventListener('resize',rebuild,{passive:true});addEventListener('scroll',()=>root.classList.toggle('nx-gpu-top',!!scene&&!canvas.hidden&&scrollY<=30),{passive:true});
+  canvas.addEventListener('contextlost',()=>{generation++;native();});canvas.addEventListener('contextrestored',rebuild);document.fonts?.ready.then(()=>prepare())||prepare();
 })();

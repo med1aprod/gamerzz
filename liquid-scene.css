@@ -5,8 +5,8 @@
 .nx-gpu-active .hero{isolation:isolate;background:#070d1d}
 .nx-gpu-active .hero::before,.nx-gpu-active .hero::after,
 .nx-gpu-active .hero .ribbons,.nx-gpu-active .hero .ornaments{visibility:hidden!important}
-.nx-gpu-active .forest{clip-path:inset(var(--nx-gpu-visible-bottom,100%) 0 0 0)}
-.nx-gpu-active.nx-gpu-top .festoon{visibility:hidden!important}
+.nx-gpu-active.winter .hero{isolation:auto;background:none}
+.nx-gpu-active.winter .nx-gpu-scene{z-index:-3}
 /* The shared GPU scene already applies the refraction. Avoid a second
    expensive native backdrop pass on top of it while keeping real DOM text.
    The navigation menu retains a modest local dimming veil for readability. */
@@ -24,7 +24,6 @@
   .nx-gpu-active .hero::before,.nx-gpu-active .hero::after,
   .nx-gpu-active .hero .ribbons,.nx-gpu-active .hero .ornaments{visibility:visible!important}
   .nx-gpu-active .forest{clip-path:none}
-  .nx-gpu-active.nx-gpu-top .festoon{visibility:visible!important}
 }
 /* Bilal's actual WebGL2 surface is behind the original accessible DOM labels. */
 .nx-bilal-canvas{position:absolute;pointer-events:none;z-index:-1;display:block;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
@@ -33,3 +32,12 @@
 .nx-bilal-ready:before,.nx-bilal-ready:after{background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .nx-bilal-ready.site-header:before,.nx-bilal-ready.site-header:after{display:none!important}
 .nx-bilal-ready.nav-links.open{background:transparent!important}
+/* The CPU sampler's rim is vector, so it remains clean on high-DPI displays
+   even when the small optical buffer is adaptively downscaled. */
+.nx-cpu-ready{border-color:rgba(207,233,251,.34)!important;border-top-color:rgba(236,250,255,.62)!important;border-bottom-color:rgba(195,225,249,.31)!important}
+.nx-cpu-ready:is(.site-header,.lens,.ny-clock,.nx-droplet)::after{
+  display:block!important;content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:.65px;
+  background:linear-gradient(148deg,rgba(255,255,255,.62),rgba(226,247,255,.10) 23%,transparent 46%,rgba(181,219,251,.12) 76%,rgba(241,251,255,.46))!important;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
