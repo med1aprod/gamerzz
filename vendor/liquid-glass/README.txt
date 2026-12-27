@@ -1,0 +1,3 @@
+Liquid Glass UI — Bilal Abdullah Gürşen (MIT License).
+Source: https://github.com/bilalgursen/liquid-glass/blob/2107a389cc0afecacc98e94c3ebb935123eea4d9/src/components/liquid-glass/engine.ts
+The included engine.js is that source compiled to ordinary JavaScript with Node's module.stripTypeScriptTypes({mode:'transform'}), no runtime dependencies. The GLSL optics, springs, lighting and renderer are the original engine. See LICENSE. The Nexus adapter only supplies actual public decorative scene pixels, geometry, material parameters and HTML semantics. No external runtime requests or user content capture.

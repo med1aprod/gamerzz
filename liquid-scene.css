@@ -1,0 +1,35 @@
+/* The GPU canvas replaces only the homepage's decorative rendering.
+   DOM content, labels and all navigation semantics remain unchanged. */
+.nx-gpu-scene{position:absolute;top:0;left:0;width:100%;height:100vh;pointer-events:none;z-index:-1;display:block}
+.nx-gpu-scene[hidden]{display:none!important}
+.nx-gpu-active .hero{isolation:isolate;background:#070d1d}
+.nx-gpu-active .hero::before,.nx-gpu-active .hero::after,
+.nx-gpu-active .hero .ribbons,.nx-gpu-active .hero .ornaments{visibility:hidden!important}
+.nx-gpu-active .forest{clip-path:inset(var(--nx-gpu-visible-bottom,100%) 0 0 0)}
+.nx-gpu-active.nx-gpu-top .festoon{visibility:hidden!important}
+/* The shared GPU scene already applies the refraction. Avoid a second
+   expensive native backdrop pass on top of it while keeping real DOM text.
+   The navigation menu retains a modest local dimming veil for readability. */
+.nx-gpu-active .hero :is(.lens,.ny-clock),
+.nx-gpu-active.nx-gpu-top .site-header::before,
+.nx-gpu-active.nx-gpu-top .site-header .nx-droplet,
+.nx-gpu-active.nx-gpu-top .site-header .nav-links.open{
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+@media(max-width:1080px){
+  .nx-gpu-active.nx-gpu-top .nav-links.nx-draggable.open{background-color:rgba(3,12,29,.33)}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  .nx-gpu-scene{display:none!important}
+  .nx-gpu-active .hero::before,.nx-gpu-active .hero::after,
+  .nx-gpu-active .hero .ribbons,.nx-gpu-active .hero .ornaments{visibility:visible!important}
+  .nx-gpu-active .forest{clip-path:none}
+  .nx-gpu-active.nx-gpu-top .festoon{visibility:visible!important}
+}
+/* Bilal's actual WebGL2 surface is behind the original accessible DOM labels. */
+.nx-bilal-canvas{position:absolute;pointer-events:none;z-index:-1;display:block;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+.nx-bilal-canvas[hidden]{display:none!important}
+.nx-bilal-ready{isolation:isolate;background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
+.nx-bilal-ready:before,.nx-bilal-ready:after{background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nx-bilal-ready.site-header:before,.nx-bilal-ready.site-header:after{display:none!important}
+.nx-bilal-ready.nav-links.open{background:transparent!important}
