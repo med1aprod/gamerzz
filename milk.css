@@ -60,11 +60,17 @@
 .nx-orb-list :focus-visible{outline:2px solid #a6e6ff;outline-offset:-3px}
 .nx-milk-floor{position:fixed;inset:0;pointer-events:none}
 body.nx-source-floor::before{display:none!important}
-.nx-milk-picture{position:absolute;top:0;left:0;width:100%;display:none;pointer-events:none;z-index:-1;object-fit:fill}
+.nx-milk-picture{position:absolute;top:0;left:0;width:100%;display:none;pointer-events:none;z-index:-2;object-fit:fill}
 .nx-gpu-active .nx-milk-picture{display:block}
-.nx-gpu-active.winter .nx-milk-picture{z-index:-3}
-/* Only a bevel samples the shared decoration; the middle remains the live page. */
-.nx-milk-copy .nx-rail .lg-pane>.lg-view>.lg-bent{padding:9px;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor}
+.nx-gpu-active.winter .nx-milk-picture{z-index:-4}
+/* A copied decoration is an optical source only, under the real artwork.
+   On copy-only browsers the refracted picture is limited to the bevel, never
+   an opaque duplicate across the text and centre of a card. */
+.nx-milk-copy :is(.nx-rail,.nx-milk-native) .lg-pane>.lg-view>.lg-bent{padding:10px!important;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor}
+.nx-with-rail .hero{isolation:isolate}
+.nx-with-rail .hero>.shell{position:relative;z-index:1}
+.nx-with-rail .below{position:relative;z-index:2}
+
 @media(min-width:761px) and (min-height:461px){.nx-with-rail body.chat{padding-top:22px;padding-left:var(--nx-tray)}}
 @media(max-width:760px),(max-height:460px){
  .nx-with-rail body.chat{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
@@ -106,5 +112,9 @@ body.nx-source-floor::before{display:none!important}
 
 /* The closed elements share material; expanded text needs just enough darkening
    to stay legible over the site's large wordmark. Keep the optical rim intact. */
-.nx-orb[data-lg-open]>.lg-pane .lg-tint{background:rgba(15,26,43,.62)!important}
+.nx-orb>.lg-pane .lg-tint{background:rgba(15,26,43,calc(.33 + .29 * var(--nx-glass-progress,0)))!important}
 .nx-orb-list :is(a,button){text-shadow:0 1px 5px #020713,0 0 2px #020713}
+
+/* Holding a glass navigation/card control should not summon a second
+   WebKit link-preview (which can itself show the full page artwork). */
+@media(pointer:coarse){.nx-milk-surface:is(a,button),.nx-milk-surface :is(a,button){-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}}

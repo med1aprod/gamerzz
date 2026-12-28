@@ -1,6 +1,6 @@
 /* The project's ordinary links remain the navigation; the reference library
  * only paints the small rail. No field, page snapshot, audio or off-site code. */
-import {glass,config} from './vendor/millkivey/liquid-glass.mjs';
+import {glass,config} from './vendor/millkivey/liquid-glass.mjs?v=2';
 const header=document.querySelector('.site-header'), old=header?.querySelector('#menu'), trigger=header?.querySelector('.menu-toggle');
 if(header && old && trigger) init();
 function init(){
@@ -46,7 +46,7 @@ function init(){
   addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
   // A cloned canvas is blank. In copy-engine browsers share one decoded image
   // of our own decorative artwork only. No page, text or form rasterization.
-  let image=null, token=0, floor=null;
+  let image=null, token=0, floor=null, railNeedsSource=false;
   function ground(){
     if(floor||document.querySelector('.hero'))return floor;
     const c=getComputedStyle(document.body,'::before');if(c.display==='none'||c.backgroundImage==='none')return null;
@@ -64,7 +64,12 @@ function init(){
       const url=await new Promise((ok,no)=>{const a=new FileReader();a.onload=()=>ok(a.result);a.onerror=no;a.readAsDataURL(blob)});
       const next=new Image();next.className='nx-milk-picture';next.alt='';next.inert=true;next.setAttribute('aria-hidden','true');next.src=url;await next.decode();
       if(generation!==token||!c.isConnected||c.hidden||access.matches)return;next.style.height=c.style.height;
-      if(image)image.replaceWith(next);else c.after(next);image=next;document.documentElement.classList.add('nx-milk-copy');optics();
+      if(image){image.style.height=next.style.height;image.src=url;}
+      else {image=next;c.after(image);railNeedsSource=true;}
+      document.documentElement.classList.add('nx-milk-copy');
+      // Keep the live Menu and Tabs instance across browser-toolbar / scene resizes.
+      if(railNeedsSource&&down===null){ctrl?.set({source:image});railNeedsSource=false;}
+      schedulePanels();
     }catch{ /* Native links + readable material remain fully usable. */ }
   }
   function optics(){
@@ -73,7 +78,7 @@ function init(){
     const source=config.engine==='copy'?(image||ground()):document.querySelector('.nx-gpu-scene:not([hidden])');
     const options={source,profile:'soft',blur:compact.matches?1.45:.6,depth:16,bezel:12,gap:5,saturate:1.04,rainbow:0,shine:.45,light:340,tint:'rgba(15,26,43,.33)'};
     if(compact.matches)ctrl=glass(rail,{...options,type:'tabs',drop:{kind:'loupe',frost:0,grow:.085,wide:1.04,zoom:1.05,stretch:.65,rainbow:.12,rush:1.15,speed:22,depth:3.8,bezel:18}});
-    menu=glass(other,{...options,type:'menu',depth:16,bezel:12});
+    menu=glass(other,{...options,type:'menu',source:null,depth:16,bezel:12});
     schedulePanels();
 
   }
@@ -92,18 +97,18 @@ function init(){
     updates=setTimeout(()=>{if(down!==null||performance.now()-lastScroll<170){schedulePanels();return}panels();},125);
   }
   function panels(){
-    const source=config.engine==='copy'?(image||ground()):document.querySelector('.nx-gpu-scene:not([hidden])');
+    const sourceFor=e=>config.engine==='copy'?(e.closest('.hero')?(image||null):ground()):document.querySelector('.nx-gpu-scene:not([hidden])');
     let choices=access.matches?[]:[...shown].filter(e=>e.isConnected&&e.offsetWidth&&e.offsetHeight&&e.offsetWidth*e.offsetHeight<=300000).sort((a,b)=>{
       const priority=e=>e.matches('.ny-clock,.dock,.actions .lens')?0:1,dist=e=>Math.abs(e.getBoundingClientRect().top-innerHeight*.45);
       return priority(a)-priority(b)||dist(a)-dist(b);
     }).slice(0,compact.matches?2:3);
     let area=0;choices=choices.filter(e=>{const a=e.offsetWidth*e.offsetHeight;if(area+a>(compact.matches?110000:240000)&&area>0)return false;area+=a;return true;});
     for(const e of mounted){if(!choices.includes(e)){glass.remove(e);e.classList.remove('nx-milk-native');mounted.delete(e);}}
-    for(const e of choices){const size=Math.min(e.offsetHeight,e.offsetWidth),tint=e.matches('.nai-composer')?'rgba(15,26,43,.38)':'rgba(15,26,43,.09)';
+    for(const e of choices){const source=sourceFor(e);const size=Math.min(e.offsetHeight,e.offsetWidth),tint=e.matches('.nai-composer')?'rgba(15,26,43,.38)':'rgba(15,26,43,.09)';
       if(!mounted.has(e)){
         e.classList.add('nx-milk-native');glass(e,{source,type:'panel',profile:'soft',depth:Math.min(17,size*.24),bezel:Math.min(18,size*.23),gap:5,blur:.35,saturate:1.04,contrast:1,bright:1,shine:.42,light:340,rainbow:0,tint});
         mounted.add(e);
-      }else if(config.engine==='copy'&&source)glass.get(e)?.set({source});
+      }else if(config.engine==='copy'&&glass.get(e)?.own?.source!==source)glass.get(e)?.set({source});
     }
   }
   if(window.IntersectionObserver){
@@ -113,11 +118,11 @@ function init(){
   more.addEventListener('click',()=>{if(!menu){list.hidden=!list.hidden;more.setAttribute('aria-expanded',!list.hidden);if(!list.hidden)list.querySelector('a[href],button')?.focus();}});
   document.addEventListener('keydown',e=>{if(!menu&&e.key==='Escape'&&!list.hidden){list.hidden=true;more.setAttribute('aria-expanded','false');more.focus();}});
   document.addEventListener('pointerdown',e=>{if(!menu&&!list.hidden&&!other.contains(e.target)){list.hidden=true;more.setAttribute('aria-expanded','false');}});
-  rail.addEventListener('pointerdown',e=>{down=e.pointerId},{capture:true});
-  const cancel=(e)=>{if(down===null)return;window.dispatchEvent(new PointerEvent('pointercancel',{pointerId:down}));down=null;};
-  window.addEventListener('pointerup',e=>{if(down!==e.pointerId)return;const r=rail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cancel(e);down=null;},{capture:true});
+  window.addEventListener('pointerdown',e=>{if(e.target.closest?.('.nx-rail,.nx-orb,.nx-milk-surface'))down=e.pointerId;},{capture:true});
+  const cancel=(e)=>{if(down===null)return;const id=down;down=null;window.dispatchEvent(new PointerEvent('pointercancel',{pointerId:id}));};
+  window.addEventListener('pointerup',e=>{if(down!==e.pointerId)return;const r=rail.getBoundingClientRect();if(ctrl?.p?.id===e.pointerId&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))cancel(e);down=null;if(railNeedsSource&&image){ctrl?.set({source:image});railNeedsSource=false;}schedulePanels();},{capture:true});
   window.addEventListener('keydown',e=>{if(e.key==='Escape')cancel(e);});
-  window.addEventListener('pointercancel',e=>{if(e.pointerId===down)down=null;},{capture:true});
+  window.addEventListener('pointercancel',e=>{if(e.pointerId===down){down=null;schedulePanels()}},{capture:true});
   compact.addEventListener('change',()=>{if(menu){glass.remove(other);menu=null;}syncLayout();optics()});
   access.addEventListener('change',optics);
   (document.fonts?.ready||Promise.resolve()).then(optics);

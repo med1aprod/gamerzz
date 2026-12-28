@@ -3013,12 +3013,19 @@ var Pane = class {
       return setBackdrop(this.view, "none");
     }
     const source = this.way === "copy" && sourceOf(this.el, o.source);
-    if (source) return this.reflect(source, f2);
+    if (source) {
+      // Nexus: the centre is the live page, only the separately masked bevel uses a copied optical source.
+      if (this.el.matches(".nx-milk-native,.nx-rail")) setBackdrop(this.view, filterCss(f2, ""));
+      return this.reflect(source, f2);
+    }
+    if (this.el.matches(".nx-milk-native,.nx-rail") && this.mirror) {
+      this.mirror.destroy(); this.bent?.remove(); this.mirror = this.bent = null;
+    }
     setBackdrop(this.view, k === 0 ? "none" : filterCss(this.frost(f2), this.way === "live" && this.lens ? this.lens.url : ""));
   }
   // With nothing to bend, clear glass would be an empty frame. Frost takes its place.
   frost(f2) {
-    return this.way === "live" ? f2 : { ...f2, blur: Math.max(f2.blur, 8 * f2.amount) };
+    return this.way === "live" || this.el.matches(".nx-orb,.nx-rail,.nx-milk-native") ? f2 : { ...f2, blur: Math.max(f2.blur, 8 * f2.amount) };
   }
   reflect(source, f2) {
     var _a, _b;
@@ -7367,6 +7374,11 @@ var Menu = class extends Pane {
       if (b) b = { ...b, x: b.x + x.x, y: b.y + y.x };
     }
     this.melt = { a, b, soft: soft2 };
+    // Nexus: one material follows the same spring as the morph, in both directions.
+    if (this.el.classList.contains("nx-orb")) {
+      const progress = part2(p.x).toFixed(3);
+      if (progress !== this.nxProgress) this.el.style.setProperty("--nx-glass-progress", this.nxProgress = progress);
+    }
     if (this.over) this.veil();
     const list2 = b && outline(a, b, soft2), path = (down2, wide) => b ? trace(list2, -area.x, down2 - area.y, wide) : round3({ ...a, w: a.w + wide * 2, r: a.r + wide }, -area.x, down2 - area.y), d = path(0, 0);
     if (d !== this.drawn) {
@@ -7380,7 +7392,12 @@ var Menu = class extends Pane {
       const c2 = b && p.x < 0.35 ? b : a;
       Object.assign(this.cast.style, box, c2 === a ? null : { left: c2.x - c2.w / 2 - area.x + "px", top: c2.y - c2.h / 2 - area.y + "px", width: c2.w + "px", height: c2.h + "px", borderRadius: c2.r + "px" });
       this.cast.style.setProperty("--lg-far", part2(p.x).toFixed(3));
-      if (!this.lens) Object.assign(this.view.style, box);
+      if (!this.lens) {
+        // Copy-only WebKit has no live SVG refraction; the native backdrop still
+        // follows the ENTIRE shape, including the bridge between the two lobes.
+        if (this.el.classList.contains("nx-orb") && b) Object.assign(this.view.style, {left:"0",top:"0",width:"100%",height:"100%",borderRadius:"0",clipPath:`path("${d}")`});
+        else Object.assign(this.view.style, box, {clipPath:"none"});
+      }
       (_b = this.bed) == null ? void 0 : _b.soon();
     }
     const t = p.x, w = turned.x, put = (e, dx, dy, sx, sy, seen, blur) => {
