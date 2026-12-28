@@ -71,3 +71,40 @@ body.nx-source-floor::before{display:none!important}
  .nx-with-rail body.chat:has(textarea:focus){padding-bottom:5px}
  .nx-with-rail body:has(:is(input:not([type=hidden]),textarea,[contenteditable=true]):focus) .nx-rail-frame{visibility:hidden;pointer-events:none}
 }
+
+/* One genuine reference menu, not a second rail: the original logo is its key. */
+@media(min-width:761px) and (min-height:461px){
+ .nx-with-rail .site-header.nx-rail-frame.nx-logo-only{inset:23px auto auto max(26px,env(safe-area-inset-left));translate:none;max-width:none;z-index:31}
+ .nx-logo-only>.nx-orb{width:72px;height:72px;margin:0;border-radius:32px}
+ .nx-logo-only>.nx-orb>.nx-orb-list{top:0;left:0;right:auto;bottom:auto;width:220px;max-height:calc(100dvh - 45px);padding:7px;overscroll-behavior:contain}
+ .nx-logo-only .nx-orb-list :is(a,button){min-height:36px}
+ .nx-logo-mark.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;letter-spacing:.5px;font:800 9px/1 system-ui;margin:0;color:#eaf2ff}
+ .nx-logo-mark.brand img{width:42px;height:39px;margin:0;object-fit:contain}
+ .nx-logo-mark.brand::after{top:-8px;left:-4px;width:33px;height:24px}
+ .nx-with-rail .hero>.shell{padding-top:96px}
+ .nx-with-rail .hero-copy{margin:0 0 auto;padding-top:0;padding-bottom:43px}
+ .nx-with-rail body:not(.index,.chat)>main,.nx-with-rail .stage{padding-top:102px}
+ .nx-with-rail body.chat{padding-top:98px}
+ .nx-logo-only .nx-orb-list :is(a,button) svg{width:20px;height:20px;flex-shrink:0}
+}
+.nx-logo-only .nx-rail[hidden],.nx-logo-only>.brand[hidden]{display:none!important}
+.nx-orb,.nx-rail{--glass-accent:#e9fbff;background:rgba(15,26,43,.33)}
+@media(max-width:760px),(max-height:460px){
+ .site-header.nx-rail-frame{gap:6px}
+ .nx-rail{flex:0 1 auto;padding:5px}
+ .nx-orb{width:calc(clamp(47px,15.2vw,65px) + 10px);height:62px;border-radius:34px;margin:0}
+ .nx-rail :is(a,button){min-height:52px}
+ .nx-orb>:first-child{gap:3px}
+ .nx-orb-list .nx-mobile-home{display:flex}
+}
+.nx-with-rail .nx-milk-surface:not(.lg-host){background-color:rgba(15,26,43,.09)!important;background-image:none!important;--nx-optics:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nx-with-rail .nx-milk-surface.lg-host{--nx-optics:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+.nx-with-rail .nx-milk-surface.lg-host::after{background:none!important;box-shadow:none!important}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce),(forced-colors:active){
+ .nx-with-rail .nx-milk-surface:not(.lg-host){background:#101f39!important;box-shadow:none!important}
+}
+
+/* The closed elements share material; expanded text needs just enough darkening
+   to stay legible over the site's large wordmark. Keep the optical rim intact. */
+.nx-orb[data-lg-open]>.lg-pane .lg-tint{background:rgba(15,26,43,.62)!important}
+.nx-orb-list :is(a,button){text-shadow:0 1px 5px #020713,0 0 2px #020713}

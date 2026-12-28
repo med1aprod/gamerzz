@@ -225,7 +225,7 @@
     el.style.setProperty("--nx-optics","url(#"+rec.id+") saturate(104%)");
     el.classList.add("nx-mapped");
   }
-  if(nativeMaps&&window.ResizeObserver) {
+  if(nativeMaps&&window.ResizeObserver&&!document.body.hasAttribute('data-nx-rail')) {
     const watched=new WeakSet();
     const ro=new ResizeObserver(entries=>entries.forEach(({target})=>build(target)));
     const io=window.IntersectionObserver&&new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
@@ -250,7 +250,7 @@
   }
   let last, hoverFrame=0;
   document.addEventListener("pointermove",e=>{
-    if(motion.matches||(e.pointerType!=="mouse"&&!e.buttons))return;
+    if(motion.matches||(e.pointerType!=="mouse"&&!e.buttons)||e.target.closest?.('.nx-milk-surface,.nx-rail-frame'))return;
     const el=e.target.closest?.(reactive);
     if(el!==last&&last){last.style.removeProperty("--shine-x");last.style.removeProperty("--shine-y");}
     last=el;cancelAnimationFrame(hoverFrame);

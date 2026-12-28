@@ -16,19 +16,34 @@ function init(){
   const rail=document.createElement('nav');rail.className='nx-rail';rail.setAttribute('aria-label','Разделы Nexus RP');
   const more=document.createElement('button');more.type='button';more.className='nx-rail-more';more.setAttribute('aria-label','Ещё разделы');more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-controls','nx-sections');
   const label=(el,txt,path)=>{el.replaceChildren();el.insertAdjacentHTML('beforeend',svg(path));const tag=document.createElement('span');tag.textContent=txt;el.append(tag);};
-  items.forEach(([u,t,p])=>{const a=byPath(u);label(a,t,p);a.draggable=false;rail.append(a);});
-  label(more,'Ещё','M5.5 11.7a.8.8 0 1 0 .1 0M12 11.7a.8.8 0 1 0 .1 0M18.5 11.7a.8.8 0 1 0 .1 0');
-  const other=document.createElement('div');other.className='nx-orb';other.dataset.glass='menu';
+  const allLinks=[...old.querySelectorAll('a[href]')];
+  const direct=items.map(([u,t,path])=>{const a=byPath(u);label(a,t,path);a.draggable=false;return a});
+  const mobileLabel=()=>label(more,'Ещё','M5.5 11.7a.8.8 0 1 0 .1 0M12 11.7a.8.8 0 1 0 .1 0M18.5 11.7a.8.8 0 1 0 .1 0');
+  const other=document.createElement('div');other.className='nx-orb';
   const list=document.createElement('div');list.id='nx-sections';list.className='nx-orb-list';list.hidden=true;
   const brand=header.querySelector('.brand'),theme=header.querySelector('.winter-switch'),home=document.createElement('a');
   home.className='nx-mobile-home';home.href='/';home.textContent='Nexus RP · Главная';
   const compact=matchMedia('(max-width:760px),(max-height:460px)');
-  const syncHome=()=>{if(compact.matches)list.prepend(home);else home.remove()};
-  syncHome();Array.from(old.querySelectorAll('a[href]')).forEach(a=>list.append(a));
-  if(theme){let l=document.createElement('span');l.textContent='Новогодний стиль';theme.append(l);list.append(theme);}
-  more.setAttribute('aria-haspopup','menu');other.append(more,list);old.hidden=trigger.hidden=true;
-  header.prepend(rail,other);if(brand)header.prepend(brand);header.classList.add('nx-rail-frame');document.documentElement.classList.add('nx-with-rail');
+  const syncLayout=()=>{
+    const small=compact.matches;
+    header.classList.toggle('nx-logo-only',!small);rail.hidden=!small;
+    home.remove();
+    if(small){mobileLabel();more.setAttribute('aria-label','Ещё разделы');list.append(home);direct.forEach(a=>rail.append(a));}
+    else{
+      const logo=document.createElement('span');logo.className='brand nx-logo-mark';
+      if(brand)logo.replaceChildren(...Array.from(brand.childNodes,n=>n.cloneNode(true)));else logo.textContent='Nexus RP';
+      more.replaceChildren(logo);more.setAttribute('aria-label','Nexus RP — разделы сайта');
+    }
+    for(const a of allLinks){if(!small||!direct.includes(a))list.append(a);}
+    if(theme)list.append(theme);
+  };
+  if(theme){let l=document.createElement('span');l.textContent='Новогодний стиль';theme.append(l);}
+  more.setAttribute('aria-haspopup','menu');other.append(more,list);old.hidden=trigger.hidden=true;if(brand)brand.hidden=true;
+  header.prepend(rail,other);header.classList.add('nx-rail-frame');document.documentElement.classList.add('nx-with-rail');syncLayout();
   const access=matchMedia('(prefers-contrast: more),(prefers-reduced-transparency: reduce),(forced-colors: active)');let ctrl,menu,down=null;
+  const surfaceSelector='.ny-clock,.lens,.nx-glass,.glass,.card,.feat,.faq-item,.elite,.nai-composer,.nx-member';
+  const surfaces=new Set(),shown=new Set(),mounted=new Set();let updates=0,watch,lastScroll=-Infinity;
+  addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
   // A cloned canvas is blank. In copy-engine browsers share one decoded image
   // of our own decorative artwork only. No page, text or form rasterization.
   let image=null, token=0, floor=null;
@@ -54,20 +69,56 @@ function init(){
   }
   function optics(){
     if(ctrl){glass.remove(rail);ctrl=null;}if(menu){glass.remove(other);menu=null;}
-    if(access.matches){more.setAttribute('aria-expanded','false');list.hidden=true;return;}
+    if(access.matches){more.setAttribute('aria-expanded','false');list.hidden=true;schedulePanels();return;}
     const source=config.engine==='copy'?(image||ground()):document.querySelector('.nx-gpu-scene:not([hidden])');
-    const options={source,blur:.8,depth:20,bezel:12,gap:5,saturate:1.04,rainbow:0,shine:.45,light:340,tint:'rgba(15,26,43,.46)'};
-    ctrl=glass(rail,{...options,type:'tabs',drop:{kind:'loupe',frost:0,grow:1.18,zoom:1.13}});
-    menu=glass(other,{...options,type:'menu',depth:18,blur:1.75,bezel:16,tint:'rgba(12,21,36,.77)'});
+    const options={source,profile:'soft',blur:compact.matches?1.45:.6,depth:16,bezel:12,gap:5,saturate:1.04,rainbow:0,shine:.45,light:340,tint:'rgba(15,26,43,.33)'};
+    if(compact.matches)ctrl=glass(rail,{...options,type:'tabs',drop:{kind:'loupe',frost:0,grow:.085,wide:1.04,zoom:1.05,stretch:.65,rainbow:.12,rush:1.15,speed:22,depth:3.8,bezel:18}});
+    menu=glass(other,{...options,type:'menu',depth:16,bezel:12});
+    schedulePanels();
+
   }
-  more.addEventListener('click',()=>{if(!menu){list.hidden=!list.hidden;more.setAttribute('aria-expanded',!list.hidden);if(!list.hidden)list.querySelector(':not(.nx-mobile-home)')?.focus();}});
+  // Static public glass uses one lens per visible, suitably sized surface.
+  // Never clone page content. Stop expensive old tile/map effects on this layout.
+  function inspectSurfaces(){
+    for(const el of document.querySelectorAll(surfaceSelector)){
+      if(el.closest('.site-header,.popup,.modal-bg,.rule-modal')||surfaces.has(el))continue;
+      if(el.parentElement.closest(surfaceSelector))continue;
+      if(el.matches('html,body')||el.offsetWidth*el.offsetHeight>340000)continue;
+      surfaces.add(el);el.classList.add('nx-milk-surface');watch.observe(el);
+    }
+  }
+  function schedulePanels(){
+    clearTimeout(updates);
+    updates=setTimeout(()=>{if(down!==null||performance.now()-lastScroll<170){schedulePanels();return}panels();},125);
+  }
+  function panels(){
+    const source=config.engine==='copy'?(image||ground()):document.querySelector('.nx-gpu-scene:not([hidden])');
+    let choices=access.matches?[]:[...shown].filter(e=>e.isConnected&&e.offsetWidth&&e.offsetHeight&&e.offsetWidth*e.offsetHeight<=300000).sort((a,b)=>{
+      const priority=e=>e.matches('.ny-clock,.dock,.actions .lens')?0:1,dist=e=>Math.abs(e.getBoundingClientRect().top-innerHeight*.45);
+      return priority(a)-priority(b)||dist(a)-dist(b);
+    }).slice(0,compact.matches?2:3);
+    let area=0;choices=choices.filter(e=>{const a=e.offsetWidth*e.offsetHeight;if(area+a>(compact.matches?110000:240000)&&area>0)return false;area+=a;return true;});
+    for(const e of mounted){if(!choices.includes(e)){glass.remove(e);e.classList.remove('nx-milk-native');mounted.delete(e);}}
+    for(const e of choices){const size=Math.min(e.offsetHeight,e.offsetWidth),tint=e.matches('.nai-composer')?'rgba(15,26,43,.38)':'rgba(15,26,43,.09)';
+      if(!mounted.has(e)){
+        e.classList.add('nx-milk-native');glass(e,{source,type:'panel',profile:'soft',depth:Math.min(17,size*.24),bezel:Math.min(18,size*.23),gap:5,blur:.35,saturate:1.04,contrast:1,bright:1,shine:.42,light:340,rainbow:0,tint});
+        mounted.add(e);
+      }else if(config.engine==='copy'&&source)glass.get(e)?.set({source});
+    }
+  }
+  if(window.IntersectionObserver){
+    watch=new IntersectionObserver(entries=>{for(const r of entries){if(r.isIntersecting)shown.add(r.target);else shown.delete(r.target);}schedulePanels();},{threshold:.03});
+    inspectSurfaces();const roster=document.querySelector('.nx-team-grid');if(roster)new MutationObserver(inspectSurfaces).observe(roster,{childList:true});
+  }
+  more.addEventListener('click',()=>{if(!menu){list.hidden=!list.hidden;more.setAttribute('aria-expanded',!list.hidden);if(!list.hidden)list.querySelector('a[href],button')?.focus();}});
   document.addEventListener('keydown',e=>{if(!menu&&e.key==='Escape'&&!list.hidden){list.hidden=true;more.setAttribute('aria-expanded','false');more.focus();}});
   document.addEventListener('pointerdown',e=>{if(!menu&&!list.hidden&&!other.contains(e.target)){list.hidden=true;more.setAttribute('aria-expanded','false');}});
   rail.addEventListener('pointerdown',e=>{down=e.pointerId},{capture:true});
   const cancel=(e)=>{if(down===null)return;window.dispatchEvent(new PointerEvent('pointercancel',{pointerId:down}));down=null;};
   window.addEventListener('pointerup',e=>{if(down!==e.pointerId)return;const r=rail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cancel(e);down=null;},{capture:true});
   window.addEventListener('keydown',e=>{if(e.key==='Escape')cancel(e);});
-  compact.addEventListener('change',()=>{if(menu){glass.remove(other);menu=null;}syncHome();optics()});
+  window.addEventListener('pointercancel',e=>{if(e.pointerId===down)down=null;},{capture:true});
+  compact.addEventListener('change',()=>{if(menu){glass.remove(other);menu=null;}syncLayout();optics()});
   access.addEventListener('change',optics);
   (document.fonts?.ready||Promise.resolve()).then(optics);
   if(config.engine==='copy' && document.querySelector('.hero')){
