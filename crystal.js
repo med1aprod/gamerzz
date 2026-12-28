@@ -9,7 +9,7 @@
   const active = links.find(a => a.getAttribute("aria-current") === "page");
   // The selector belongs to the navigation rail, not the pointer. The rubber
   // spring follows segment geometry even when the pointer leaves its track.
-  if (active && window.PointerEvent && window.ResizeObserver) {
+  if (!document.body.hasAttribute("data-nx-rail") && active && window.PointerEvent && window.ResizeObserver) {
     const pill = document.createElement("span");
     pill.className = "nx-droplet";
     pill.setAttribute("aria-hidden", "true");
@@ -231,7 +231,7 @@
     const io=window.IntersectionObserver&&new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
       if(isIntersecting){ro.observe(target);build(target);}else ro.unobserve(target);
     }),{rootMargin:"100px"});
-    const bind=el=>{if(watched.has(el)||el.closest(".nx-glass .nx-glass,.glass .glass"))return;watched.add(el);if(io)io.observe(el);else ro.observe(el);};
+    const bind=el=>{if((document.body.hasAttribute('data-nx-rail')&&el.closest('.site-header'))||watched.has(el)||el.closest(".nx-glass .nx-glass,.glass .glass"))return;watched.add(el);if(io)io.observe(el);else ro.observe(el);};
     all(optical).forEach(bind);
     const roster=document.querySelector(".nx-team-grid");
     if(roster)new MutationObserver(changes=>{

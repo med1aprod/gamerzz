@@ -15,7 +15,8 @@ if(hero&&header&&!accessible()) {
   let engine=null,cpu=true,engineTried=false;
   function capableGPU(){try{const c=document.createElement('canvas'),mobile=matchMedia('(pointer:coarse)').matches||innerWidth<=760,g=c.getContext('webgl2',{failIfMajorPerformanceCaveat:!mobile});if(!g)return false;const ext=g.getExtension('WEBGL_debug_renderer_info'),renderer=ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):'';const software=/swiftshader|llvmpipe|software raster|softpipe/i.test(renderer);g.getExtension('WEBGL_lose_context')?.loseContext();return !software;}catch{return false;}}
   function promote(){if(engineTried||accessible())return;engineTried=true;if(!capableGPU())return;try{engine=getGlassEngine();}catch{}if(engine){cpuQuality=Math.min(devicePixelRatio||1,1.5);cpu=false;root.dataset.nxGlassBackend='webgl2';refreshAll=true;stamp++;schedule();}}
-  const views=new Map(),tiles=new Map(),TILE=460,selector='.site-header,.hero .lens,.ny-clock,.site-header .nav-links.open,.site-header .nx-droplet,.site-header .winter-switch,.site-header .nav-discord';
+  const railOnly=document.body.hasAttribute('data-nx-rail');
+  const views=new Map(),tiles=new Map(),TILE=460,selector=railOnly?'.hero .lens,.ny-clock':'.site-header,.hero .lens,.ny-clock,.site-header .nav-links.open,.site-header .nx-droplet,.site-header .winter-switch,.site-header .nav-discord';
   const sourceRoots=[hero.querySelector('.shell'),document.querySelector('main > .below'),document.querySelector('body.index > footer')].filter(Boolean);
   let scene=null,sceneStamp=0,tileIdle=0,tileVersion=0,sceneLayout='',stamp=0,strip=null,stripKey='',stripVersion=0,frame=0,settleTimer=0,interactiveUntil=0,scrollAt=0,lastCpu=0,slow=0,dynamicUntil=0,lastDynamic=0,cpuQuality=Math.min(devicePixelRatio||1,1.25),refreshAll=true;
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -46,10 +47,10 @@ if(hero&&header&&!accessible()) {
     for(const el of hero.querySelectorAll('.lens.nx-bilal-ready,.ny-clock.nx-bilal-ready')){const r=el.getBoundingClientRect();if(r.bottom<=top||r.top>=top+h)continue;const rad=Math.min(r.width/2,r.height/2,parseFloat(getComputedStyle(el).borderTopLeftRadius)||0);ctx.beginPath();ctx.roundRect(r.left+.5,r.top-top+.5,r.width-1,r.height-1,rad);ctx.strokeStyle='rgba(198,230,252,.40)';ctx.lineWidth=1;ctx.stroke();}
     tiles.set(i,{canvas:c,y,w,h});tileVersion++;stripKey='';schedule();
   }
-  function queueTiles(){if(tileIdle||!scene||document.hidden)return;const work=()=>{tileIdle=0;if(performance.now()-scrollAt<180){tileIdle=setTimeout(()=>{tileIdle=0;queueTiles();},180);return;}const i=Math.max(0,Math.floor(scrollY/TILE)),count=Math.ceil(document.documentElement.scrollHeight/TILE),order=[i,i+1,i+2,i-1,...Array.from({length:count},(_,j)=>j)];const missing=order.find(j=>j>=0&&j<count&&!tiles.has(j));if(missing!==undefined){buildTile(missing);queueTiles();}};tileIdle=window.requestIdleCallback?requestIdleCallback(work,{timeout:250}):setTimeout(work,60);}
+  function queueTiles(){if(railOnly||tileIdle||!scene||document.hidden)return;const work=()=>{tileIdle=0;if(performance.now()-scrollAt<180){tileIdle=setTimeout(()=>{tileIdle=0;queueTiles();},180);return;}const i=Math.max(0,Math.floor(scrollY/TILE)),count=Math.ceil(document.documentElement.scrollHeight/TILE),order=[i,i+1,i+2,i-1,...Array.from({length:count},(_,j)=>j)];const missing=order.find(j=>j>=0&&j<count&&!tiles.has(j));if(missing!==undefined){buildTile(missing);queueTiles();}};tileIdle=window.requestIdleCallback?requestIdleCallback(work,{timeout:250}):setTimeout(work,60);}
   // One optical strip over the fixed header. Static public contents are tiled in
   // document coordinates during idle time, so scrolling requires no DOM walk.
-  function refreshStrip(){if(scrollY<=1){strip=null;stripKey='';return;}
+  function refreshStrip(){if(railOnly)return;if(scrollY<=1){strip=null;stripKey='';return;}
     const r=header.getBoundingClientRect(),menu=header.querySelector('.nav-links.open'),m=menu?.getBoundingClientRect();const left=Math.max(0,Math.floor(Math.min(r.left,m?.left??r.left)-20)),top=Math.max(0,Math.floor(Math.min(r.top,m?.top??r.top)-20)),right=Math.min(innerWidth,Math.ceil(Math.max(r.right,m?.right??r.right)+20)),bottom=Math.min(innerHeight,Math.ceil(Math.max(r.bottom,m?.bottom??r.bottom)+22));const width=right-left,height=bottom-top;if(width<2||height<2)return;
     const q=Math.min(devicePixelRatio||1,cpuQuality),key=[left,top,width,height,Math.round(scrollY*2),sceneStamp,tileVersion,Math.round(q*100)].join('/');if(strip&&stripKey===key)return;
     if(!strip){const c=document.createElement('canvas');strip={canvas:c,ctx:c.getContext('2d',{alpha:false,willReadFrequently:true}),layer:document.createElement('canvas')};}
@@ -137,8 +138,8 @@ if(hero&&header&&!accessible()) {
   document.addEventListener('nx-scene-frame',updateSource);
   function scroll(){scrollAt=performance.now();queueTiles();schedule();clearTimeout(settleTimer);settleTimer=setTimeout(()=>{refreshAll=true;stamp++;stripKey='';schedule();},120);}
   addEventListener('scroll',scroll,{passive:true});addEventListener('resize',()=>{refreshAll=true;stamp++;stripKey='';schedule();},{passive:true});
-  const interact=()=>{interactiveUntil=performance.now()+700;schedule();};for(const e of ['pointerdown','pointermove','pointerup','pointercancel','click'])header.addEventListener(e,interact,{passive:true});
-  function animateBehind(target){if(scrollY<=1||motion.matches||!target)return;const a=target.getBoundingClientRect(),b=header.getBoundingClientRect();if(a.bottom>b.top&&a.top<b.bottom&&a.right>b.left&&a.left<b.right){dynamicUntil=performance.now()+650;stripKey='';schedule();}}
+  const interact=()=>{if(railOnly)return;interactiveUntil=performance.now()+700;schedule();};for(const e of ['pointerdown','pointermove','pointerup','pointercancel','click'])header.addEventListener(e,interact,{passive:true});
+  function animateBehind(target){if(railOnly||scrollY<=1||motion.matches||!target)return;const a=target.getBoundingClientRect(),b=header.getBoundingClientRect();if(a.bottom>b.top&&a.top<b.bottom&&a.right>b.left&&a.left<b.right){dynamicUntil=performance.now()+650;stripKey='';schedule();}}
   const clock=document.querySelector('.ny-clock');if(clock)new MutationObserver(()=>animateBehind(clock)).observe(clock,{subtree:true,characterData:true,childList:true});
   hero.addEventListener('animationiteration',e=>animateBehind(e.target));hero.addEventListener('animationstart',e=>animateBehind(e.target));
   const below=document.querySelector('main > .below');if(below)new MutationObserver(()=>{tiles.clear();tileVersion++;stripKey='';queueTiles();}).observe(below,{childList:true,subtree:true});
