@@ -48,10 +48,28 @@ function init(){
   // One glass host behind every tab, including More. The sheet has its own surface only when open.
   old.hidden=trigger.hidden=true; header.classList.add('nx-brand-strip'); dock.append(rail,list);
   header.after(dock); document.documentElement.classList.add('nx-with-rail');
-  let ctrl,down=null;
-  function setOpen(open,focus=false) {
+  let ctrl,down=null,flight=null,returnFrom=null,visualTab=null;
+  const memoryKey='nexus-tab-departed';
+  const actualTab=()=>rail.querySelector('.nx-tab[aria-current="page"],.nx-tab[data-overflow-current]');
+  const tabFor=link=>rail.contains(link)?link:compact.matches&&list.contains(link)?more:null;
+  const tabKey=tab=>tab===more?'@more':tab?keyOf(tab):null;
+  function showLens(tab,instant=false) {
+    visualTab=tab;
+    if(!ctrl)return;
+    const i=ctrl.items.findIndex(t=>t.el===tab);
+    if(i<0){ctrl.drop.lift(false);ctrl.go(-1,true);ctrl.on=-1;ctrl.items.forEach(t=>t.el.removeAttribute('data-lg-on'));return;}
+    ctrl.go(i,instant);
+  }
+  function stopFlight(){
+    if(!flight)return;
+    cancelAnimationFrame(flight.frame);clearTimeout(flight.timer);
+    flight=null;
+  }
+  function setOpen(open,focus=false,keepLens=false) {
     open=!!open&&compact.matches;
+    const changed=list.hidden===open;
     list.hidden=!open; more.setAttribute('aria-expanded',String(open));
+    if(changed&&!keepLens)showLens(open?more:actualTab(),motion.matches);
     if(focus) (open?(list.querySelector('a[aria-current="page"]')||list.querySelector('a[href]')):more)?.focus({preventScroll:true});
   }
   function markRoute() {
@@ -70,7 +88,7 @@ function init(){
     for(const a of links) (compact.matches&&!primary.has(keyOf(a))?list:rail).append(a);
     if(compact.matches){rail.append(more);if(theme)list.append(theme);}
     else {more.remove();if(theme)header.append(theme);}
-    markRoute();
+    markRoute(); visualTab=actualTab();
   }
   syncLayout();
   const surfaceSelector='.ny-clock,.lens,.nx-glass,.glass,.card,.feat,.faq-item,.elite,.nai-composer,.nx-member';
@@ -100,7 +118,7 @@ function init(){
       else {image=next;c.after(image);railNeedsSource=true;}
       document.documentElement.classList.add('nx-milk-copy');
       // Keep the live Menu and Tabs instance across browser-toolbar / scene resizes.
-      if(railNeedsSource&&down===null){ctrl?.set({source:image});railNeedsSource=false;}
+      if(railNeedsSource&&down===null&&!flight){ctrl?.set({source:image});railNeedsSource=false;}
       schedulePanels();
     }catch{ /* Native links + readable material remain fully usable. */ }
   }
@@ -111,7 +129,8 @@ function init(){
     try {
       ctrl=glass(rail,{type:'tabs',source,profile:'soft',depth:15,bezel:12,gap:5,blur:2,saturate:1.13,
         rainbow:0,shine:.51,light:335,tint:'rgba(16,28,47,.57)',
-        drop:{kind:'loupe',frost:0,grow:.08,wide:1.035,zoom:1.07,stretch:.65,rainbow:.12,rush:1.12,speed:22,depth:3.8,bezel:18}});
+        drop:{kind:'loupe',frost:0,grow:.08,wide:1.035,zoom:1.07,stretch:.65,rainbow:.12,rush:1.12,speed:31,depth:3.8,bezel:18}});
+      restoreLens();
     } catch { /* The same native links and a CSS glass selection remain available. */ }
     schedulePanels();
 
@@ -128,7 +147,7 @@ function init(){
   }
   function schedulePanels(){
     clearTimeout(updates);
-    updates=setTimeout(()=>{if(down!==null||performance.now()-lastScroll<170){schedulePanels();return}panels();},125);
+    updates=setTimeout(()=>{if(down!==null||flight||performance.now()-lastScroll<170){schedulePanels();return}panels();},125);
   }
   function panels(){
     const sourceFor=e=>config.engine==='copy'?(e.closest('.hero')?(image||null):ground()):document.querySelector('.nx-gpu-scene:not([hidden])');
@@ -149,16 +168,66 @@ function init(){
     watch=new IntersectionObserver(entries=>{for(const r of entries){if(r.isIntersecting)shown.add(r.target);else shown.delete(r.target);}schedulePanels();},{threshold:.03});
     inspectSurfaces();const roster=document.querySelector('.nx-team-grid');if(roster)new MutationObserver(inspectSurfaces).observe(roster,{childList:true});
   }
-  // The lens may track a press, but an overflow disclosure or an external link
-  // is not a new local route. Keep the current-page marker on the real anchor.
-  function settleRoute(){
-    markRoute();
-    if(ctrl){const i=ctrl.marked();ctrl.go(i,true);}
+  // Preserve native page navigation and browser history. The destination is
+  // requested only after the spring has visibly reached its tab, rather than
+  // unloading the old document during the first frame of the animation.
+  function restoreLens(){
+    if(!ctrl)return;
+    const destination=actualTab();
+    if(returnFrom&&destination){
+      const from=returnFrom==='@more'?(rail.contains(more)?more:null):links.find(a=>keyOf(a)===returnFrom);
+      const oldTab=from&&tabFor(from);returnFrom=null;
+      if(oldTab&&oldTab!==destination&&!motion.matches&&!access.matches){
+        showLens(oldTab,true);
+        requestAnimationFrame(()=>{if(!flight&&list.hidden)showLens(destination);});
+        return;
+      }
+    }
+    showLens(list.hidden?destination:more,true);
   }
-  more.addEventListener('click',e=>{e.stopPropagation();setOpen(list.hidden,e.detail===0);settleRoute();});
+  function finishFlight(task){
+    if(flight!==task)return;
+    stopFlight();
+    // Complete at the actual tab so a fresh document starts at the same place.
+    showLens(task.tab,true);
+    location.assign(task.href);
+  }
+  function navigate(link,tab){
+    stopFlight();
+    const previous=visualTab;
+    setOpen(false,list.contains(link),true);
+    showLens(tab);
+    if(!ctrl||motion.matches||access.matches||!tab||!previous||previous===tab){
+      location.assign(link.href);return;
+    }
+    const task=flight={tab,href:link.href,frame:0,timer:0}, start=performance.now();
+    let settledAt=0;
+    const tick=now=>{
+      if(flight!==task)return;
+      const elapsed=now-start,drop=ctrl?.drop;
+      // Let the lens land after it has moved, but don't wait on network, a
+      // suspended animation frame or a reduced-motion preference indefinitely.
+      if(drop&&drop.left<2.5&&!drop.lifted){
+        if(!settledAt)settledAt=now;
+        if(elapsed>=170&&now-settledAt>=30){finishFlight(task);return;}
+      }else settledAt=0;
+      if(!drop||elapsed>=430){finishFlight(task);return;}
+      task.frame=requestAnimationFrame(tick);
+    };
+    task.frame=requestAnimationFrame(tick);
+    task.timer=setTimeout(()=>finishFlight(task),460);
+  }
+  more.addEventListener('click',e=>{e.stopPropagation();stopFlight();setOpen(list.hidden,e.detail===0);});
   for(const a of links) a.addEventListener('click',e=>{
-    if(a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){e.stopPropagation();settleRoute();}
-    if(list.contains(a))setOpen(false,true);
+    if(e.defaultPrevented)return;
+    if(a.target==='_blank'||a.hasAttribute('download')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0){
+      e.stopPropagation();stopFlight();setOpen(false,list.contains(a));showLens(actualTab());return;
+    }
+    if(a.origin!==location.origin||pathKey(a.pathname)===pathKey(location.pathname)){
+      e.stopPropagation();setOpen(false,false);showLens(actualTab());return;
+    }
+    e.preventDefault();e.stopPropagation();
+    navigate(a,tabFor(a));
   });
   document.addEventListener('pointerdown',e=>{if(!list.hidden&&!dock.contains(e.target))setOpen(false);});
   dock.addEventListener('focusout',e=>{if(!list.hidden && e.relatedTarget && !dock.contains(e.relatedTarget))setOpen(false);});
@@ -172,15 +241,24 @@ function init(){
     if(to>=0){e.preventDefault();nodes[to].focus();}
     else if(e.key==='ArrowUp'&&e.target===more){e.preventDefault();setOpen(true,true);}
   });
-  window.addEventListener('pageshow',()=>{setOpen(false);settleRoute();});
+  window.addEventListener('pagehide',()=>{
+    try {const key=tabKey(flight?.tab||visualTab||actualTab());if(key)sessionStorage.setItem(memoryKey,key);else sessionStorage.removeItem(memoryKey);}catch{}
+    stopFlight();
+  });
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+    setOpen(false,false,true);markRoute();stopFlight();
+    try {returnFrom=sessionStorage.getItem(memoryKey);}catch{}
+    restoreLens();
+  });
   window.addEventListener('pointerdown',e=>{if(e.target.closest?.('.nx-rail,.nx-milk-surface')&&e.isPrimary&&e.button===0)down=e.pointerId;},{capture:true});
   const cancel=(e)=>{if(down===null)return;const id=down;down=null;window.dispatchEvent(new PointerEvent('pointercancel',{pointerId:id}));};
-  window.addEventListener('pointerup',e=>{if(down!==e.pointerId)return;const r=rail.getBoundingClientRect();if(ctrl?.p?.id===e.pointerId&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))cancel(e);down=null;if(railNeedsSource&&image){ctrl?.set({source:image});railNeedsSource=false;}schedulePanels();},{capture:true});
-  window.addEventListener('keydown',e=>{if(e.key==='Escape')cancel(e);});
+  window.addEventListener('pointerup',e=>{if(down!==e.pointerId)return;const r=rail.getBoundingClientRect();if(ctrl?.p?.id===e.pointerId&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))cancel(e);down=null;if(railNeedsSource&&image&&!flight){ctrl?.set({source:image});railNeedsSource=false;}schedulePanels();},{capture:true});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'){cancel(e);if(flight){stopFlight();showLens(actualTab());}}});
   window.addEventListener('pointercancel',e=>{if(e.pointerId===down){down=null;schedulePanels()}},{capture:true});
-  compact.addEventListener('change',()=>{if(ctrl){glass.remove(rail);ctrl=null;}syncLayout();optics()});
-  motion.addEventListener('change',optics);
-  access.addEventListener('change',optics);
+  compact.addEventListener('change',()=>{if(flight){finishFlight(flight);return;}if(ctrl){glass.remove(rail);ctrl=null;}syncLayout();optics()});
+  motion.addEventListener('change',()=>{if(flight)finishFlight(flight);optics();});
+  access.addEventListener('change',()=>{if(flight)finishFlight(flight);optics();});
   (document.fonts?.ready||Promise.resolve()).then(optics);
   if(config.engine==='copy' && document.querySelector('.hero')){
     const canvas=document.querySelector('canvas.nx-gpu-scene:not([hidden])');if(canvas)picture(canvas);
