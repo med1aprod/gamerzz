@@ -1,0 +1,64 @@
+/* A short-lived, homepage-only celebration. The dialog never alters page styles. */
+#nx-ny27 {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  overflow: hidden; color: #f4f6fc; text-align: center;
+  background:
+    radial-gradient(ellipse at 17% 20%, #17365d 0%, transparent 44%),
+    radial-gradient(ellipse at 86% 63%, #312045 0%, transparent 44%),
+    linear-gradient(155deg,#0b152b,#050c1a 62%,#101e34);
+  opacity: 1; transition: opacity .43s ease;
+}
+#nx-ny27[open] { display: grid; place-items: center; z-index: 10000; }
+#nx-ny27::backdrop { background: transparent; }
+#nx-ny27.ny-leave { opacity: 0; }
+#nx-ny27 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#nx-ny27 .ny-copy {
+  position: relative; padding: 1.25rem; max-width: 100%;
+  text-shadow: 0 3px 25px #050b19;
+  animation: ny27-reveal .58s cubic-bezier(.16,.7,.3,1) both;
+}
+#nx-ny27 .ny-kicker {
+  display: flex; justify-content: center; align-items: center; gap: .85rem;
+  color: #e4cba6; font: 700 clamp(9px,1vw,12px)/1.2 Arial,sans-serif;
+  letter-spacing: .19em;
+}
+#nx-ny27 .ny-kicker::before, #nx-ny27 .ny-kicker::after {
+  content: ""; width: 1.8rem; height: 1px; background: #b3a18b;
+}
+#nx-ny27 h2 {
+  font: 700 clamp(22px,4vw,57px)/1 Wide,Arial,sans-serif;
+  letter-spacing: -.045em; margin: clamp(1rem,3vh,2rem) 0 0;
+  color: #f2f4f9; text-transform: none;
+}
+#nx-ny27 h2 em {
+  display: block; padding: .045em .08em .1em 0;
+  font: inherit; font-size: clamp(70px,15vw,180px); line-height: .95;
+  letter-spacing: -.075em; color: #f7d9a7; text-shadow: none;
+  background: linear-gradient(158deg,#fff4e4 12%,#f9dab1 48%,#ca9865 85%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+#nx-ny27 .ny-message {
+  max-width: 30em; margin: clamp(1rem,3vh,1.7rem) auto 0;
+  font: 400 clamp(15px,1.45vw,20px)/1.45 Arial,sans-serif; color: #d5dff0;
+}
+#nx-ny27 .ny-skip {
+  position: absolute; z-index: 1;
+  top: max(12px,env(safe-area-inset-top)); right: max(12px,env(safe-area-inset-right));
+  display: flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 16px;
+  border-radius: 24px; border: 1px solid #c1d1ed43; background: #152137;
+  color: #edf3ff; font: 500 13px/1.2 Arial,sans-serif;
+}
+#nx-ny27 .ny-skip:focus-visible { outline: 2px solid #ffe0aa; outline-offset: 2px; }
+#nx-ny27 .ny-skip span { font-size: 18px; font-weight: 400; }
+@keyframes ny27-reveal { from { opacity: 0; transform: translateY(8px); } }
+@media(max-height:440px) {
+  #nx-ny27 h2 { font-size: 22px; margin-top: 10px; }
+  #nx-ny27 h2 em { font-size: 65px; }
+  #nx-ny27 .ny-message { margin-top: 9px; font-size: 14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #nx-ny27 { transition: opacity .15s ease; }
+  #nx-ny27 .ny-copy { animation: none; }
+  #nx-ny27 canvas { display: none; }
+}
