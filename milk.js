@@ -4,43 +4,75 @@ import {glass,config} from './vendor/millkivey/liquid-glass.mjs?v=2';
 const header=document.querySelector('.site-header'), old=header?.querySelector('#menu'), trigger=header?.querySelector('.menu-toggle');
 if(header && old && trigger) init();
 function init(){
-  const svg=(path)=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
-  const items=[
-    ['/', 'Главная','M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z'],
-    ['/news.html','Новости','M5 4h12v15a1.5 1.5 0 0 0 3 0V8h-3M5 4v15q0 1.5 1.5 1.5H18M8 8h6M8 12h6M8 16h3.5'],
-    ['/team.html','Команда','M3 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M9.5 3.5a3.5 3.5 0 1 0 .01 0M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4.6v1.4'],
-    ['/my/nai','N.AI','m12 3 1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM19 3v3m-1.5-1.5h3']
-  ];
-  const byPath=(path)=>[...old.querySelectorAll('a[href]')].find(a=>a.origin===location.origin&&a.pathname.replace(/\/$/,'')===path.replace(/\/$/,''));
-  if(items.some(([u])=>!byPath(u)))return;
-  const rail=document.createElement('nav');rail.className='nx-rail';rail.setAttribute('aria-label','Разделы Nexus RP');
-  const more=document.createElement('button');more.type='button';more.className='nx-rail-more';more.setAttribute('aria-label','Ещё разделы');more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-controls','nx-sections');
-  const label=(el,txt,path)=>{el.replaceChildren();el.insertAdjacentHTML('beforeend',svg(path));const tag=document.createElement('span');tag.textContent=txt;el.append(tag);};
-  const allLinks=[...old.querySelectorAll('a[href]')];
-  const direct=items.map(([u,t,path])=>{const a=byPath(u);label(a,t,path);a.draggable=false;return a});
-  const mobileLabel=()=>label(more,'Ещё','M5.5 11.7a.8.8 0 1 0 .1 0M12 11.7a.8.8 0 1 0 .1 0M18.5 11.7a.8.8 0 1 0 .1 0');
-  const other=document.createElement('div');other.className='nx-orb';
-  const list=document.createElement('div');list.id='nx-sections';list.className='nx-orb-list';list.hidden=true;
-  const brand=header.querySelector('.brand'),theme=header.querySelector('.winter-switch'),home=document.createElement('a');
-  home.className='nx-mobile-home';home.href='/';home.textContent='Nexus RP · Главная';
-  const compact=matchMedia('(max-width:760px),(max-height:460px)');
-  const syncLayout=()=>{
-    const small=compact.matches;
-    header.classList.toggle('nx-logo-only',!small);rail.hidden=!small;
-    home.remove();
-    if(small){mobileLabel();more.setAttribute('aria-label','Ещё разделы');list.append(home);direct.forEach(a=>rail.append(a));}
-    else{
-      const logo=document.createElement('span');logo.className='brand nx-logo-mark';
-      if(brand)logo.replaceChildren(...Array.from(brand.childNodes,n=>n.cloneNode(true)));else logo.textContent='Nexus RP';
-      more.replaceChildren(logo);more.setAttribute('aria-label','Nexus RP — разделы сайта');
-    }
-    for(const a of allLinks){if(!small||!direct.includes(a))list.append(a);}
-    if(theme)list.append(theme);
+  // Move the real header anchors, rather than maintaining a second route table.
+  // This keeps clean URLs, link previews, middle-click and the legal pages intact.
+  const pathKey = path => path.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '').replace(/\/$/, '') || '/';
+  const compact = matchMedia('(max-width: 760px), (pointer: coarse) and (hover: none) and (max-width: 1024px) and (max-height: 600px)');
+  const access = matchMedia('(prefers-contrast: more),(prefers-reduced-transparency: reduce),(forced-colors: active)');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const paths = {
+    '/': 'm3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4.5v-6.5h-5V21H5a2 2 0 0 1-2-2z',
+    '/news': 'M4 4.5h13v13.8a2.2 2.2 0 0 0 4.4 0V8.5H17M4 4.5v13.8A2.2 2.2 0 0 0 6.2 20.5h13M7.5 8.5h6M7.5 12h6M7.5 15.5h3.5',
+    '/team': 'M15 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-3A4.5 4.5 0 0 0 3 18.5V20m9.5-12.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4.5a3.2 3.2 0 0 1 0 6.2M21 20v-1.5a4.5 4.5 0 0 0-3.5-4.4',
+    '/rules': 'M12 6.4C9.4 4.4 5.3 4.2 2.5 5.2v13.2c3-.9 6.7-.7 9.5 1.3 2.8-2 6.5-2.2 9.5-1.3V5.2c-2.8-1-6.9-.8-9.5 1.2Zm0 0v13.3',
+    '/donate': 'm2.5 7 5.4 3.8L12 4l4.1 6.8L21.5 7l-2.2 11H4.7zM6.5 21h11',
+    '/faq': 'M20.5 13.7a4 4 0 0 1-4 4h-5L6 21v-3.3a3.7 3.7 0 0 1-3-3.8V7a4 4 0 0 1 4-4h9.5a4 4 0 0 1 4 4zM9.6 8a2.4 2.4 0 0 1 4.7.4c0 1.8-2.3 1.8-2.3 3.2m0 2.2v.1',
+    '/my/nai': 'm10.5 3 1.9 5.9 5.9 2-5.9 1.9-1.9 5.9-2-5.9-5.9-1.9 5.9-2zM19 2v4m-2-2h4M19 16v5m-2.5-2.5h5'
   };
-  if(theme){let l=document.createElement('span');l.textContent='Новогодний стиль';theme.append(l);}
-  more.setAttribute('aria-haspopup','menu');other.append(more,list);old.hidden=trigger.hidden=true;if(brand)brand.hidden=true;
-  header.prepend(rail,other);header.classList.add('nx-rail-frame');document.documentElement.classList.add('nx-with-rail');syncLayout();
-  const access=matchMedia('(prefers-contrast: more),(prefers-reduced-transparency: reduce),(forced-colors: active)');let ctrl,menu,down=null;
+  const make = (name, cls) => Object.assign(document.createElement(name), {className: cls});
+  const icon = d => {
+    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
+    for (const [k,v] of Object.entries({viewBox:'0 0 24 24',width:24,height:24,fill:'none',stroke:'currentColor','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) svg.setAttribute(k,v);
+    path.setAttribute('d',d); svg.append(path); return svg;
+  };
+  const links = [...old.querySelectorAll('a[href]')], keyOf = a => a.origin === location.origin ? pathKey(a.pathname) : a.href;
+  const primary = new Set(['/','/news','/team','/my/nai']);
+  const dock = make('nav','nx-tab-dock'), rail = make('div','nx-rail'), list = make('div','nx-tab-sheet');
+  dock.setAttribute('aria-label','Разделы Nexus RP');
+  const more = make('button','nx-tab'), title = make('span','nx-tab-sheet-title'), theme = header.querySelector('.winter-switch');
+  title.textContent='Ещё разделы'; title.id='nx-sections-title';
+  list.id='nx-sections'; list.hidden=true; list.setAttribute('role','group'); list.setAttribute('aria-labelledby',title.id); list.append(title);
+  function putLabel(el,label,svg) {
+    const text=make('span','nx-tab-label'); text.textContent=label;
+    el.replaceChildren(svg,text); el.classList.add('nx-tab');
+  }
+  for(const a of links) {
+    const svg=a.querySelector('svg') || icon(paths[keyOf(a)] || 'M12 3 3 12l9 9 9-9z');
+    svg.setAttribute('aria-hidden','true'); a.draggable=false;
+    putLabel(a,a.textContent.trim(),svg);
+  }
+  more.type='button'; more.setAttribute('aria-controls',list.id); more.setAttribute('aria-expanded','false');
+  putLabel(more,'Ещё',icon('M4 12h.2M12 12h.2M20 12h.2'));
+  more.querySelector('svg').setAttribute('stroke-width','3.8');
+  const themeLabel=make('span','nx-theme-label');themeLabel.textContent='Новогодний стиль';theme?.append(themeLabel);
+  // One glass host behind every tab, including More. The sheet has its own surface only when open.
+  old.hidden=trigger.hidden=true; header.classList.add('nx-brand-strip'); dock.append(rail,list);
+  header.after(dock); document.documentElement.classList.add('nx-with-rail');
+  let ctrl,down=null;
+  function setOpen(open,focus=false) {
+    open=!!open&&compact.matches;
+    list.hidden=!open; more.setAttribute('aria-expanded',String(open));
+    if(focus) (open?(list.querySelector('a[aria-current="page"]')||list.querySelector('a[href]')):more)?.focus({preventScroll:true});
+  }
+  function markRoute() {
+    const here=pathKey(location.pathname);
+    const active=links.filter(a=>a.origin===location.origin && (keyOf(a)===here || (keyOf(a)!=='/' && here.startsWith(keyOf(a)+'/'))))
+      .sort((a,b)=>keyOf(b).length-keyOf(a).length)[0];
+    for(const a of links) {if(a===active) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+    more.removeAttribute('aria-current');
+    const inside=!!active&&list.contains(active);
+    more.toggleAttribute('data-overflow-current',inside);
+    if(inside) more.dataset.active='true'; else delete more.dataset.active;
+    more.setAttribute('aria-label',inside?'Ещё разделы: '+active.textContent:'Ещё разделы');
+  }
+  function syncLayout() {
+    setOpen(false);
+    for(const a of links) (compact.matches&&!primary.has(keyOf(a))?list:rail).append(a);
+    if(compact.matches){rail.append(more);if(theme)list.append(theme);}
+    else {more.remove();if(theme)header.append(theme);}
+    markRoute();
+  }
+  syncLayout();
   const surfaceSelector='.ny-clock,.lens,.nx-glass,.glass,.card,.feat,.faq-item,.elite,.nai-composer,.nx-member';
   const surfaces=new Set(),shown=new Set(),mounted=new Set();let updates=0,watch,lastScroll=-Infinity;
   addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
@@ -73,12 +105,14 @@ function init(){
     }catch{ /* Native links + readable material remain fully usable. */ }
   }
   function optics(){
-    if(ctrl){glass.remove(rail);ctrl=null;}if(menu){glass.remove(other);menu=null;}
-    if(access.matches){more.setAttribute('aria-expanded','false');list.hidden=true;schedulePanels();return;}
+    if(ctrl){glass.remove(rail);ctrl=null;}
+    if(access.matches||motion.matches){schedulePanels();return;}
     const source=config.engine==='copy'?(image||ground()):document.querySelector('.nx-gpu-scene:not([hidden])');
-    const options={source,profile:'soft',blur:compact.matches?1.45:.6,depth:16,bezel:12,gap:5,saturate:1.04,rainbow:0,shine:.45,light:340,tint:'rgba(15,26,43,.33)'};
-    if(compact.matches)ctrl=glass(rail,{...options,type:'tabs',drop:{kind:'loupe',frost:0,grow:.085,wide:1.04,zoom:1.05,stretch:.65,rainbow:.12,rush:1.15,speed:22,depth:3.8,bezel:18}});
-    menu=glass(other,{...options,type:'menu',source:null,depth:16,bezel:12});
+    try {
+      ctrl=glass(rail,{type:'tabs',source,profile:'soft',depth:15,bezel:12,gap:5,blur:2,saturate:1.13,
+        rainbow:0,shine:.51,light:335,tint:'rgba(16,28,47,.57)',
+        drop:{kind:'loupe',frost:0,grow:.08,wide:1.035,zoom:1.07,stretch:.65,rainbow:.12,rush:1.12,speed:22,depth:3.8,bezel:18}});
+    } catch { /* The same native links and a CSS glass selection remain available. */ }
     schedulePanels();
 
   }
@@ -115,15 +149,37 @@ function init(){
     watch=new IntersectionObserver(entries=>{for(const r of entries){if(r.isIntersecting)shown.add(r.target);else shown.delete(r.target);}schedulePanels();},{threshold:.03});
     inspectSurfaces();const roster=document.querySelector('.nx-team-grid');if(roster)new MutationObserver(inspectSurfaces).observe(roster,{childList:true});
   }
-  more.addEventListener('click',()=>{if(!menu){list.hidden=!list.hidden;more.setAttribute('aria-expanded',!list.hidden);if(!list.hidden)list.querySelector('a[href],button')?.focus();}});
-  document.addEventListener('keydown',e=>{if(!menu&&e.key==='Escape'&&!list.hidden){list.hidden=true;more.setAttribute('aria-expanded','false');more.focus();}});
-  document.addEventListener('pointerdown',e=>{if(!menu&&!list.hidden&&!other.contains(e.target)){list.hidden=true;more.setAttribute('aria-expanded','false');}});
-  window.addEventListener('pointerdown',e=>{if(e.target.closest?.('.nx-rail,.nx-orb,.nx-milk-surface'))down=e.pointerId;},{capture:true});
+  // The lens may track a press, but an overflow disclosure or an external link
+  // is not a new local route. Keep the current-page marker on the real anchor.
+  function settleRoute(){
+    markRoute();
+    if(ctrl){const i=ctrl.marked();ctrl.go(i,true);}
+  }
+  more.addEventListener('click',e=>{e.stopPropagation();setOpen(list.hidden,e.detail===0);settleRoute();});
+  for(const a of links) a.addEventListener('click',e=>{
+    if(a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){e.stopPropagation();settleRoute();}
+    if(list.contains(a))setOpen(false,true);
+  });
+  document.addEventListener('pointerdown',e=>{if(!list.hidden&&!dock.contains(e.target))setOpen(false);});
+  dock.addEventListener('focusout',e=>{if(!list.hidden && e.relatedTarget && !dock.contains(e.relatedTarget))setOpen(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){e.preventDefault();setOpen(false,true);}});
+  dock.addEventListener('keydown',e=>{
+    const inSheet=list.contains(e.target), parent=inSheet?list:rail;
+    const nodes=[...parent.children].filter(n=>n.matches('a,button')&&!n.hidden);
+    const at=nodes.indexOf(e.target);if(at<0)return;
+    const step=inSheet?{ArrowUp:-1,ArrowDown:1}:{ArrowLeft:-1,ArrowRight:1};
+    const to=e.key==='Home'?0:e.key==='End'?nodes.length-1:e.key in step?(at+step[e.key]+nodes.length)%nodes.length:-1;
+    if(to>=0){e.preventDefault();nodes[to].focus();}
+    else if(e.key==='ArrowUp'&&e.target===more){e.preventDefault();setOpen(true,true);}
+  });
+  window.addEventListener('pageshow',()=>{setOpen(false);settleRoute();});
+  window.addEventListener('pointerdown',e=>{if(e.target.closest?.('.nx-rail,.nx-milk-surface')&&e.isPrimary&&e.button===0)down=e.pointerId;},{capture:true});
   const cancel=(e)=>{if(down===null)return;const id=down;down=null;window.dispatchEvent(new PointerEvent('pointercancel',{pointerId:id}));};
   window.addEventListener('pointerup',e=>{if(down!==e.pointerId)return;const r=rail.getBoundingClientRect();if(ctrl?.p?.id===e.pointerId&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))cancel(e);down=null;if(railNeedsSource&&image){ctrl?.set({source:image});railNeedsSource=false;}schedulePanels();},{capture:true});
   window.addEventListener('keydown',e=>{if(e.key==='Escape')cancel(e);});
   window.addEventListener('pointercancel',e=>{if(e.pointerId===down){down=null;schedulePanels()}},{capture:true});
-  compact.addEventListener('change',()=>{if(menu){glass.remove(other);menu=null;}syncLayout();optics()});
+  compact.addEventListener('change',()=>{if(ctrl){glass.remove(rail);ctrl=null;}syncLayout();optics()});
+  motion.addEventListener('change',optics);
   access.addEventListener('change',optics);
   (document.fonts?.ready||Promise.resolve()).then(optics);
   if(config.engine==='copy' && document.querySelector('.hero')){
