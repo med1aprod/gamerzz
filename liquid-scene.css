@@ -4,9 +4,24 @@
 .nx-gpu-scene[hidden]{display:none!important}
 .nx-gpu-active .hero{isolation:isolate;background:#070d1d}
 .nx-gpu-active .hero::before,.nx-gpu-active .hero::after,
-.nx-gpu-active .hero .ribbons,.nx-gpu-active .hero .ornaments{visibility:hidden!important}
+.nx-gpu-active .hero .ribbons{visibility:hidden!important}
 .nx-gpu-active.winter .hero{isolation:auto;background:none}
 .nx-gpu-active.winter .nx-gpu-scene{z-index:-3}
+/* Keep the one original rack of glass ornaments in the native rendering
+   tree. Its hanging cords, highlights and logo move together without
+   repainting or re-encoding the full optical backdrop every animation frame. */
+@media(prefers-reduced-motion:no-preference){
+ .index .hero .ornaments{transform-origin:0 0;animation:nx-ornament-sway 3.8s ease-in-out infinite alternate;will-change:transform}
+ @keyframes nx-ornament-sway{from{rotate:-3.5deg}to{rotate:3.5deg}}
+}
+@media(prefers-reduced-motion:reduce){
+ .index .hero .ornaments{animation:none;rotate:0deg}
+}
+/* Retain the original mobile hero's room for the suspended toy. The bottom
+   tab-bar update must not pull the heading up into the moving ornament. */
+@media(max-width:760px){
+ .nx-with-rail body.index .hero>.shell{padding-top:312px}
+}
 /* The shared GPU scene already applies the refraction. Avoid a second
    expensive native backdrop pass on top of it while keeping real DOM text.
    The navigation menu retains a modest local dimming veil for readability. */
@@ -22,7 +37,7 @@
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
   .nx-gpu-scene{display:none!important}
   .nx-gpu-active .hero::before,.nx-gpu-active .hero::after,
-  .nx-gpu-active .hero .ribbons,.nx-gpu-active .hero .ornaments{visibility:visible!important}
+  .nx-gpu-active .hero .ribbons{visibility:visible!important}
   .nx-gpu-active .forest{clip-path:none}
 }
 /* Bilal's actual WebGL2 surface is behind the original accessible DOM labels. */

@@ -1,17 +1,17 @@
-/* Nexus decorative source for Liquid Glass. One static full-hero Canvas2D
- * composite: the exact same pixels are visible on the page and sampled by both
- * optical backends. Native document scrolling moves it without repainting a
- * viewport framebuffer or reading GPU pixels. All artwork is site-owned.
+/* Nexus decorative source for Liquid Glass. Cache only the static hero artwork.
+ * Hanging baubles are deliberately kept as live DOM: baking their animated
+ * transform into this canvas froze them, and overlaying them again would show
+ * two sets of toys. Native scrolling and CSS motion remain compositor-driven.
+ * All artwork is site-owned.
  */
 (()=>{"use strict";
-  const root=document.documentElement,hero=document.querySelector('body.index .hero'),sky=hero?.querySelector('canvas.ribbons'),rack=hero?.querySelector('.ornaments');
-  if(!hero||!sky||!rack)return;
+  const root=document.documentElement,hero=document.querySelector('body.index .hero'),sky=hero?.querySelector('canvas.ribbons');
+  if(!hero||!sky)return;
   const contrast=matchMedia('(prefers-contrast: more)'),transparency=matchMedia('(prefers-reduced-transparency: reduce)'),forced=matchMedia('(forced-colors: active)'),accessible=()=>contrast.matches||transparency.matches||forced.matches;
   const canvas=document.createElement('canvas');canvas.className='nx-gpu-scene';canvas.setAttribute('aria-hidden','true');canvas.hidden=true;canvas.dataset.backend='canvas2d-static';
   const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});if(!ctx)return;hero.prepend(canvas);
-  const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n)),all=(s,o=document)=>Array.from(o.querySelectorAll(s)),number=(s,fallback=0)=>Number.parseFloat(s)||fallback;
+  const all=(s,o=document)=>Array.from(o.querySelectorAll(s)),number=(s,fallback=0)=>Number.parseFloat(s)||fallback;
   let scene=null,version=0,generation=0,pending=null,rebuildTimer=0;
-  const cord=document.createElement('canvas');cord.width=2;cord.height=1;const cc=cord.getContext('2d');cc.fillStyle='#66b4ff';cc.fillRect(0,0,1,1);cc.fillStyle='#fff';cc.fillRect(1,0,1,1);
   // Rasterize our own declarative decorative CSS, never the live page.
   const escapeXML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
   function css(c,keys){return keys.map(k=>[k,c.getPropertyValue(k)]).filter(x=>x[1]).map(([k,v])=>k+":"+v).join(";");}
@@ -28,8 +28,7 @@
   function image(src){
     return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error("decorative image"));im.src=src;});
   }
-  let logoImage,forestSource;
-  function getLogo(){return logoImage||(logoImage=image("/logo.png"));}
+  let forestSource;
   async function getForest(){
     if(!forestSource)forestSource=(async()=>{
       const r=await fetch("/forest.svg");if(!r.ok)throw Error("forest");
@@ -40,41 +39,9 @@
     })();
     return forestSource;
   }
-  async function createLogoSprite(el,ballW,ballH,scale){
-    const src=await getLogo(),c=getComputedStyle(el),w=number(c.width),h=number(c.height,w),pad=24;
-    if(!w||!h)throw Error("logo layout");
-    const W=w+pad*2,H=h+pad*2;
-    const c2=document.createElement("canvas");c2.width=Math.ceil(W*scale);c2.height=Math.ceil(H*scale);
-    const ctx=c2.getContext("2d");ctx.scale(scale,scale);
-    // Same white artwork; match the original two CSS drop-shadow layers.
-    ctx.shadowColor="rgba(188,255,255,.42)";ctx.shadowBlur=16*scale;
-    ctx.drawImage(src,pad,pad,w,h);
-    ctx.shadowColor="rgba(0,24,89,.64)";ctx.shadowBlur=4*scale;ctx.shadowOffsetY=4*scale;
-    ctx.drawImage(src,pad,pad,w,h);
-    ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    ctx.drawImage(src,pad,pad,w,h);
-    return {image:c2,w:W,h:H,x:el.offsetLeft+w/2-ballW/2,y:el.offsetTop+h/2-ballH/2};
-  }
   function pseudoLayer(el,pseudo){
     const c=getComputedStyle(el,pseudo);
     return element("div",css(c,[...position,...look]),"");
-  }
-  // The sprite is already padded correctly. Avoid scanning millions of alpha pixels
-  // synchronously during initial page load; the transparent padding is harmless.
-  function trimStatic(image,w,h){return {image,w,h,offsetX:0,offsetY:0};}
-  async function ornamentSprite(el,scale){
-    const c=getComputedStyle(el),w=number(c.width),h=number(c.height,w),pad=126;
-    if(w<2||h<2)throw Error("ornament layout");
-    let inner="";
-    const cap=el.querySelector("b"),logo=el.querySelector("img");
-    if(cap)inner+=element("div",css(getComputedStyle(cap),[...position,...look]),
-      pseudoLayer(cap,"::before")+pseudoLayer(cap,"::after"));
-    // The logo is its own texture, avoiding nested foreignObject image decode
-    // races and preserving the project's original artwork at physical DPR.
-    const logoSprite=logo?await createLogoSprite(logo,w,h,Math.min(3,Math.max(scale,devicePixelRatio||1))):null;
-    const ball=element("div","position:absolute;left:"+pad+"px;top:"+pad+"px;width:"+w+"px;height:"+h+"px;"+css(c,look),inner);
-    const W=w+2*pad,H=h+2*pad;
-    return {...trimStatic(await renderSVG(W,H,ball,scale),W,H),ballW:w,ballH:h,el,logoSprite};
   }
   async function bulbSprite(el,scale){
     const c=getComputedStyle(el),w=number(c.width,7),h=number(c.height,10),px=23,py=42,bottom=23;
@@ -93,8 +60,6 @@
   function validate(im){const c=document.createElement('canvas');c.width=c.height=12;const q=c.getContext('2d');q.drawImage(im,0,0,12,12);if(!q.getImageData(0,0,12,12).data.some((v,i)=>i%4===3&&v>45))throw Error('empty decoration');return im;}
   function present(s){const {w,h}=s,q=Math.max(1,Math.min(devicePixelRatio||1,3,Math.sqrt((w<760?3100000:4500000)/(w*h))));canvas.width=Math.round(w*q);canvas.height=Math.round(h*q);canvas.style.height=h+'px';ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.fillStyle='#070d1d';ctx.fillRect(0,0,w,h);ctx.drawImage(s.back,0,0,w,h);
     const hr=hero.getBoundingClientRect(),sr=sky.getBoundingClientRect();ctx.globalAlpha=.92;ctx.drawImage(s.ribbons,sr.left-hr.left,sr.top-hr.top,sr.width,sr.height);ctx.globalAlpha=1;ctx.drawImage(s.front,0,0,w,h);
-    const rc=getComputedStyle(rack),angle=s.angle,originX=number(rc.left),originY=number(rc.top),c=Math.cos(angle),sn=Math.sin(angle),rotate=(x,y)=>[originX+c*x-sn*y,originY+sn*x+c*y];
-    for(const o of s.ornaments){const cs=getComputedStyle(o.el),x=number(cs.left),y=number(cs.top),cordH=Math.max(innerHeight,h),[cx,cy]=rotate(x,y-o.ballH/2-cordH/2);sprite(ctx,cord,cx+.5,cy,1,cordH,angle);const [bx,by]=rotate(x+o.offsetX,y+o.offsetY);sprite(ctx,o.image,bx,by,o.w,o.h,angle);if(o.logoSprite){const v=o.logoSprite,[lx,ly]=rotate(x+v.x,y+v.y);sprite(ctx,v.image,lx,ly,v.w,v.h,angle);}}
     canvas.dataset.theme=s.winter?'winter':'default';canvas.dataset.resolution=canvas.width+'x'+canvas.height;canvas.hidden=false;root.classList.add('nx-gpu-active');root.classList.toggle('nx-gpu-top',scrollY<=30);document.dispatchEvent(new CustomEvent('nx-scene-frame',{detail:{canvas,version:++version,top:scrollY<=30}}));
   }
   // Fixed winter ornaments remain native DOM, above the static backdrop. The
@@ -106,8 +71,8 @@
   function native(){canvas.hidden=true;root.classList.remove('nx-gpu-active','nx-gpu-top');}
   async function prepare(){if(accessible()){generation++;native();return;}const token=++generation,w=hero.clientWidth,h=hero.clientHeight,winter=root.classList.contains('winter');pending=w+'x'+h+'/'+winter;if(!w||!h||!sky.width||!sky.height){rebuildTimer=setTimeout(prepare,80);return;}
     const scale=Math.min(2.5,Math.max(1.5,devicePixelRatio||1));try{const bulbs=winter?all('.festoon span').filter(e=>e.getBoundingClientRect().width>0):[],unique=new Map();for(const e of bulbs){const c=getComputedStyle(e).color;if(!unique.has(c))unique.set(c,e);}
-      const [back,front,ornaments,forest,bulbImages]=await Promise.all([backgroundSprite('::before',w,h),backgroundSprite('::after',w,h),Promise.all(all(':scope > *',rack).map(e=>ornamentSprite(e,scale))),winter?getForest():Promise.resolve(null),Promise.all([...unique].map(async([color,el])=>[color,await bulbSprite(el,scale)]))]);
-      if(token!==generation)return;scene={w,h,winter,back:validate(back),front,ornaments:ornaments.map(o=>({...o,image:validate(o.image)})),forest,bulbs,bulbTextures:new Map(bulbImages),ribbons:maskedRibbons(sky),angle:number(getComputedStyle(rack).rotate)*Math.PI/180};pending=null;present(scene);
+      const [back,front,forest,bulbImages]=await Promise.all([backgroundSprite('::before',w,h),backgroundSprite('::after',w,h),winter?getForest():Promise.resolve(null),Promise.all([...unique].map(async([color,el])=>[color,await bulbSprite(el,scale)]))]);
+      if(token!==generation)return;scene={w,h,winter,back:validate(back),front,forest,bulbs,bulbTextures:new Map(bulbImages),ribbons:maskedRibbons(sky)};pending=null;present(scene);
     }catch{if(token===generation){pending=null;native();}}
   }
   function rebuild(){clearTimeout(rebuildTimer);rebuildTimer=setTimeout(prepare,100);}
